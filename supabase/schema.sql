@@ -171,3 +171,9 @@ with check (user_id = auth.uid());
 
 -- Allow signed-in users to access their own cloud backup row (RLS still isolates each account).
 grant select, insert, update, delete on table public.user_app_data to authenticated;
+
+
+-- Browser client access for public profiles and friend requests; existing RLS policies still isolate rows.
+grant select, insert, update on table public.profiles to authenticated;
+grant select, insert, update on table public.friend_requests to authenticated;
+grant select on table public.leaderboard to authenticated;
