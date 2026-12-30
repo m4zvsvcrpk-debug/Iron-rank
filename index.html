@@ -738,17 +738,20 @@ function renderProgress(){
 function renderExerciseProgress(){
  const select=$("exerciseProgressSelect"),summary=$("exerciseProgressSummary"),chart=$("exerciseProgressChart"),history=$("exerciseProgressHistory");
  if(!select||!summary||!chart||!history)return;
- const names=[...new Set(data.history.flatMap(h=>h.sets.map(x=>x.exercise)))].sort((a,b)=>a.localeCompare(b));
+ const sessions=Array.isArray(data.history)?data.history:[];
+ const names=[...new Set(sessions.flatMap(h=>(Array.isArray(h.sets)?h.sets:[]).map(x=>x.exercise).filter(Boolean)))].sort((a,b)=>String(a).localeCompare(String(b)));
  const previous=select.value;
  select.innerHTML='<option value="">Choose an exercise</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");
  if(names.includes(previous))select.value=previous;else if(names.length)select.value=names[0];
  const name=select.value;
- if(!name){summary.textContent="Complete a workout and log weights to see exercise progress.";chart.innerHTML='<text x="300" y="75" text-anchor="middle" fill="#9aab9e" font-size="13">No exercise data yet</text>';history.innerHTML="";return}
- const points=data.history.slice().reverse().map(h=>({date:h.date,sets:h.sets.filter(x=>x.exercise===name&&Number(x.weight)>0)})).filter(x=>x.sets.length).map(x=>({date:x.date,weight:Math.max(...x.sets.map(y=>Number(y.weight)||0)),reps:x.sets.find(y=>Number(y.weight)===Math.max(...x.sets.map(z=>Number(z.weight)||0)))?.reps||0}));
+ const emptyChart=message=>'<text x="300" y="75" text-anchor="middle" fill="#9aab9e" font-size="13">'+message+'</text>';
+ if(!name){summary.textContent="Complete a workout and log weights to see exercise progress.";chart.innerHTML=emptyChart("No exercise data yet");history.innerHTML="";return}
+ const points=sessions.slice().reverse().map(h=>({date:h.date,sets:(Array.isArray(h.sets)?h.sets:[]).filter(x=>x.exercise===name&&Number.isFinite(Number(x.weight))&&Number(x.weight)>0)})).filter(x=>x.sets.length).map(x=>{const top=x.sets.reduce((best,y)=>Number(y.weight)>Number(best.weight)?y:best,x.sets[0]);return {date:x.date,weight:Number(top.weight),reps:Number(top.reps)||0}});
+ if(!points.length){summary.textContent="No weighted sets logged for "+name+" yet. Add a weight when recording this exercise.";chart.innerHTML=emptyChart("No weighted sets recorded yet");history.innerHTML="";return}
  const best=Math.max(...points.map(x=>x.weight)),latest=points[points.length-1];
  summary.textContent=points.length+" logged sessions · Best "+best+" kg · Latest "+latest.weight+" kg";
  const max=Math.max(1,...points.map(x=>x.weight)),coords=points.map((p,i)=>(20+i*(560/Math.max(1,points.length-1))+","+(125-p.weight/max*100)));
- chart.innerHTML=points.length>1?'<polyline fill="none" stroke="#55f477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+coords.join(" ")+'"/>'+points.map((p,i)=>'<circle cx="'+(20+i*(560/Math.max(1,points.length-1)))+'" cy="'+(125-p.weight/max*100)+'" r="5" fill="#b4ff91" stroke="#0b140d" stroke-width="2"/>').join(""):'<text x="300" y="75" text-anchor="middle" fill="#9aab9e" font-size="13">'+(points.length?"One session logged — add another to see a trend":"No weighted sets recorded yet")+'</text>';
+ chart.innerHTML=points.length>1?'<polyline fill="none" stroke="#55f477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+coords.join(" ")+'"/>'+points.map((p,i)=>'<circle cx="'+(20+i*(560/Math.max(1,points.length-1)))+'" cy="'+(125-p.weight/max*100)+'" r="5" fill="#b4ff91" stroke="#0b140d" stroke-width="2"/>').join(""):emptyChart("One session logged — add another to see a trend");
  history.innerHTML=points.slice().reverse().slice(0,6).map(p=>'<div class="item"><div><strong>'+p.weight+' kg × '+p.reps+' reps</strong><small>'+new Date(p.date).toLocaleDateString()+'</small></div></div>').join("");
 }
 function addWeight(){let kg=+$("bodyWeight").value;if(!(kg>0&&kg<500)){toast("Enter a valid weight");return}data.weights.push({kg,date:new Date().toISOString()});save();$("bodyWeight").value="";renderProgress();toast("Weight saved")}
