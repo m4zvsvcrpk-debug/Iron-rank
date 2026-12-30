@@ -184,6 +184,31 @@ body{background:#050806;color:#f4faf5}
 #builderExercises .item{border-radius:14px;padding:13px}
 #builderExercises .exercise-row{display:grid;grid-template-columns:minmax(0,1fr) 55px 65px;gap:7px}
 #builderExercises .exercise-row input{min-width:0;width:100%;background:#0b140d;color:white;border:1px solid #2b3e30;padding:9px;border-radius:9px}
+/* Final training-plan and guided-session polish */
+#workoutList{gap:11px}
+#workoutList .item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px;background:linear-gradient(115deg,#14251a,#0a120d);border:1px solid #2a4431;border-radius:18px}
+#workoutList .item>div:first-child{min-width:0;display:flex;flex-direction:column;gap:5px}
+#workoutList .item>div:first-child strong{font-size:15px}
+#workoutList .item>div:first-child small{line-height:1.5;color:#a3b5a7}
+#workoutList .item>div:last-child{align-items:center;gap:6px}
+#workoutList .item .btn{padding:9px 11px;font-size:11px}
+#workoutList .item .btn.primary{padding-left:14px;padding-right:14px}
+#builder{padding:17px}
+#builder>.row:first-child{margin-bottom:12px}
+#builderExercises{gap:9px}
+#builderExercises .item{background:#0b140e;border:1px solid #263a2c}
+#templates .item{padding:13px;border-radius:14px}
+#session{border-radius:22px;box-shadow:0 12px 35px #0007}
+#session .timer .row{gap:5px}
+#session .timer .btn{padding:9px 10px;font-size:10px}
+#session .set-row{border-bottom:1px solid #1c2c20}
+#session .set-row.done{opacity:.62}
+#session .set-row.done button{background:#1b4b29;color:#a9ffb4}
+#page-workouts .hero h1{letter-spacing:-1px}
+#page-workouts .hero .sub{max-width:320px}
+#page-home .grid>.card:first-child{position:relative;overflow:hidden}
+#page-home .grid>.card:first-child:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #72f58b22;border-radius:50%;right:-45px;top:-55px;box-shadow:0 0 0 18px #72f58b08,0 0 0 38px #72f58b06;pointer-events:none}
+#page-home .grid>.card:first-child .row{position:relative;z-index:1}
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></header>
 <section id="onboarding" class="onboard" hidden>
