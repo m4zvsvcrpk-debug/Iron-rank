@@ -1,0 +1,12 @@
+{
+  "name": "IRON RANK — Train with intent",
+  "short_name": "IRON RANK",
+  "description": "Build your plan, log every set and level up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d120f",
+  "theme_color": "#050806",
+  "orientation": "portrait",
+  "categories": ["health", "fitness", "lifestyle"]
+}
