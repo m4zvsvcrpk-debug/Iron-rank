@@ -454,6 +454,7 @@ function load(){try{let d=JSON.parse(localStorage.getItem("ironrank-v3"));if(d)d
 function save(){localStorage.setItem("ironrank-v3",JSON.stringify(data));scheduleCloudSave();}
 function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2100)}
 function setup(){load();if(data.profile){$("onboarding").hidden=true;$("mainapp").hidden=false;$("bottomnav").hidden=false;renderAll()}else{$("onboarding").hidden=false;$("mainapp").hidden=true;$("bottomnav").hidden=true}}
+loadWgerExercisePhotos();
 function chooseGroup(id){$(id).addEventListener("click",e=>{let b=e.target.closest("[data-value]");if(!b)return;$(id).querySelectorAll("[data-value]").forEach(x=>x.classList.toggle("selected",x===b))})}
 ["goals","levels","equipment","days"].forEach(chooseGroup);
 function picked(id){return $(id).querySelector(".selected")?.dataset.value}
@@ -484,7 +485,9 @@ lateral:"https://images.pexels.com/photos/29793977/pexels-photo-29793977.jpeg?au
 triceps:"https://images.pexels.com/photos/5319423/pexels-photo-5319423.jpeg?auto=compress&dpr=1&h=750&w=1260",
 core:"https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg?auto=compress&dpr=1&h=750&w=1260"
 };
+const WGER_PHOTO_MATCHES={};
 function exerciseThumb(e){
+let exact=WGER_PHOTO_MATCHES[e?.name];if(exact)return exact;
 let n=(e?.name||"").toLowerCase(),m=e?.muscle||"Strength";
 if(/leg press/.test(n))return EXERCISE_PHOTOS.legpress;
 if(/leg extension/.test(n))return EXERCISE_PHOTOS.legextension;
@@ -503,6 +506,32 @@ if(/plank|crunch|knee raise|dead bug/.test(n))return EXERCISE_PHOTOS.core;
 return ({Chest:EXERCISE_PHOTOS.bench,Back:EXERCISE_PHOTOS.lat,Shoulders:EXERCISE_PHOTOS.shoulder,Arms:EXERCISE_PHOTOS.curl,Legs:EXERCISE_PHOTOS.squat,Core:EXERCISE_PHOTOS.core}[m]||EXERCISE_PHOTOS.bench)
 }
 
+// Load individually matched, community-contributed exercise photos from wger when available.
+// Only exact exercise-name matches are used; duplicate photos are not reused for another movement.
+let wgerPhotosLoaded=false;
+function loadWgerExercisePhotos(){
+if(wgerPhotosLoaded)return;wgerPhotosLoaded=true;
+(async()=>{
+try{
+let url="https://wger.de/api/v2/exerciseinfo/?limit=100&language=2",pages=0,used=new Set(),matches={};
+while(url&&pages<12){
+let res=await fetch(url);if(!res.ok)break;let body=await res.json();pages++;
+(body.results||[]).forEach(item=>{
+let tr=(item.translations||[]).find(t=>t.language===2)|| (item.translations||[])[0];
+let name=(tr?.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+if(!name)return;
+let imgs=(item.images||[]).filter(im=>im.image).sort((a,b)=>(b.is_main===true)-(a.is_main===true));
+let im=imgs.find(x=>!used.has(x.image));if(!im)return;
+let target=EX.find(e=>e.name.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()===name);
+if(target&&!matches[target.name]){matches[target.name]=im.image;used.add(im.image)}
+});
+url=body.next;
+}
+Object.assign(WGER_PHOTO_MATCHES,matches);
+if(Object.keys(matches).length){if($("libraryList"))renderLibrary();if($("workoutList"))renderWorkouts()}
+}catch(err){console.warn("Exercise photo catalogue unavailable; using built-in photos.",err)}
+})();
+}
 function workoutThumb(w){let e=w.exercises&&w.exercises.length?EX.find(x=>x.name===w.exercises[0].name)||w.exercises[0]:{muscle:"Strength"};return exerciseThumb(e)}
 function renderWorkouts(){if(!$("workoutList"))return;$("workoutList").innerHTML=data.workouts.length?data.workouts.map(w=>'<div class="workout-tile"><img class="exercise-thumb" src="'+workoutThumb(w)+'" alt="'+esc(w.exercises[0]?.name||"Workout")+' exercise photo"><div class="workout-tile-copy"><strong>'+esc(w.name)+'</strong><small>'+w.exercises.length+' movements · '+w.exercises.map(x=>esc(x.name)).slice(0,3).join(", ")+(w.exercises.length>3?"…":"")+'</small><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="startSession(\''+w.id+'\')">Start</button><button class="btn" onclick="editWorkout(\''+w.id+'\')">Edit</button><button class="btn" onclick="duplicateWorkout(\''+w.id+'\')">Copy</button><button class="btn ghost danger" onclick="deleteWorkout(\''+w.id+'\')">×</button></div></div></div>').join(""):'<div class="empty">No workouts yet. Create a session or choose a template to get started.</div>'}
 function newWorkout(){editing=null;builderItems=[];$("builderTitle").textContent="Create workout";$("workoutName").value="";$("builder").hidden=false;$("templates").hidden=true;renderBuilder();$("builder").scrollIntoView({behavior:"smooth"})}
