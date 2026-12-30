@@ -435,6 +435,7 @@ function continueOffline(){$("accountGate").style.display="none";setup()}
 async function pushCloud(){if(!ironUser)return;const payload=JSON.parse(JSON.stringify(data));const {error}=await ironSupabase.from("user_app_data").upsert({user_id:ironUser.id,payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)console.error("Cloud save failed:",error)}
 function scheduleCloudSave(){if(!ironUser)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(pushCloud,700)}
 async function accountSignOut(){await ironSupabase.auth.signOut();ironUser=null;cloudReady=false;if($("athleteSearch"))$("athleteSearch").value="";if($("athleteResults"))$("athleteResults").innerHTML='<div class="muted">Search for athletes by display name.</div>';if($("friendRequests"))$("friendRequests").innerHTML='<div class="empty">Sign in to view friend requests.</div>';$("accountGate").style.display="flex";$("accountMessage").textContent="Signed out."}
+load();
 if(ironSupabase){ironSupabase.auth.getSession().then(({data:res})=>{if(res.session)enterCloud(res.session.user);else if(data.profile){$("accountGate").style.display="none";setup()}}).catch(()=>{if(data.profile){$("accountGate").style.display="none";setup()}})}else if(data.profile){$("accountGate").style.display="none";setup();toast("Offline mode · cloud sign-in unavailable")}
 
 const EX=[
