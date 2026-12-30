@@ -682,4 +682,16 @@ document.getElementById("accountSignUpBtn")?.addEventListener("click",()=>accoun
 document.getElementById("continueOfflineBtn")?.addEventListener("click",()=>continueOffline());
 document.getElementById("authDiagnosticBtn")?.addEventListener("click",()=>diagnoseIronSignIn());
 bootIronRank();
+</script><script>
+(function(){
+ const msg=document.getElementById("accountMessage");
+ window.addEventListener("error",function(e){if(msg)msg.textContent="App script error: "+(e.message||"unknown error")+" (line "+(e.lineno||"?")+")";});
+ window.addEventListener("unhandledrejection",function(e){if(msg)msg.textContent="App error: "+(e.reason&&e.reason.message||String(e.reason||"unknown rejection"));});
+ function bind(id,fn){const el=document.getElementById(id);if(el){el.addEventListener("click",function(e){e.preventDefault();try{fn()}catch(err){if(msg)msg.textContent="Button error: "+(err.message||String(err));}});}}
+ bind("accountSignInBtn",function(){if(typeof window.accountSignIn==="function")window.accountSignIn();else if(msg)msg.textContent="Sign-in code did not finish loading. Reload this page in Safari.";});
+ bind("accountSignUpBtn",function(){if(typeof window.accountSignUp==="function")window.accountSignUp();else if(msg)msg.textContent="Account code did not finish loading. Reload this page in Safari.";});
+ bind("continueOfflineBtn",function(){if(typeof window.continueOffline==="function")window.continueOffline();else if(msg)msg.textContent="App code did not finish loading. Reload this page in Safari.";});
+ bind("authDiagnosticBtn",function(){if(typeof window.diagnoseIronSignIn==="function")window.diagnoseIronSignIn();else if(msg)msg.textContent="Diagnostic code did not finish loading.";});
+ if(msg)msg.textContent="App controls loaded. Try Sign in again.";
+})();
 </script></body></html>
