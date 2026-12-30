@@ -153,3 +153,18 @@ begin
 exception when duplicate_object then null;
 when undefined_object then null;
 end $$;
+
+
+-- Private per-account backup of the complete app state (plans, history, bodyweight,
+-- personal records, achievements and settings). Each user can access only their row.
+create table if not exists public.user_app_data (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.user_app_data enable row level security;
+drop policy if exists "Users manage their own app data" on public.user_app_data;
+create policy "Users manage their own app data"
+on public.user_app_data for all
+using (user_id = auth.uid())
+with check (user_id = auth.uid());
