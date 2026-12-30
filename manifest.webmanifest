@@ -8,5 +8,17 @@
   "background_color": "#0d120f",
   "theme_color": "#050806",
   "orientation": "portrait",
-  "categories": ["health", "fitness", "lifestyle"]
+  "categories": [
+    "health",
+    "fitness",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
