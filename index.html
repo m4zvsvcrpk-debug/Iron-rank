@@ -395,9 +395,10 @@ body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16
 @media(max-width:390px){#workoutList .item>div:first-child{grid-template-columns:62px minmax(0,1fr)}#workoutList .item>div:first-child:before{width:62px;height:68px}#workoutList .item>div:last-child{padding-left:74px}}
 
 .timer .row{flex-wrap:wrap;justify-content:flex-end;gap:6px}.timer .btn{padding:8px 10px;font-size:11px}
-.top-actions{display:flex;align-items:center;gap:10px}.install-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.install-btn[hidden]{display:none}
+.top-actions{display:flex;align-items:center;gap:10px}#installInstructions[hidden]{display:none}#installInstructions ol{margin:12px 0}#installInstructions p{margin:9px 0}.install-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.install-btn[hidden]{display:none}
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="top-actions"><button class="btn primary install-btn" id="installAppBtn" onclick="installApp()">↓ Download app</button><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></div></header>
+<section id="installInstructions" class="card span-12" style="margin:14px 0" hidden aria-live="polite"></section>
 <section id="onboarding" class="onboard" hidden>
 <div class="eyebrow">WELCOME TO IRON RANK</div><h1 style="font-size:34px;margin:8px 0">Build your training journey.</h1><p class="sub">A fresh start. Your goals, your schedule, your programme.</p><div class="stepdots" id="stepdots"><i class="on"></i><i></i><i></i><i></i></div>
 <div class="step active" data-step="0"><h2>What should we call you?</h2><div class="field"><label>Your display name</label><input id="name" placeholder="Enter a name" maxlength="24"></div><h3>What's your main goal?</h3><div class="chips" id="goals"><button class="chip selected" data-value="Build muscle">Build muscle</button><button class="chip" data-value="Get stronger">Get stronger</button><button class="chip" data-value="Lose fat">Lose fat</button><button class="chip" data-value="Improve fitness">Improve fitness</button><button class="chip" data-value="General health">General health</button></div></div>
@@ -664,11 +665,21 @@ let deferredInstallPrompt=null;
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;});
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const b=$("installAppBtn");if(b){b.textContent="App installed ✓";b.disabled=true;}});
 async function installApp(){
- if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice&&choice.outcome==="accepted"){const b=$("installAppBtn");if(b){b.textContent="Installing…";}}return;}
+ const panel=$("installInstructions"),button=$("installAppBtn");
  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- if(isIOS){alert("Install IRON RANK on your iPhone:\n\n1. Open this page in Safari.\n2. Tap the Share button (the square with the arrow).\n3. Scroll down and tap Add to Home Screen.\n4. Tap Add.\n\nIRON RANK will then appear on your Home Screen.");}
- else {alert("To install IRON RANK, open your browser menu and choose Install app or Add to Home Screen.");}
+ const isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ if(isStandalone){if(panel){panel.hidden=false;panel.innerHTML='<strong>IRON RANK is already installed.</strong><p>You are using the app from your Home Screen.</p>';}if(button)button.textContent="App installed ✓";return;}
+ if(deferredInstallPrompt){try{deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice&&choice.outcome==="accepted"){if(button)button.textContent="Installing…";}else{showInstallFallback(isIOS);}}catch(error){showInstallFallback(isIOS);}return;}
+ showInstallFallback(isIOS);
 }
+function showInstallFallback(isIOS){
+ const panel=$("installInstructions");if(!panel)return;panel.hidden=false;
+ panel.innerHTML=isIOS
+ ?'<div class="row"><strong>Install IRON RANK on iPhone</strong><button class="btn ghost" type="button" onclick="closeInstallInstructions()">✕</button></div><ol style="padding-left:22px;line-height:1.8"><li>If this page is inside another app, open it in <b>Safari</b> first.</li><li>Tap Safari’s <b>Share</b> button (square with arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><p class="muted notice">IRON RANK will then appear on your iPhone Home Screen.</p>'
+ :'<div class="row"><strong>Install IRON RANK</strong><button class="btn ghost" type="button" onclick="closeInstallInstructions()">✕</button></div><p>Open your browser menu and choose <b>Install app</b> or <b>Add to Home Screen</b>.</p>';
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closeInstallInstructions(){const panel=$("installInstructions");if(panel)panel.hidden=true;}
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 setup();
 </script></body></html>
