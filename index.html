@@ -397,6 +397,27 @@ body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16
 .timer .row{flex-wrap:wrap;justify-content:flex-end;gap:6px}.timer .btn{padding:8px 10px;font-size:11px}
 .top-actions{display:flex;align-items:center;gap:10px}#installInstructions[hidden]{display:none}#installInstructions ol{margin:12px 0}#installInstructions p{margin:9px 0}.install-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.install-btn[hidden]{display:none}
 .nav{position:fixed!important;left:0;right:0;bottom:0;z-index:50!important;display:flex;justify-content:center;pointer-events:auto}.navinner{width:100%;display:flex;pointer-events:auto}.nav button{pointer-events:auto;touch-action:manipulation}#bottomnav[hidden]{display:none!important}
+
+/* Workout library card refresh */
+#workoutList{gap:13px}
+.workout-tile{display:grid;grid-template-columns:116px minmax(0,1fr);gap:15px;align-items:stretch;padding:13px;border:1px solid #2d4c34;border-radius:20px;background:linear-gradient(120deg,#14251a,#09110c);box-shadow:0 10px 26px #0004;overflow:hidden}
+.workout-photo{position:relative;min-height:126px;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#72ff6a38,transparent 45%),linear-gradient(145deg,#2a4b30,#0b150e);border:1px solid #456a47}
+.workout-photo .exercise-thumb{width:100%;height:100%;min-height:126px;object-fit:cover;border:0;border-radius:0;display:block}
+.workout-photo span{position:absolute;left:7px;bottom:7px;padding:4px 6px;border-radius:5px;background:#061009c9;color:#c8ffb7;font-size:7px;font-weight:900;letter-spacing:1px}
+.workout-tile-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:7px}
+.workout-tile-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.workout-tile-heading strong{font-size:16px;letter-spacing:-.3px}
+.workout-count{flex:0 0 auto;font-size:8px;letter-spacing:1px;font-weight:900;color:#a4ff8c;background:#24412a;padding:5px 7px;border-radius:99px}
+.workout-tile-copy>small{font-size:11px;line-height:1.5;color:#a6b9a9}
+.workout-facts{display:flex;gap:11px;flex-wrap:wrap;color:#8ea393;font-size:10px;font-weight:750}
+.workout-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.workout-actions .btn{padding:8px 10px;font-size:10px}
+.workout-actions .btn.primary{flex:1;min-width:120px;display:flex;justify-content:center;gap:8px}
+.workout-actions .btn.primary span{font-size:14px}
+#page-workouts>.row{margin-bottom:16px!important}
+#page-workouts>.row .btn{min-height:43px}
+@media(max-width:430px){.workout-tile{grid-template-columns:88px minmax(0,1fr);gap:11px;padding:10px}.workout-photo,.workout-photo .exercise-thumb{min-height:118px}.workout-tile-heading{align-items:flex-start;flex-direction:column;gap:5px}.workout-actions{gap:5px}.workout-actions .btn{padding:8px 7px}.workout-actions .btn.primary{min-width:100%;order:-1}.workout-facts{gap:8px;font-size:9px}}
+@media(min-width:700px){#workoutList{display:grid;grid-template-columns:1fr 1fr}.workout-tile{grid-template-columns:96px minmax(0,1fr)}.workout-photo,.workout-photo .exercise-thumb{min-height:132px}}
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="top-actions"><button class="btn primary install-btn" id="installAppBtn" onclick="installApp()">↓ Download app</button><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></div></header>
 <section id="installInstructions" class="card span-12" style="margin:14px 0" hidden aria-live="polite"></section>
@@ -580,7 +601,14 @@ if(Object.keys(matches).length){if($("libraryList"))renderLibrary();if($("workou
 })();
 }
 function workoutThumb(w){let e=w.exercises&&w.exercises.length?EX.find(x=>x.name===w.exercises[0].name)||w.exercises[0]:{muscle:"Strength"};return exerciseThumb(e)}
-function renderWorkouts(){if(!$("workoutList"))return;$("workoutList").innerHTML=data.workouts.length?data.workouts.map(w=>'<div class="workout-tile"><img class="exercise-thumb" src="'+workoutThumb(w)+'" alt="'+esc(w.exercises[0]?.name||"Workout")+' exercise photo"><div class="workout-tile-copy"><strong>'+esc(w.name)+'</strong><small>'+w.exercises.length+' movements · '+w.exercises.map(x=>esc(x.name)).slice(0,3).join(", ")+(w.exercises.length>3?"…":"")+'</small><div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="startSession(\''+w.id+'\')">Start</button><button class="btn" onclick="editWorkout(\''+w.id+'\')">Edit</button><button class="btn" onclick="duplicateWorkout(\''+w.id+'\')">Copy</button><button class="btn ghost danger" onclick="deleteWorkout(\''+w.id+'\')">×</button></div></div></div>').join(""):'<div class="empty">No workouts yet. Create a session or choose a template to get started.</div>'}
+function renderWorkouts(){
+ if(!$("workoutList"))return;
+ $("workoutList").innerHTML=data.workouts.length?data.workouts.map(w=>{
+  const exercises=w.exercises||[],sets=exercises.reduce((n,e)=>n+(Number(e.sets)||3),0),minutes=Math.max(10,Math.round(sets*2.2));
+  const first=exercises[0]?.name||"Workout",names=exercises.map(x=>esc(x.name)).slice(0,3).join(" · ");
+  return '<article class="workout-tile"><div class="workout-photo"><img class="exercise-thumb" loading="lazy" src="'+workoutThumb(w)+'" alt="'+esc(first)+' exercise photograph" onerror="this.style.display=\'none\'"><span>IRON RANK TRAINING</span></div><div class="workout-tile-copy"><div class="workout-tile-heading"><strong>'+esc(w.name)+'</strong><span class="workout-count">'+exercises.length+' MOVES</span></div><small>'+names+(exercises.length>3?" · +"+(exercises.length-3)+" more":"")+'</small><div class="workout-facts"><span>▦ '+sets+' sets</span><span>◷ ~'+minutes+' min</span><span>↗ '+(exercises[0]?.muscle||"Strength")+'</span></div><div class="workout-actions"><button class="btn primary" onclick="startSession(\''+w.id+'\')">Start workout <span>→</span></button><button class="btn" onclick="editWorkout(\''+w.id+'\')">Edit</button><button class="btn" onclick="duplicateWorkout(\''+w.id+'\')">Copy</button><button class="btn ghost danger" aria-label="Delete '+esc(w.name)+'" onclick="deleteWorkout(\''+w.id+'\')">×</button></div></div></article>';
+ }).join(""):'<div class="empty"><div style="font-size:28px;margin-bottom:8px">＋</div><strong>No workouts yet</strong><p>Create your first session or explore a template to get started.</p></div>';
+}
 function newWorkout(){editing=null;builderItems=[];$("builderTitle").textContent="Create workout";$("workoutName").value="";$("builder").hidden=false;$("templates").hidden=true;renderBuilder();$("builder").scrollIntoView({behavior:"smooth"})}
 function editWorkout(id){let w=data.workouts.find(x=>x.id===id);if(!w)return;editing=id;builderItems=w.exercises.map(x=>({...x}));$("builderTitle").textContent="Edit workout";$("workoutName").value=w.name;$("builder").hidden=false;renderBuilder();$("builder").scrollIntoView({behavior:"smooth"})}
 function closeBuilder(){$("builder").hidden=true}
