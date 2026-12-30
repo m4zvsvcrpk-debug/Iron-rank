@@ -1,0 +1,26 @@
+:root {
+  --background: #080B09;
+  --card: #151A17;
+  --green: #39FF14;
+  --text: #FFFFFF;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+button {
+  background: var(--green);
+  color: #000;
+  border-radius: 12px;
+  padding: 12px 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #24352A;
+  border-radius: 18px;
+  padding: 20px;
+}
