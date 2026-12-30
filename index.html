@@ -448,7 +448,41 @@ body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16
 
 const IRON_SUPABASE_URL="https://kqlqwbhtwietuyrzxogy.supabase.co";
 const IRON_SUPABASE_KEY="sb_publishable_pmI_BaRKIhl3F5YWu_3iIw_6GHUx-u8";
-const ironSupabase=window.supabase?.createClient?window.supabase.createClient(IRON_SUPABASE_URL,IRON_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storage:window.localStorage,storageKey:"iron-rank-supabase-auth"}}):null;
+// Use IndexedDB for auth persistence in the installed iPhone web app.
+const ironAuthStorage=(()=>{
+ let dbPromise;
+ const open=()=>dbPromise||(dbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
+  const req=indexedDB.open("iron-rank-auth-store",1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("auth"))req.result.createObjectStore("auth")};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ }));
+ const run=async(mode,key,value)=>{
+  const db=await open();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction("auth",mode),store=tx.objectStore("auth");
+   const req=mode==="readonly"?store.get(key):mode==="readwrite"?(value===null?store.delete(key):store.put(value,key)):null;
+   if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}
+   tx.oncomplete=()=>{if(mode==="readwrite")resolve()};
+   tx.onerror=()=>reject(tx.error);
+  });
+ };
+ return {
+  async getItem(key){
+   try{
+    let value=await run("readonly",key);
+    if(value===undefined||value===null){
+     const legacy=window.localStorage.getItem(key);
+     if(legacy!==null){await run("readwrite",key,legacy);return legacy}
+    }
+    return value??null;
+   }catch(e){return window.localStorage.getItem(key)}
+  },
+  async setItem(key,value){try{await run("readwrite",key,value)}catch(e){window.localStorage.setItem(key,value)}},
+  async removeItem(key){try{await run("readwrite",key,null)}catch(e){window.localStorage.removeItem(key)}}
+ };
+})();
+const ironSupabase=window.supabase?.createClient?window.supabase.createClient(IRON_SUPABASE_URL,IRON_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storage:ironAuthStorage,storageKey:"iron-rank-supabase-auth"}}):null;
 let ironUser=null,cloudReady=false,cloudSaveTimer=null;
 async function accountSignUp(){if(!ironSupabase){$("accountMessage").textContent="Cloud sign-in is unavailable right now. Choose Continue without account and try again when connected.";return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value,name=$("accountDisplayName").value.trim()||"Athlete";if(!email||password.length<8){$("accountMessage").textContent="Enter a valid email and a password of at least 8 characters.";return}$("accountMessage").textContent="Creating account…";const {data:res,error}=await ironSupabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){$("accountMessage").textContent=error.message;return}if(res.session){await enterCloud(res.user)}else{$("accountMessage").textContent="Check your email for a confirmation link, then return and sign in."}}
 async function accountSignIn(){if(!ironSupabase){$("accountMessage").textContent="Cloud sign-in is unavailable right now. Choose Continue without account and try again when connected.";return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(!email||!password){$("accountMessage").textContent="Enter your email and password.";return}$("accountMessage").textContent="Signing in…";const {data:res,error}=await ironSupabase.auth.signInWithPassword({email,password});if(error){$("accountMessage").textContent=error.message;return}await enterCloud(res.user)}
