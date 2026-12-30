@@ -552,7 +552,7 @@ if(wgerPhotosLoaded)return;wgerPhotosLoaded=true;
 (async()=>{
 try{
 let url="https://wger.de/api/v2/exerciseinfo/?limit=100&language=2",pages=0,used=new Set(),matches={};
-while(url&&pages<20){
+while(url&&pages<12&&Object.keys(matches).length<EX.length){
 let res=await fetch(url);if(!res.ok)break;let body=await res.json();pages++;
 (body.results||[]).forEach(item=>{
 let tr=(item.translations||[]).find(t=>t.language===2)|| (item.translations||[])[0];
