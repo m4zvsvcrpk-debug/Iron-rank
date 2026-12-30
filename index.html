@@ -254,6 +254,83 @@ body{min-height:100vh;background-color:#050806;background-image:radial-gradient(
 @media(hover:hover){.card:hover{border-color:rgba(92,255,120,.42)}.item:hover{border-color:rgba(92,255,120,.35)}.btn:not(:disabled):hover{border-color:rgba(92,255,120,.65)}}
 @media(max-width:390px){.hero h1{letter-spacing:-1.1px}.nav button{font-size:8px}.card{border-radius:18px}}
 
+
+/* Screen composition pass: stronger hierarchy and app-like surfaces */
+:root{--green:#63ff80;--green2:#c1ffa4}
+.app{max-width:590px}
+.top{padding:10px 3px 14px;margin-bottom:4px}
+.brand{font-size:20px;letter-spacing:2.2px}
+.hero{margin:12px 0 16px}
+.hero .eyebrow{font-size:9px}
+.hero h1{font-size:32px;line-height:1.03;margin:9px 0 7px}
+.hero .sub{font-size:13px;color:#a7b8aa}
+#page-home .hero{min-height:158px;padding:25px 20px;background:radial-gradient(circle at 88% 18%,rgba(69,255,111,.22),transparent 34%),linear-gradient(130deg,#183d24 0%,#0d1a11 60%,#101b13 100%);border:1px solid #326c40;box-shadow:0 15px 35px #0007,inset 0 1px #ffffff12}
+#page-home .hero:after{width:190px;height:190px;right:-35px;top:-28px;border:1px solid #80ff9324;box-shadow:0 0 0 20px #80ff9308,0 0 0 42px #80ff9305}
+#page-home .grid{gap:11px}
+#page-home .grid>.card:first-child{min-height:160px;display:flex;flex-direction:column;justify-content:center}
+#page-home .grid>.card:first-child .metric{font-size:24px}
+#page-home .grid>.card:nth-child(2),#page-home .grid>.card:nth-child(3){min-height:112px}
+#page-home .grid>.card:nth-child(2) .big,#page-home .grid>.card:nth-child(3) .metric{font-size:29px}
+#page-home .grid>.card:nth-child(3) .row{gap:15px}
+#page-home .grid>.card:nth-child(4),#page-home .grid>.card:nth-child(5),#page-home .grid>.card:nth-child(6){padding:17px}
+#page-home #weekdays .day{min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#page-home #nextWorkout .item{background:linear-gradient(115deg,#172d1d,#0b140e);border-color:#315a39}
+#page-home #nextWorkout .btn{white-space:nowrap}
+#page-workouts .hero,#page-library .hero,#page-progress .hero,#page-rank .hero,#page-profile .hero,#page-achievements .hero,#page-leaderboard .hero{margin:12px 0 14px;padding:13px 0 17px}
+#page-workouts .hero h1,#page-library .hero h1,#page-progress .hero h1,#page-rank .hero h1,#page-profile .hero h1{font-size:31px}
+#page-workouts>.row{gap:8px}
+#page-workouts>.row .btn{flex:1}
+#workoutList .item{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px}
+#workoutList .item>div:last-child{display:flex;justify-content:flex-start;flex-wrap:nowrap}
+#workoutList .item .btn{flex:1}
+#builder{margin-top:14px!important}
+#page-library .field input{height:49px;padding-left:15px;background:#0c150f}
+#muscleFilters{margin:0 -2px}
+#libraryList .exercise-card{min-height:76px;padding:13px}
+#libraryList .exercise-symbol{box-shadow:inset 0 1px #ffffff12}
+#page-progress .grid{gap:10px}
+#page-progress .grid>.card:nth-child(-n+3){min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+#page-progress .grid>.card:nth-child(4),#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6),#page-progress .grid>.card:nth-child(7),#page-progress .grid>.card:nth-child(8){padding:17px}
+#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6){grid-column:span 3}
+#page-progress .grid>.card:nth-child(7){grid-column:span 3}
+#page-progress .grid>.card:nth-child(8){grid-column:span 3}
+#page-rank .grid{gap:11px}
+#page-rank .grid>.card:first-child{min-height:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#page-rank .grid>.card:first-child .big{font-size:32px}
+#page-rank .grid>.card:nth-child(2){padding:17px}
+#page-rank .grid>.card:nth-child(3) .item{min-height:58px}
+#page-leaderboard .card{padding:18px}
+#leaderboardList .item{padding:15px}
+#page-profile .grid{gap:11px}
+#profileHero{padding:20px!important}
+#session .timer{position:sticky;top:65px;z-index:3;backdrop-filter:blur(14px);background:rgba(8,20,12,.94);box-shadow:0 8px 22px #0005}
+#session .exercise-block{padding:15px 0}
+#session .exercise-title strong{font-size:15px}
+#session .set-row{grid-template-columns:25px minmax(0,1fr) 65px 65px 48px}
+#session .set-row button{padding:9px 7px}
+#session> .btn.primary{position:sticky;bottom:80px;box-shadow:0 6px 24px #0009}
+.nav{padding-top:8px}
+.nav button{min-height:48px;gap:4px}
+.nav .ico{font-size:20px}
+@media(min-width:700px){
+ .app{max-width:760px}
+ #page-home .grid>.card:first-child{grid-column:span 8}
+ #page-home .grid>.card:nth-child(2){grid-column:span 4}
+ #page-home .grid>.card:nth-child(3){grid-column:span 12}
+ #page-home .grid>.card:nth-child(4){grid-column:span 7}
+ #page-home .grid>.card:nth-child(5){grid-column:span 5}
+ #workoutList .item{grid-template-columns:minmax(0,1fr) auto}
+ #page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6){grid-column:span 6}
+}
+@media(max-width:390px){
+ .hero h1{font-size:29px}
+ #page-home .grid>.card:nth-child(3) .row{gap:10px}
+ #page-home .grid>.card:nth-child(3) .metric{font-size:24px}
+ #workoutList .item>div:last-child{gap:5px}
+ #workoutList .item .btn{padding:9px 7px;font-size:10px}
+ #session .set-row{grid-template-columns:22px minmax(0,1fr) 53px 53px 43px;gap:4px}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></header>
 <section id="onboarding" class="onboard" hidden>
