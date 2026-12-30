@@ -1,1 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050806">
+<title>IRON RANK | Train With Intent</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050806;
+  --panel: #111a13;
+  --panel2: #19281c;
+  --green: #9aff65;
+  --green2: #c6ff98;
+  --border: #29422e;
+  --text: #f5fff4;
+  --muted: #a2b5a5;
+  --red: #ff9292;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% -15%,
+    #24432a,
+    transparent 55%
+  ), var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  padding: 16px 16px 110px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--green); }
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+  color: var(--green);
+}
+
+.muted { color: var(--muted); }
+
+.page { display: none; }
+.page.active { display: block; }
+
+.hero { padding: 26px 0 18px; }
+
+.hero h1 {
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card {
+  grid-column: span 12;
+  background: linear-gradient(145deg, #17271b, #0c130e);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 18px;
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.card.feature {
+  background: radial-gradient(
+    circle at 95% 10%,
+    #347a3d77,
+    transparent 50%
+  ), linear-gradient(130deg, #193a22, #09120b);
+  border-color: #4a7d48;
+}
+
+.card h2 { font-size: 17px; margin: 0 0 12px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.big { font-size: 30px; font-weight: 900; }
+
+.btn {
+  background: #203025;
+  border: 1px solid #39543e;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-weight: 750;
+}
+
+.btn.primary {
+  background: linear-gradient(110deg, #7df34e, #c6ff98);
+  border: 0;
+  color: #071308;
+}
+
+.btn.danger { color: var(--red); }
+.btn:disabled { opacity: .5; }
+
+.bar {
+  height: 9px;
+  background: #283d2b;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #38dc53, #b7ff83);
+  width: 0;
+}
+
+.rank-badge {
+  width: 76px;
+  height: 76px;
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #baff8d, #288e3a);
+  color: #0a160b;
+  font-size: 30px;
+  font-weight: 1000;
+  box-shadow: 0 0 26px #6fff4a33;
+}
+
+.list { display: grid; gap: 9px; }
+
+.item {
+  padding: 13px;
+  background: #0d170f;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.item strong { display: block; }
+.item small { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid #3e7040;
+  border-radius: 99px;
+  color: #b7ff9a;
+  background: #1b3920;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.field label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+input, select {
+  min-width: 0;
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  background: #08110a;
+  border: 1px solid #35503a;
+  color: white;
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: 1fr 75px 75px 55px;
+  gap: 7px;
+  align-items: end;
+}
+
+.set-grid label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.set-grid button { padding: 11px 4px; }
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  background: #060d08f5;
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.nav button {
+  border: 0;
+  background: none;
+  color: #9aac9c;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 10px;
+  padding: 7px 4px;
+}
+
+.nav button b { font-size: 19px; }
+.nav button.active { color: var(--green); }
+
+.hidden { display: none !important; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 22px;
+  border: 1px dashed #36523a;
+  border-radius: 13px;
+}
+
+.notice { font-size: 12px; color: var(--muted); }
+
+#authGate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #050806fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#authGate .card {
+  width: min(100%, 430px);
+}
+
+@media (min-width: 700px) {
+  .half { grid-column: span 6; }
+  .third { grid-column: span 4; }
+}
+
+@media (max-width: 400px) {
+  .app { padding: 11px 11px 105px; }
+  .card { padding: 14px; }
+  .set-grid { grid-template-columns: 1fr 63px 63px 47px; gap: 5px; }
+  .btn { padding: 10px; }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div id="authGate">
+  <div class="card">
+    <div class="logo">IRON <span>RANK</span></div>
+    <h2 style="margin-top:20px">Welcome back</h2>
+    <p class="muted">Sign in to your IRON RANK account.</p>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password"
+               autocomplete="current-password" minlength="8" required>
+      </div>
+      <button class="btn primary" id="signInBtn" type="submit"
+              style="width:100%">Sign in</button>
+    </form>
+
+    <button class="btn" id="signUpBtn" type="button"
+            style="width:100%;margin-top:9px">Create account</button>
+    <p class="notice" id="authMessage" role="status">
+      Sign in or create a free account.
+    </p>
+  </div>
+</div>
+
+<main class="app">
+<header>
+  <div>
+    <div class="logo">IRON <span>RANK</span></div>
+    <div class="eyebrow">YOUR TRAINING. YOUR RANK.</div>
+  </div>
+  <button class="btn" onclick="showPage('profile')">Profile</button>
+</header>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">YOUR TRAINING HUB</div>
+    <h1>Train with intent.</h1>
+    <p class="muted">Every session moves you forward.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card feature">
+      <div class="row">
+        <div>
+          <div class="eyebrow">CURRENT RANK</div>
+          <div class="big" id="homeRank">Rookie</div>
+          <div class="muted" id="homeXP">0 XP</div>
+        </div>
+        <div class="rank-badge" id="rankLetter">R</div>
+      </div>
+      <div class="bar" style="margin-top:15px">
+        <div id="xpBar"></div>
+      </div>
+      <small class="muted" id="nextXP"></small>
+    </div>
+
+    <div class="card half">
+      <div class="eyebrow">WORKOUTS COMPLETED</div>
+      <div class="big" id="homeCount">0</div>
+    </div>
+
+    <div class="card half">
+      <div class="eyebrow">PERSONAL RECORDS</div>
+      <div class="big" id="homePR">0</div>
+    </div>
+
+    <div class="card">
+      <h2>Ready to train?</h2>
+      <p class="muted">Choose a saved routine or create a new one.</p>
+      <button class="btn primary" onclick="showPage('train')">
+        ▶ Start workout
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>Recent activity</h2>
+      <div id="recent" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="train" class="page">
+  <div class="hero">
+    <div class="eyebrow">TRAIN SMARTER</div>
+    <h1>My workouts</h1>
+    <p class="muted">Create routines, log sets and track your progress.</p>
+  </div>
+
+  <div class="row" style="margin-bottom:15px">
+    <button class="btn primary" onclick="toggleBuilder()">
+      ＋ Create workout
+    </button>
+    <button class="btn" onclick="addTemplate()">
+      Add full-body template
+    </button>
+  </div>
+
+  <div class="card hidden" id="builder">
+    <h2>Workout builder</h2>
+
+    <div class="field">
+      <label for="routineName">Workout name</label>
+      <input id="routineName" maxlength="50"
+             placeholder="e.g. Push day">
+    </div>
+
+    <div id="builderRows" class="list"></div>
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="addBuilderRow()">
+        ＋ Add exercise
+      </button>
+      <button class="btn primary" onclick="saveRoutine()">
+        Save workout
+      </button>
+    </div>
+  </div>
+
+  <div id="routineList" class="list"></div>
+  <div id="session" class="card hidden" style="margin-top:15px"></div>
+</section>
+
+<section id="library" class="page">
+  <div class="hero">
+    <div class="eyebrow">EXERCISE LIBRARY</div>
+    <h1>Find your movement.</h1>
+  </div>
+
+  <div class="field">
+    <label for="search">Search exercises</label>
+    <input id="search" placeholder="Bench, squat, row..."
+           oninput="renderLibrary()">
+  </div>
+
+  <div class="field">
+    <label for="muscle">Muscle group</label>
+    <select id="muscle" onchange="renderLibrary()">
+      <option>All</option>
+      <option>Chest</option>
+      <option>Back</option>
+      <option>Legs</option>
+      <option>Shoulders</option>
+      <option>Arms</option>
+      <option>Core</option>
+      <option>Cardio</option>
+    </select>
+  </div>
+
+  <div id="exerciseList" class="list"></div>
+</section>
+
+<section id="progress" class="page">
+  <div class="hero">
+    <div class="eyebrow">YOUR PROGRESS</div>
+    <h1>Numbers don't lie.</h1>
+  </div>
+
+  <div class="grid">
+    <div class="card third">
+      <div class="eyebrow">SESSIONS</div>
+      <div class="big" id="statSessions">0</div>
+    </div>
+
+    <div class="card third">
+      <div class="eyebrow">SETS</div>
+      <div class="big" id="statSets">0</div>
+    </div>
+
+    <div class="card third">
+      <div class="eyebrow">TOTAL VOLUME</div>
+      <div class="big" id="statVolume">0</div>
+      <small class="muted">kg</small>
+    </div>
+
+    <div class="card">
+      <h2>Personal records</h2>
+      <div id="prList" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Workout history</h2>
+      <div id="historyList" class="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rank" class="page">
+  <div class="hero">
+    <div class="eyebrow">EARN YOUR STATUS</div>
+    <h1>Rise through the ranks.</h1>
+  </div>
+
+  <div class="card feature">
+    <div class="row">
+      <div>
+        <div class="eyebrow">CURRENT RANK</div>
+        <div class="big" id="rankTitle">Rookie</div>
+        <div class="muted" id="rankXP">0 XP</div>
+      </div>
+      <div class="rank-badge" id="rankBadge">R</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Rank ladder</h2>
+    <div id="ladder" class="list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Weekly challenge</h2>
+    <p class="muted">Complete three workouts this week.</p>
+    <div class="bar"><div id="challengeBar"></div></div>
+    <p id="challengeText" class="notice"></p>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <div class="hero">
+    <div class="eyebrow">YOUR PROFILE</div>
+    <h1>IRON RANK athlete</h1>
+  </div>
+
+  <div class="card">
+    <h2>Display name</h2>
+    <div class="field">
+      <label for="displayName">Name</label>
+      <input id="displayName" maxlength="24"
+             placeholder="Athlete">
+    </div>
+    <button class="btn primary" onclick="saveName()">
+      Save profile
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Account and data</h2>
+    <p class="notice">
+      Your workouts are saved to your Supabase account when cloud
+      synchronisation succeeds. Keep a backup of your training data.
+    </p>
+    <div class="row">
+      <button class="btn" onclick="exportData()">↓ Export backup</button>
+      <button class="btn" onclick="signOutIron()">Sign out</button>
+    </div>
+    <p class="notice" id="syncStatus">Cloud sync: checking...</p>
+  </div>
+</section>
+</main>
+
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <button data-tab="home" class="active" onclick="showPage('home')">
+      <b>⌂</b>Home
+    </button>
+    <button data-tab="train" onclick="showPage('train')">
+      <b>▤</b>Train
+    </button>
+    <button data-tab="library" onclick="showPage('library')">
+      <b>✣</b>Library
+    </button>
+    <button data-tab="progress" onclick="showPage('progress')">
+      <b>↗</b>Progress
+    </button>
+    <button data-tab="rank" onclick="showPage('rank')">
+      <b>♜</b>Rank
+    </button>
+  </div>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const SUPABASE_URL = "https://kqlqwbhtwietuyrzxogy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pmI_BaRKIhl3F5YWu_3iIw_6GHUx-u8";
+
+const cloud = window.supabase?.createClient?.(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storageKey: "iron-rank-supabase-auth"
+    }
+  }
+);
+
+const EXERCISES = [
+  ["Barbell Bench Press", "Chest"],
+  ["Incline Dumbbell Press", "Chest"],
+  ["Push-up", "Chest"],
+  ["Cable Fly", "Chest"],
+  ["Lat Pulldown", "Back"],
+  ["Seated Cable Row", "Back"],
+  ["Pull-up", "Back"],
+  ["Dumbbell Row", "Back"],
+  ["Squat", "Legs"],
+  ["Leg Press", "Legs"],
+  ["Romanian Deadlift", "Legs"],
+  ["Leg Curl", "Legs"],
+  ["Dumbbell Shoulder Press", "Shoulders"],
+  ["Lateral Raise", "Shoulders"],
+  ["Face Pull", "Shoulders"],
+  ["Dumbbell Curl", "Arms"],
+  ["Hammer Curl", "Arms"],
+  ["Triceps Pushdown", "Arms"],
+  ["Plank", "Core"],
+  ["Cable Crunch", "Core"],
+  ["Treadmill", "Cardio"],
+  ["Exercise Bike", "Cardio"]
+];
+
+const RANKS = [
+  ["Rookie", 0],
+  ["Iron", 100],
+  ["Bronze", 300],
+  ["Silver", 650],
+  ["Gold", 1100],
+  ["Platinum", 1800],
+  ["Diamond", 2800],
+  ["Elite", 4200]
+];
+
+let state = {
+  profile: null,
+  workouts: [],
+  history: [],
+  weights: [],
+  prs: {},
+  xp: 0,
+  achievements: []
+};
+
+let cloudUser = null;
+let cloudLoading = false;
+let cloudTimer = null;
+let cloudRevision = 0;
+let builder = [];
+let session = null;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function normaliseState(value) {
+  const result = { ...state, ...(value || {}) };
+  result.workouts = Array.isArray(result.workouts) ? result.workouts : [];
+  result.history = Array.isArray(result.history) ? result.history : [];
+  result.prs = result.prs && typeof result.prs === "object"
+    ? result.prs : {};
+  result.xp = Number(result.xp) || 0;
+  return result;
+}
+
+function syncMessage(message) {
+  $("syncStatus").textContent = "Cloud sync: " + message;
+}
+
+function save() {
+  localStorage.setItem("ironrank-v3", JSON.stringify(state));
+  queueCloudSave();
+}
+
+function queueCloudSave() {
+  if (!cloudUser || cloudLoading) return;
+  cloudRevision++;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(pushCloud, 900);
+}
+
+async function pushCloud() {
+  if (!cloudUser || cloudLoading) return;
+
+  const revision = cloudRevision;
+  const payload = JSON.parse(JSON.stringify(state));
+
+  syncMessage("saving...");
+
+  const { error } = await cloud
+    .from("user_app_data")
+    .upsert({
+      user_id: cloudUser.id,
+      payload,
+      updated_at: new Date().toISOString()
+    }, {
+      onConflict: "user_id"
+    });
+
+  if (error) {
+    syncMessage("save failed: " + error.message);
+    return;
+  }
+
+  syncMessage("saved");
+
+  if (revision !== cloudRevision) queueCloudSave();
+}
+
+async function enterCloud(user) {
+  if (!user) return;
+
+  cloudLoading = true;
+  cloudUser = user;
+  syncMessage("loading account...");
+
+  const { data: row, error } = await cloud
+    .from("user_app_data")
+    .select("payload")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    cloudUser = null;
+    cloudLoading = false;
+    $("authMessage").textContent =
+      "Could not load account data: " + error.message;
+    syncMessage("unavailable");
+    return;
+  }
+
+  if (row?.payload && typeof row.payload === "object") {
+    state = normaliseState(row.payload);
+    localStorage.setItem("ironrank-v3", JSON.stringify(state));
+    syncMessage("loaded from account");
+  } else {
+    state = {
+      profile: null,
+      workouts: [],
+      history: [],
+      weights: [],
+      prs: {},
+      xp: 0,
+      achievements: []
+    };
+    syncMessage("new account, no cloud training yet");
+  }
+
+  cloudLoading = false;
+  $("authGate").style.display = "none";
+  render();
+  renderLibrary();
+}
+
+async function signOutIron() {
+  clearTimeout(cloudTimer);
+  if (cloudUser && cloudRevision) await pushCloud();
+  await cloud?.auth.signOut();
+  cloudUser = null;
+  $("authGate").style.display = "flex";
+  $("authMessage").textContent = "Signed out";
+  syncMessage("signed out");
+}
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!cloud) {
+    $("authMessage").textContent =
+      "Supabase could not load. Check your connection.";
+    return;
+  }
+
+  const button = $("signInBtn");
+  button.disabled = true;
+  $("authMessage").textContent = "Signing in...";
+
+  try {
+    const { data, error } = await cloud.auth.signInWithPassword({
+      email: $("authEmail").value.trim(),
+      password: $("authPassword").value
+    });
+
+    if (error) throw error;
+    await enterCloud(data.user);
+  } catch (error) {
+    $("authMessage").textContent =
+      error.message || "Sign-in failed";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("signUpBtn").addEventListener("click", async () => {
+  if (!cloud) {
+    $("authMessage").textContent = "Supabase is unavailable.";
+    return;
+  }
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  if (!email || password.length < 8) {
+    $("authMessage").textContent =
+      "Enter an email and a password of at least 8 characters.";
+    return;
+  }
+
+  const button = $("signUpBtn");
+  button.disabled = true;
+
+  try {
+    const { data, error } = await cloud.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await enterCloud(data.user);
+    } else {
+      $("authMessage").textContent =
+        "Check your email to confirm your account, then sign in.";
+    }
+  } catch (error) {
+    $("authMessage").textContent =
+      error.message || "Account creation failed";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function bootCloud() {
+  if (!cloud) {
+    $("authMessage").textContent =
+      "Supabase did not load. Check your internet connection.";
+    return;
+  }
+
+  try {
+    const { data, error } = await cloud.auth.getSession();
+    if (error) throw error;
+
+    if (data.session?.user) {
+      await enterCloud(data.session.user);
+    } else {
+      $("authMessage").textContent =
+        "Sign in or create an account.";
+    }
+  } catch (error) {
+    $("authMessage").textContent =
+      "Session restore failed: " + error.message;
+  }
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(element => {
+    element.classList.toggle("active", element.id === page);
+  });
+
+  document.querySelectorAll("[data-tab]").forEach(element => {
+    element.classList.toggle(
+      "active",
+      element.dataset.tab === page
+    );
+  });
+
+  if (page === "library") renderLibrary();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function currentRank() {
+  let index = 0;
+
+  for (let i = 0; i < RANKS.length; i++) {
+    if (state.xp >= RANKS[i][1]) index = i;
+  }
+
+  return {
+    name: RANKS[index][0],
+    low: RANKS[index][1],
+    next: RANKS[index + 1]?.[1] ?? RANKS[index][1],
+    letter: RANKS[index][0][0]
+  };
+}
+
+function render() {
+  const rank = currentRank();
+
+  $("homeRank").textContent = rank.name;
+  $("rankTitle").textContent = rank.name;
+  $("homeXP").textContent = state.xp + " XP";
+  $("rankXP").textContent = state.xp + " XP";
+  $("rankLetter").textContent = rank.letter;
+  $("rankBadge").textContent = rank.letter;
+
+  const percentage = rank.next === rank.low
+    ? 100
+    : Math.max(
+        0,
+        Math.min(
+          100,
+          (state.xp - rank.low) / (rank.next - rank.low) * 100
+        )
+      );
+
+  $("xpBar").style.width = percentage + "%";
+
+  $("nextXP").textContent = rank.next === rank.low
+    ? "Highest rank achieved"
+    : Math.max(0, rank.next - state.xp) + " XP until next rank";
+
+  $("homeCount").textContent = state.history.length;
+  $("statSessions").textContent = state.history.length;
+  $("homePR").textContent = Object.keys(state.prs).length;
+
+  $("statSets").textContent = state.history.reduce(
+    (total, workout) => total + (workout.sets || []).length, 0
+  );
+
+  const volume = state.history.reduce((total, workout) => {
+    return total + (workout.sets || []).reduce((sum, set) => {
+      return sum +
+        (Number(set.weight) || 0) *
+        (Number(set.reps) || 0);
+    }, 0);
+  }, 0);
+
+  $("statVolume").textContent =
+    Math.round(volume).toLocaleString("en-GB");
+
+  $("recent").innerHTML = state.history.slice(0, 3).map(workout => `
+    <div class="item">
+      <strong>${escapeHTML(workout.workout)}</strong>
+      <small>
+        ${new Date(workout.date).toLocaleDateString("en-GB")}
+        · ${(workout.sets || []).length} sets
+      </small>
+    </div>
+  `).join("") || '<div class="empty">Your training journey starts here.</div>';
+
+  $("routineList").innerHTML = state.workouts.map(workout => `
+    <div class="item">
+      <div class="row">
+        <div>
+          <strong>${escapeHTML(workout.name)}</strong>
+          <small>${(workout.exercises || []).length} exercises</small>
+        </div>
+        <div class="row">
+          <button class="btn primary"
+                  data-action="start"
+                  data-id="${escapeHTML(workout.id)}">▶ Start</button>
+          <button class="btn danger"
+                  data-action="delete"
+                  data-id="${escapeHTML(workout.id)}">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join("") || '<div class="empty">Create your first workout.</div>';
+
+  $("prList").innerHTML = Object.entries(state.prs).map(([name, record]) => `
+    <div class="item row">
+      <strong>${escapeHTML(name)}</strong>
+      <span class="badge">
+        ${Number(record.weight) || 0} kg ×
+        ${Number(record.reps) || 0}
+      </span>
+    </div>
+  `).join("") || '<div class="empty">Your personal records appear here.</div>';
+
+  $("historyList").innerHTML = state.history.slice(0, 20).map(workout => `
+    <div class="item">
+      <strong>${escapeHTML(workout.workout)}</strong>
+      <small>
+        ${new Date(workout.date).toLocaleDateString("en-GB")}
+        · ${(workout.sets || []).length} sets
+      </small>
+    </div>
+  `).join("") || '<div class="empty">No completed sessions yet.</div>';
+
+  $("ladder").innerHTML = RANKS.map(([name, xp]) => `
+    <div class="item row">
+      <strong>${name}</strong>
+      <span class="badge">
+        ${state.xp >= xp ? "Unlocked" : xp + " XP"}
+      </span>
+    </div>
+  `).join("");
+
+  const monday = new Date();
+  monday.setDate(
+    monday.getDate() - ((monday.getDay() + 6) % 7)
+  );
+  monday.setHours(0, 0, 0, 0);
+
+  const weeklyCount = state.history.filter(
+    workout => new Date(workout.date) >= monday
+  ).length;
+
+  $("challengeBar").style.width =
+    Math.min(100, weeklyCount / 3 * 100) + "%";
+
+  $("challengeText").textContent =
+    Math.min(3, weeklyCount) + " / 3 workouts this week";
+
+  $("displayName").value = state.profile?.name || "";
+}
+
+$("routineList").addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  if (button.dataset.action === "start") {
+    startSession(button.dataset.id);
+  }
+
+  if (button.dataset.action === "delete") {
+    deleteRoutine(button.dataset.id);
+  }
+});
+
+function renderLibrary() {
+  const query = $("search").value.toLowerCase();
+  const muscle = $("muscle").value;
+
+  $("exerciseList").innerHTML = EXERCISES
+    .filter(exercise =>
+      (muscle === "All" || exercise[1] === muscle) &&
+      exercise[0].toLowerCase().includes(query)
+    )
+    .map(exercise => `
+      <div class="item row">
+        <div>
+          <strong>${exercise[0]}</strong>
+          <small>${exercise[1]}</small>
+        </div>
+        <span class="badge">Exercise</span>
+      </div>
+    `).join("") || '<div class="empty">No matching exercises.</div>';
+}
+
+function toggleBuilder() {
+  $("builder").classList.toggle("hidden");
+
+  if (!$("builder").classList.contains("hidden") && !builder.length) {
+    addBuilderRow();
+  }
+}
+
+function addBuilderRow() {
+  builder.push({
+    name: EXERCISES[0][0],
+    sets: 3,
+    reps: "8-12",
+    rest: 90
+  });
+  renderBuilder();
+}
+
+function renderBuilder() {
+  $("builderRows").innerHTML = builder.map((exercise, index) => `
+    <div class="item">
+      <div class="field">
+        <label>Exercise</label>
+        <select data-builder="${index}" data-field="name">
+          ${EXERCISES.map(item => `
+            <option ${item[0] === exercise.name ? "selected" : ""}>
+              ${item[0]}
+            </option>
+          `).join("")}
+        </select>
+      </div>
+
+      <div class="set-grid">
+        <div>
+          <label>Sets</label>
+          <input type="number" min="1" max="12"
+                 value="${exercise.sets}"
+                 data-builder="${index}" data-field="sets">
+        </div>
+        <div>
+          <label>Reps</label>
+          <input value="${escapeHTML(exercise.reps)}"
+                 data-builder="${index}" data-field="reps">
+        </div>
+        <div>
+          <label>Rest (s)</label>
+          <input type="number" min="0" max="600"
+                 value="${exercise.rest}"
+                 data-builder="${index}" data-field="rest">
+        </div>
+        <button class="btn danger" data-remove="${index}"
+                aria-label="Remove exercise">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("builderRows").addEventListener("change", event => {
+  const element = event.target;
+  const index = Number(element.dataset.builder);
+  if (!Number.isInteger(index) || !builder[index]) return;
+  const field = element.dataset.field;
+  if (!["name", "sets", "reps", "rest"].includes(field)) return;
+  builder[index][field] = ["sets", "rest"].includes(field)
+    ? Number(element.value)
+    : element.value;
+});
+
+$("builderRows").addEventListener("click", event => {
+  const button = event.target.closest("[data-remove]");
+  if (!button) return;
+  builder.splice(Number(button.dataset.remove), 1);
+  renderBuilder();
+});
+
+function saveRoutine() {
+  const name = $("routineName").value.trim();
+
+  if (!name || !builder.length) {
+    alert("Enter a workout name and add an exercise.");
+    return;
+  }
+
+  state.workouts.push({
+    id: "w" + Date.now(),
+    name,
+    exercises: builder.map(exercise => ({
+      ...exercise,
+      muscle: EXERCISES.find(
+        item => item[0] === exercise.name
+      )?.[1] || "Other",
+      sets: Math.max(1, Math.min(12, Math.floor(exercise.sets) || 3)),
+      rest: Math.max(0, Math.min(600, Math.floor(exercise.rest) || 0))
+    }))
+  });
+
+  builder = [];
+  $("routineName").value = "";
+  $("builder").classList.add("hidden");
+  save();
+  render();
+}
+
+function addTemplate() {
+  state.workouts.push({
+    id: "w" + Date.now(),
+    name: "Full Body",
+    exercises: [
+      "Squat",
+      "Barbell Bench Press",
+      "Lat Pulldown",
+      "Dumbbell Shoulder Press",
+      "Plank"
+    ].map(name => ({
+      name,
+      muscle: EXERCISES.find(item => item[0] === name)?.[1],
+      sets: 3,
+      reps: "8-12",
+      rest: 90
+    }))
+  });
+
+  save();
+  render();
+}
+
+function deleteRoutine(id) {
+  if (!confirm("Delete this saved routine?")) return;
+  state.workouts = state.workouts.filter(workout => workout.id !== id);
+  save();
+  render();
+}
+
+function startSession(id) {
+  const workout = state.workouts.find(item => item.id === id);
+  if (!workout) return;
+
+  session = {
+    workout: workout.name,
+    start: new Date().toISOString(),
+    sets: (workout.exercises || []).flatMap(exercise =>
+      Array.from({
+        length: Math.max(1, Math.min(12, Number(exercise.sets) || 3))
+      }, (_, index) => ({
+        exercise: exercise.name,
+        muscle: exercise.muscle,
+        set: index + 1,
+        weight: 0,
+        reps: parseInt(exercise.reps, 10) || 10,
+        done: false
+      }))
+    )
+  };
+
+  showPage("train");
+  $("session").classList.remove("hidden");
+  renderSession();
+  $("session").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderSession() {
+  if (!session) return;
+
+  const groups = {};
+
+  session.sets.forEach((set, index) => {
+    (groups[set.exercise] ??= []).push({ ...set, index });
+  });
+
+  $("session").innerHTML = `
+    <div class="row">
+      <h2>${escapeHTML(session.workout)}</h2>
+      <button class="btn danger" id="cancelSession">Cancel</button>
+    </div>
+    <p class="muted">Enter weight in kg and mark completed sets.</p>
+
+    ${Object.entries(groups).map(([name, sets]) => `
+      <div style="margin:17px 0">
+        <h3>${escapeHTML(name)}</h3>
+
+        ${sets.map(set => `
+          <div class="set-grid" style="margin-bottom:8px">
+            <div>
+              <label>Set ${set.set} · Weight kg</label>
+              <input type="number" min="0" step="0.5"
+                     value="${set.weight}"
+                     data-set="${set.index}" data-field="weight">
+            </div>
+            <div>
+              <label>Reps</label>
+              <input type="number" min="1"
+                     value="${set.reps}"
+                     data-set="${set.index}" data-field="reps">
+            </div>
+            <div>
+              <label>Status</label>
+              <span class="badge">${set.done ? "Done" : "Open"}</span>
+            </div>
+            <button class="btn ${set.done ? "primary" : ""}"
+                    data-toggle="${set.index}">✓</button>
+          </div>
+        `).join("")}
+      </div>
+    `).join("")}
+
+    <button class="btn primary" id="finishSession"
+            style="width:100%">Finish workout</button>
+  `;
+}
+
+$("session").addEventListener("change", event => {
+  if (!session) return;
+  const element = event.target;
+  const index = Number(element.dataset.set);
+  if (!Number.isInteger(index) || !session.sets[index]) return;
+  const field = element.dataset.field;
+  if (!["weight", "reps"].includes(field)) return;
+  session.sets[index][field] = Math.max(
+    field === "reps" ? 1 : 0,
+    Number(element.value) || 0
+  );
+});
+
+$("session").addEventListener("click", event => {
+  if (event.target.id === "cancelSession") {
+    if (confirm("Discard this session?")) {
+      session = null;
+      $("session").classList.add("hidden");
+    }
+    return;
+  }
+
+  if (event.target.id === "finishSession") {
+    finishSession();
+    return;
+  }
+
+  const button = event.target.closest("[data-toggle]");
+  if (!button || !session) return;
+  const index = Number(button.dataset.toggle);
+  session.sets[index].done = !session.sets[index].done;
+  renderSession();
+});
+
+function finishSession() {
+  if (!session) return;
+
+  const completed = session.sets.filter(set => set.done);
+
+  if (!completed.length) {
+    alert("Complete at least one set first.");
+    return;
+  }
+
+  const record = {
+    ...session,
+    date: new Date().toISOString(),
+    sets: completed
+  };
+
+  state.history.unshift(record);
+  state.xp += 25 + completed.length * 5;
+
+  completed.forEach(set => {
+    const previous = state.prs[set.exercise];
+
+    if (
+      set.weight > 0 &&
+      (!previous ||
+        set.weight > previous.weight ||
+        (set.weight === previous.weight && set.reps > previous.reps))
+    ) {
+      state.prs[set.exercise] = {
+        weight: set.weight,
+        reps: set.reps,
+        date: record.date
+      };
+    }
+  });
+
+  session = null;
+  $("session").classList.add("hidden");
+
+  save();
+  render();
+  alert("Workout saved! XP earned.");
+  showPage("home");
+}
+
+function saveName() {
+  state.profile = {
+    ...(state.profile || {}),
+    name: $("displayName").value.trim() || "Athlete"
+  };
+  save();
+  render();
+  alert("Profile saved.");
+}
+
+function exportData() {
+  const blob = new Blob(
+    [JSON.stringify(state, null, 2)],
+    { type: "application/json" }
+  );
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "iron-rank-backup.json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+render();
+renderLibrary();
+bootCloud();
+</script>
+</body>
+</html>
