@@ -168,3 +168,6 @@ create policy "Users manage their own app data"
 on public.user_app_data for all
 using (user_id = auth.uid())
 with check (user_id = auth.uid());
+
+-- Allow signed-in users to access their own cloud backup row (RLS still isolates each account).
+grant select, insert, update, delete on table public.user_app_data to authenticated;
