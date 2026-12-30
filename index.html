@@ -461,6 +461,76 @@ body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16
 .nav button.active:before{background:#8cff49;box-shadow:0 0 14px #8cff49}
 @media(max-width:430px){.workout-tile{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}.workout-photo{min-height:138px}.workout-art{font-size:34px}.workout-actions{grid-template-columns:minmax(0,1fr) auto auto;gap:4px}.workout-actions .btn{font-size:10px;padding:8px 6px}.workout-actions .btn.primary{min-width:0}.workout-tile-copy{gap:7px}.workout-tile-heading strong{font-size:13px}}
 @media(min-width:700px){#workoutList{grid-template-columns:1fr 1fr}.workout-tile{grid-template-columns:80px minmax(0,1fr)}}
+
+/* IRON RANK visual system refinement */
+:root{--green:#9aff65;--green2:#d0ffac;--panel:#111b14;--panel2:#19271c;--line:#2a4230}
+body{background:radial-gradient(ellipse at 50% -24%,#28452d 0%,#0a100c 52%);letter-spacing:-.12px}
+.app{padding-top:12px}
+.top{border-bottom-color:#263d2b;padding-bottom:13px}
+.brand{letter-spacing:2.5px}
+.tag{letter-spacing:1.7px}
+.tabs{gap:8px;padding:13px 0 7px}
+.tab{border-radius:999px;padding:9px 14px;background:#111b14;border-color:#293e2e;font-size:12px;font-weight:800}
+.tab.active{background:#c0ff98;color:#101a12;border-color:#c0ff98}
+.hero{padding-top:22px}
+.hero h1{letter-spacing:-1.25px;font-weight:950}
+.card{background:linear-gradient(145deg,rgba(25,39,28,.98),rgba(13,21,15,.98));border-color:#2a4030;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.card h2{letter-spacing:-.35px;font-weight:850}
+.badge{border:1px solid #38583b;background:#1c3020;color:#c2f5a3;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850}
+.btn{transition:transform .15s ease,filter .15s ease;border-radius:12px}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#caff9e,#87ed54);box-shadow:0 5px 16px rgba(133,239,85,.12)}
+#page-home .grid{gap:11px}
+#page-home .grid>.card:first-child{min-height:172px;border-color:#426b43;position:relative;overflow:hidden}
+#page-home .grid>.card:first-child:after{content:"";position:absolute;width:155px;height:155px;border:1px solid #9aff6520;border-radius:50%;right:-60px;bottom:-90px;box-shadow:0 0 0 20px #9aff6508,0 0 0 42px #9aff6505}
+.rankmark{background:radial-gradient(circle at 35% 25%,#caff9b,#3d813e 55%,#142b18);border:1px solid #a6f17d;color:#102013;box-shadow:0 0 26px #8df45b25}
+#weekdays .day{flex:1;min-width:0;border:1px solid #2c4430;background:#0c150e;border-radius:12px;padding:10px 2px;text-align:center}
+#weekdays .day.done{background:#24452a;border-color:#83e95b;color:#d6ffb9}
+#nextWorkout{padding-top:5px}
+#nextWorkout .row{background:#0c150e;border:1px solid #2a4130;border-radius:14px;padding:12px}
+#nextWorkout .row>div:first-child strong{font-size:14px}
+#nextWorkout .row>div:last-child{justify-content:flex-end}
+#page-progress .grid{gap:11px}
+#page-progress .grid>.card:nth-child(-n+4){background:linear-gradient(145deg,#1a3020,#101a13);min-height:100px}
+#page-progress .big{font-size:29px;color:#c8ffa8}
+.chart{display:block;width:100%;min-height:145px;margin-top:10px;border:1px solid #263c2a;border-radius:14px;background:linear-gradient(180deg,#0d180f,#0a120c);padding:7px}
+.weekly-progress{padding:12px;border:1px solid #2a4230;border-radius:14px;background:#0d160f}
+#page-rank .grid{gap:11px}
+#page-rank .grid>.card:first-child{background:radial-gradient(circle at 85% 10%,#315b35,transparent 46%),linear-gradient(145deg,#1a3020,#0c150e);border-color:#4b7946}
+#rankLadder .item,#questList .item{background:#0d160f;border-color:#293e2d;border-radius:13px;margin-bottom:7px}
+#rankLadder .item:first-child{border-color:#8ce65d}
+#achievementGrid .card{background:linear-gradient(145deg,#17271b,#0c150e)}
+.exercise-card{border:1px solid #2b4430;background:linear-gradient(110deg,#18281c,#0e1710);border-radius:15px;padding:12px;gap:12px}
+.exercise-symbol{background:radial-gradient(circle,#315c35,#142719);border:1px solid #4b7649;color:#c5ff9d;border-radius:13px;width:48px;height:48px;display:grid;place-items:center;font-size:22px}
+.exercise-info strong{font-size:13px}
+.exercise-info small{color:#a9bcae}
+.exercise-meta{font-size:10px;color:#91a995}
+#muscleFilters{gap:7px}
+#muscleFilters .chip{border-radius:999px;padding:8px 12px;font-size:11px}
+#muscleFilters .chip.selected{background:#baff8e;color:#142015;border-color:#baff8e}
+#page-library .field input{border-radius:13px;background:#0d170f;border-color:#304a35}
+#page-workouts .workout-tile{display:grid;align-items:stretch;overflow:hidden}
+.workout-photo{border-radius:13px;position:relative;overflow:hidden}
+.workout-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#071009b8)}
+.workout-photo span{z-index:1;position:absolute;bottom:8px;left:8px;color:#c8ffae}
+.workout-tile-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.workout-tile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:5px}
+.workout-count{font-size:8px;white-space:nowrap;color:#b9f99a;background:#203c24;border-radius:5px;padding:4px 5px}
+.workout-facts{display:flex;flex-wrap:wrap;font-size:10px}
+.workout-actions{margin-top:4px}
+.workout-actions .btn{white-space:nowrap}
+#session{border-color:#4b7946;background:linear-gradient(145deg,#17291b,#0a130c)}
+#session .btn.primary{min-height:42px}
+#session input{background:#0a130c;border-color:#38513b;border-radius:9px}
+#session .item{border-color:#2d4531;background:#101a12}
+#page-profile .card{border-color:#2b4530}
+.nav{background:rgba(7,13,9,.94);backdrop-filter:blur(18px);border-top:1px solid #29412e}
+.navinner{max-width:760px}
+.nav button{font-size:9px;letter-spacing:.15px}
+.nav button .ico{font-size:19px}
+.nav button.active{color:#baff8e}
+.nav button.active:before{height:3px;border-radius:9px}
+@media(max-width:520px){.app{padding-left:13px;padding-right:13px}.hero{padding-top:18px}.card{padding:14px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}#page-home .grid>.card:first-child{min-height:150px}#page-home .grid>.card:nth-child(2){grid-column:span 5}#page-home .grid>.card:nth-child(3){grid-column:span 7}#page-progress .grid>.card:nth-child(-n+3){grid-column:span 4;padding:11px 9px;min-height:86px}#page-progress .grid>.card:nth-child(-n+3) .big{font-size:23px}#page-progress .grid>.card:nth-child(4){grid-column:span 12}.navinner{gap:0}.nav button{min-width:0;padding:8px 3px}.workout-tile{grid-template-columns:74px minmax(0,1fr)}.workout-actions{grid-template-columns:minmax(0,1fr) auto auto}.workout-actions .btn{padding:8px 6px}}
 </style></head><body><main class="app">
 <header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="top-actions"><button class="btn primary install-btn" id="installAppBtn" onclick="installApp()">↓ Download app</button><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></div></header>
 <section id="installInstructions" class="card span-12" style="margin:14px 0" hidden aria-live="polite"></section>
