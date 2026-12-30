@@ -448,7 +448,7 @@ body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16
 
 const IRON_SUPABASE_URL="https://kqlqwbhtwietuyrzxogy.supabase.co";
 const IRON_SUPABASE_KEY="sb_publishable_pmI_BaRKIhl3F5YWu_3iIw_6GHUx-u8";
-const ironSupabase=window.supabase?.createClient?window.supabase.createClient(IRON_SUPABASE_URL,IRON_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"iron-rank-supabase-auth"}}):null;
+const ironSupabase=window.supabase?.createClient?window.supabase.createClient(IRON_SUPABASE_URL,IRON_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storage:window.localStorage,storageKey:"iron-rank-supabase-auth"}}):null;
 let ironUser=null,cloudReady=false,cloudSaveTimer=null;
 async function accountSignUp(){if(!ironSupabase){$("accountMessage").textContent="Cloud sign-in is unavailable right now. Choose Continue without account and try again when connected.";return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value,name=$("accountDisplayName").value.trim()||"Athlete";if(!email||password.length<8){$("accountMessage").textContent="Enter a valid email and a password of at least 8 characters.";return}$("accountMessage").textContent="Creating account…";const {data:res,error}=await ironSupabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){$("accountMessage").textContent=error.message;return}if(res.session){await enterCloud(res.user)}else{$("accountMessage").textContent="Check your email for a confirmation link, then return and sign in."}}
 async function accountSignIn(){if(!ironSupabase){$("accountMessage").textContent="Cloud sign-in is unavailable right now. Choose Continue without account and try again when connected.";return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(!email||!password){$("accountMessage").textContent="Enter your email and password.";return}$("accountMessage").textContent="Signing in…";const {data:res,error}=await ironSupabase.auth.signInWithPassword({email,password});if(error){$("accountMessage").textContent=error.message;return}await enterCloud(res.user)}
@@ -720,31 +720,40 @@ function showInstallFallback(isIOS){
 }
 function closeInstallInstructions(){const panel=$("installInstructions");if(panel)panel.hidden=true;}
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-let restoringCloudSession=false;
+let restoringCloudSession=false,authRestoreStarted=false;
 function bootIronRank(){
  load();
- // Show the locally saved app immediately; then restore the Supabase session.
  if(data.profile){$("accountGate").style.display="none";setup()}
  if(!ironSupabase){
   $("accountMessage").textContent="Secure sign-in could not load. Check your internet connection and reload.";
-  if(data.profile){$("accountGate").style.display="none";setup()}
   return;
  }
+ // Restore the persisted session when the installed iPhone app starts.
+ ironSupabase.auth.onAuthStateChange((event,session)=>{
+  if(session && (event==="INITIAL_SESSION"||event==="SIGNED_IN"||event==="TOKEN_REFRESHED")){
+   if(!authRestoreStarted || event==="SIGNED_IN"){
+    authRestoreStarted=true;
+    Promise.resolve().then(()=>enterCloud(session.user));
+   }
+  }
+ });
  restoringCloudSession=true;
  ironSupabase.auth.getSession().then(async({data:res,error})=>{
   if(res?.session){
+   authRestoreStarted=true;
    await enterCloud(res.session.user);
   }else if(error){
-   $("accountMessage").textContent="Couldn't restore your sign-in: "+error.message+". Please sign in again; your saved training remains on this device.";
+   $("accountMessage").textContent="Sign-in could not be restored ("+error.message+"). Please sign in again; your training remains saved on this device.";
    $("accountGate").style.display="flex";
-  }else if(data.profile){
-   // Keep local training accessible, but make the signed-out state clear.
+  }else if(!data.profile){
+   $("accountGate").style.display="flex";
+  }else{
    $("accountGate").style.display="none";setup();
    toast("Using saved training on this device");
-  }else $("accountGate").style.display="flex";
+  }
  }).catch(e=>{
-  $("accountMessage").textContent="Couldn't restore your sign-in. Check your connection and sign in again. Your saved training remains on this device.";
-  if(data.profile){$("accountGate").style.display="none";setup();toast("Offline mode · cloud sign-in unavailable")}
+  $("accountMessage").textContent="Sign-in could not be restored. Check your connection and sign in again; your training remains saved on this device.";
+  if(data.profile){$("accountGate").style.display="none";setup()}
   else $("accountGate").style.display="flex";
  }).finally(()=>{restoringCloudSession=false});
 }
