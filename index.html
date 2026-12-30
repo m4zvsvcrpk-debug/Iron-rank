@@ -485,6 +485,44 @@ lateral:"https://images.pexels.com/photos/29793977/pexels-photo-29793977.jpeg?au
 triceps:"https://images.pexels.com/photos/5319423/pexels-photo-5319423.jpeg?auto=compress&dpr=1&h=750&w=1260",
 core:"https://images.pexels.com/photos/4056723/pexels-photo-4056723.jpeg?auto=compress&dpr=1&h=750&w=1260"
 };
+const WGER_NAME_ALIASES={
+"Barbell Bench Press":["Bench Press","Barbell Bench","Bench Press with Barbell"],
+"Incline Dumbbell Press":["Incline Bench Press","Incline Dumbbell Bench Press","Dumbbell Incline Press"],
+"Machine Chest Press":["Chest Press Machine","Machine Bench Press"],
+"Push-up":["Push Up","Pushup","Push Ups"],
+"Cable Fly":["Cable Crossover","Cable Cross Over","Cable Flyes"],
+"Dumbbell Fly":["Dumbbell Flyes","Butterfly with Dumbbells"],
+"Lat Pulldown":["Lat Pull Down","Pulldown","Front Lat Pulldown","Cable Lat Pulldown"],
+"Pull-up":["Pull Up","Pullups","Chin Up"],
+"Seated Cable Row":["Seated Row","Cable Row","Seated Cable Rows"],
+"Chest-Supported Row":["Chest Supported Row","Incline Bench Row"],
+"Single-Arm Dumbbell Row":["One Arm Dumbbell Row","Single Arm Row","Dumbbell Row"],
+"Straight-Arm Pulldown":["Straight Arm Pull Down","Cable Pullover"],
+"Overhead Press":["Military Press","Barbell Shoulder Press","Shoulder Press"],
+"Dumbbell Shoulder Press":["Seated Dumbbell Shoulder Press","Dumbbell Press"],
+"Lateral Raise":["Side Lateral Raise","Dumbbell Lateral Raise"],
+"Cable Lateral Raise":["Cable Side Lateral Raise"],
+"Reverse Pec Deck":["Reverse Butterfly","Rear Delt Machine Fly","Reverse Fly Machine"],
+"Face Pull":["Cable Face Pull","Facepull"],
+"Barbell Curl":["Biceps Curl","Barbell Biceps Curl","Standing Barbell Curl"],
+"Dumbbell Curl":["Biceps Curl with Dumbbells","Standing Dumbbell Curl"],
+"Hammer Curl":["Hammer Curls","Dumbbell Hammer Curl"],
+"Cable Triceps Pushdown":["Triceps Pushdown","Cable Push Down","Triceps Pressdown"],
+"Overhead Triceps Extension":["Triceps Extension","Overhead Cable Triceps Extension"],
+"Triceps Dip":["Dips","Bench Dip","Parallel Bar Dip"],
+"Squat":["Barbell Squat","Back Squat","Squats"],
+"Leg Press":["45 Degree Leg Press","Machine Leg Press"],
+"Romanian Deadlift":["Romanian Dead Lift","Stiff Leg Deadlift","Stiff Legged Deadlift"],
+"Leg Curl":["Lying Leg Curl","Seated Leg Curl","Leg Curls"],
+"Leg Extension":["Leg Extensions","Machine Leg Extension"],
+"Calf Raise":["Standing Calf Raise","Calf Raises","Machine Calf Raise"],
+"Hip Thrust":["Barbell Hip Thrust","Hip Thrusts"],
+"Walking Lunge":["Walking Lunges","Dumbbell Lunge","Lunges"],
+"Plank":["Front Plank","Forearm Plank"],
+"Cable Crunch":["Cable Crunches","Kneeling Cable Crunch"],
+"Hanging Knee Raise":["Hanging Knee Raises","Knee Raise"],
+"Dead Bug":["Deadbug","Dead Bug Exercise"]
+};
 const WGER_PHOTO_MATCHES={};
 function exerciseThumb(e){
 let exact=WGER_PHOTO_MATCHES[e?.name];if(exact)return exact;
@@ -514,7 +552,7 @@ if(wgerPhotosLoaded)return;wgerPhotosLoaded=true;
 (async()=>{
 try{
 let url="https://wger.de/api/v2/exerciseinfo/?limit=100&language=2",pages=0,used=new Set(),matches={};
-while(url&&pages<12){
+while(url&&pages<20){
 let res=await fetch(url);if(!res.ok)break;let body=await res.json();pages++;
 (body.results||[]).forEach(item=>{
 let tr=(item.translations||[]).find(t=>t.language===2)|| (item.translations||[])[0];
@@ -522,7 +560,11 @@ let name=(tr?.name||"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 if(!name)return;
 let imgs=(item.images||[]).filter(im=>im.image).sort((a,b)=>(b.is_main===true)-(a.is_main===true));
 let im=imgs.find(x=>!used.has(x.image));if(!im)return;
-let target=EX.find(e=>e.name.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()===name);
+let target=EX.find(e=>{
+let key=e.name.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+let aliases=WGER_NAME_ALIASES[e.name]||[];
+return key===name||aliases.some(alias=>alias.toLowerCase().replace(/[^a-z0-9]+/g," ").trim()===name)
+});
 if(target&&!matches[target.name]){matches[target.name]=im.image;used.add(im.image)}
 });
 url=body.next;
