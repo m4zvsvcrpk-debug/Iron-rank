@@ -1,1371 +1,844 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050806">
-<title>IRON RANK | Train With Intent</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050806"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="IRON RANK"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><meta name="description" content="IRON RANK — build your plan, log every set and level up."><title>IRON RANK — Train with intent</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #050806;
-  --panel: #111a13;
-  --panel2: #19281c;
-  --green: #9aff65;
-  --green2: #c6ff98;
-  --border: #29422e;
-  --text: #f5fff4;
-  --muted: #a2b5a5;
-  --red: #ff9292;
+:root{color-scheme:dark;--bg:#0d120f;--panel:#151e18;--panel2:#1c2920;--line:#2b3b30;--muted:#9aab9e;--text:#f4f8f4;--green:#9be36b;--green2:#c4f59a;--amber:#f0c879;--red:#ff7777;--radius:19px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203b26 0%,var(--bg) 48%);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1080px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;padding:7px 0 17px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:950;letter-spacing:2px}.brand span{color:var(--green)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#263b2a;border:1px solid #48664b;color:var(--green);font-weight:900}.page{display:none}.page.active{display:block}.hero{padding:25px 0 18px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.08;margin:8px 0}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{background:linear-gradient(145deg,#19251c,#131a15);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.card h2,.card h3{margin:0 0 10px}.card h2{font-size:17px}.card h3{font-size:14px}.muted{color:var(--muted)}.big{font-size:34px;font-weight:900;letter-spacing:-1px}.metric{font-size:25px;font-weight:900}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:flex;flex-direction:column;gap:10px}.btn{border:1px solid var(--line);background:#223128;padding:11px 15px;border-radius:12px;font-weight:800}.btn.primary{background:var(--green);color:#142015;border-color:var(--green)}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.tabs{display:flex;gap:7px;overflow:auto;padding:14px 0 4px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#151e18;color:var(--muted);padding:9px 13px;border-radius:99px;font-size:12px;font-weight:800}.tab.active{background:var(--green);color:#152016;border-color:var(--green)}.bar{height:8px;background:#2b382e;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#77c94f,var(--green2));border-radius:20px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0f1711;color:var(--text);padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#111a14;color:var(--muted);padding:8px 11px;border-radius:99px;font-size:12px}.chip.selected{background:#293d2a;border-color:#78b65a;color:var(--green2)}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#111a14;border:1px solid #26352a;border-radius:13px}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px}.badge{font-size:10px;font-weight:900;color:#162015;background:var(--green);border-radius:99px;padding:4px 8px}.statline{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}.statline b{color:var(--text)}.day{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;flex:1;min-width:0}.day.done{border-color:#6b9e50;background:#243624}.day span{display:block;font-size:10px;color:var(--muted)}.day b{font-size:12px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #3a4a3d;border-radius:14px}.exercise-row{display:grid;grid-template-columns:1fr 68px 68px 35px;gap:7px;align-items:center}.exercise-row input{min-width:0;width:100%;background:#101811;border:1px solid var(--line);color:white;border-radius:8px;padding:9px}.set-row{display:grid;grid-template-columns:32px 1fr 1fr 1fr;gap:7px;align-items:center;padding:7px 0;border-bottom:1px solid #27352a}.set-row input{width:100%;min-width:0;background:#0d150f;border:1px solid var(--line);border-radius:8px;padding:9px;color:white}.set-row.done{opacity:.55}.set-row.done input{text-decoration:line-through}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(13,20,15,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px max(8px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom))}.navinner{display:flex;max-width:700px;width:100%;justify-content:space-around;gap:4px}.nav button{background:none;border:0;color:var(--muted);font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 10px}.nav button.active{color:var(--green)}.nav .ico{font-size:19px}.notice{font-size:11px;line-height:1.5}.onboard{max-width:650px;margin:30px auto}.step{display:none}.step.active{display:block}.stepdots{display:flex;gap:6px;margin:20px 0}.stepdots i{height:4px;flex:1;border-radius:4px;background:#304033}.stepdots i.on{background:var(--green)}.choice{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:130px;flex:1;padding:13px;border-radius:13px;border:1px solid var(--line);background:#111a14}.choice.selected{border-color:var(--green);background:#203323}.choice strong{font-size:13px}.choice small{color:var(--muted)}.rankmark{width:65px;height:65px;border-radius:20px;background:linear-gradient(145deg,#b7f18b,#548e40);display:grid;place-items:center;color:#142015;font-size:24px;font-weight:1000;box-shadow:0 8px 30px #7dcf4830}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#d0f4b0;color:#172316;padding:10px 16px;border-radius:99px;font-weight:800;font-size:12px;display:none;z-index:10}.chart{height:145px;width:100%;display:block}.smallcaps{font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:900}.splitline{height:1px;background:var(--line);margin:13px 0}
+@media(max-width:650px){.app{padding:14px 13px 100px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.hero{padding-top:20px}.card{padding:15px}.nav button{padding:5px 8px}.exercise-row{grid-template-columns:1fr 58px 58px 30px}}
+
+/* IRON RANK premium green visual refresh */
+:root{--bg:#050806;--panel:#101713;--panel2:#17231b;--line:#26372b;--muted:#a0afa4;--text:#f5f8f5;--green:#27ef52;--green2:#a5ff70;--amber:#ffd36b;--radius:20px}
+body{background:radial-gradient(ellipse at 50% -18%,#153b20 0%,#080d09 43%,#050806 78%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.12px}
+.app{max-width:900px;padding:14px 16px 112px}
+.top{border:0;padding:9px 2px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:1.7px}
+.brand:before{content:"◆";display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:linear-gradient(145deg,#39ff61,#116e2c);color:#041007;font-size:21px;box-shadow:0 0 24px #25f04c55}
+.brand span{color:var(--green)}
+.tag{margin-left:45px;font-size:9px;letter-spacing:2.1px}
+.avatar{border-radius:14px;background:#14291a;border:1px solid #2c653b;color:var(--green2);box-shadow:0 0 18px #1ff04a18}
+.hero{position:relative;overflow:hidden;padding:27px 20px 24px;margin:6px 0 16px;border:1px solid #24462c;border-radius:24px;background:radial-gradient(ellipse at 84% 40%,#1e6b32a8 0%,transparent 42%),linear-gradient(115deg,#14241a 0%,#0b120d 58%,#101d13 100%);box-shadow:inset 0 1px #ffffff0a,0 15px 38px #0007}
+.hero:after{content:"";position:absolute;right:5%;top:5%;width:155px;height:155px;border-radius:50%;background:radial-gradient(circle,#49ff6a22 0 30%,#28ed4b10 31% 54%,transparent 68%);pointer-events:none}
+.hero h1{position:relative;z-index:1;font-size:clamp(29px,6vw,40px);font-weight:900;letter-spacing:-1.4px}
+.hero .sub,.hero .eyebrow{position:relative;z-index:1}
+.card{background:linear-gradient(145deg,#141e17,#0d140f);border:1px solid #293a2d;border-radius:20px;box-shadow:0 9px 24px #0005,inset 0 1px #ffffff08}
+.card h2{font-size:16px;font-weight:850;letter-spacing:-.25px}
+.smallcaps,.eyebrow{color:var(--green);letter-spacing:1.8px}
+.metric,.big{letter-spacing:-1.3px}
+.rankmark{background:linear-gradient(145deg,#b6ff8b,#27c64b 65%,#17652e);border:1px solid #b8ff9c;box-shadow:0 0 28px #36f05a38;color:#07130a}
+.bar{background:#25362a;height:9px}.bar i{background:linear-gradient(90deg,#1ed84a,#a7ff72);box-shadow:0 0 12px #4eff6c66}
+.btn{border:1px solid #304536;background:#17231a;border-radius:13px;transition:transform .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(100deg,#1fe34c,#69ff67);color:#041007;border:0;box-shadow:0 5px 20px #24ec4b26;font-weight:900}
+.btn.ghost{background:#0c130e}
+.tab{background:#101812;border-color:#26382b;color:#a5b4a8;padding:10px 15px}
+.tab.active{background:linear-gradient(100deg,#20dc4b,#7bff70);color:#041007;border-color:transparent;box-shadow:0 4px 16px #24e94c28}
+.item{background:linear-gradient(120deg,#121c16,#0c130e);border-color:#26372b;border-radius:15px;padding:13px}
+.badge{background:#25e94e;color:#041007}
+.day{background:#0d150f;border-color:#26382b;border-radius:13px}
+.day.done{background:#15351d;border-color:#2ee953;color:#9aff9b}
+.nav{background:rgba(5,10,7,.94);border-top:1px solid #26382b;backdrop-filter:blur(20px);padding-top:10px}
+.navinner{max-width:620px}
+.nav button{font-size:10px;letter-spacing:.2px;padding:5px 12px}
+.nav .ico{font-size:20px}
+.nav button.active{color:#39f45b}
+.field input,.field select,.field textarea,.exercise-row input,.set-row input{background:#080e0a;border-color:#293b2e;border-radius:11px}
+.choice{background:#0d150f;border-color:#2a3b2e;border-radius:15px}
+.choice.selected,.chip.selected{background:#15341d;border-color:#37ed58;color:#a9ff9b}
+.chip{background:#0d150f;border-color:#293a2d}
+.empty{background:#0b120d;border-color:#304635;border-radius:16px}
+.splitline{background:#26382b}
+.chart{filter:drop-shadow(0 0 7px #38ef5a44)}
+.onboard .card{background:linear-gradient(145deg,#142119,#0b120d)}
+@media(max-width:650px){.app{padding:10px 12px 106px}.hero{padding:23px 17px 20px;margin-top:4px}.card{padding:15px}.nav button{padding:5px 9px}.tag{margin-left:45px}}
+
+
+/* Screen-level redesign: premium training product */
+:root{--green:#43f56b;--green2:#b4ff91}
+body{background:#060a07;background-image:radial-gradient(ellipse at 50% -12%,#1b4727 0,transparent 48%)}
+.app{max-width:760px;padding:12px 15px 110px}
+.top{position:sticky;top:0;z-index:6;background:#060a07eF;backdrop-filter:blur(18px);padding:10px 2px 13px}
+.brand{font-size:20px}.tag{font-size:8px}
+.tabs{margin:0 -3px 8px;padding:12px 3px 7px}
+.hero{padding:24px 20px;margin:8px 0 15px;border-radius:25px}
+.hero h1{font-size:34px}
+#page-home .hero{min-height:178px;display:flex;flex-direction:column;justify-content:center}
+#page-home .grid{gap:11px}
+#page-home .grid>.card:first-child{background:linear-gradient(135deg,#183d24,#0e1b12 72%);border-color:#347a43;padding:20px}
+#page-home .grid>.card:first-child .metric{font-size:23px}
+#page-home .grid>.card:nth-child(2){background:linear-gradient(145deg,#18231b,#0d140f)}
+#page-home .grid>.card:nth-child(3){padding:15px}
+#page-home .grid>.card:nth-child(4),#page-home .grid>.card:nth-child(5){min-height:140px}
+.card{padding:17px}
+.card h2{font-size:16px}
+.rankmark{width:72px;height:72px;border-radius:23px;font-size:27px}
+.metric{font-size:27px}
+.item{padding:14px}
+.item .btn{padding:9px 11px}
+#workoutList .item{padding:16px;border-radius:17px}
+#builder{border-color:#3a7947;background:linear-gradient(150deg,#14251a,#0b120d)}
+#builderExercises .item{background:#0a110c;border-color:#304534}
+#session{background:linear-gradient(145deg,#14241a,#0a100c);border-color:#3b7948}
+.set-row{padding:10px 0}
+.set-row small{font-weight:750;color:#eaf4ec}
+#page-progress .grid>.card{min-height:104px}
+#page-progress .grid>.card:nth-child(-n+3){background:linear-gradient(145deg,#182b1d,#0d140f)}
+#page-rank .grid>.card:first-child{background:linear-gradient(145deg,#1b3a23,#0b130e);border-color:#3a7544}
+#page-rank .grid>.card:nth-child(2){background:#101812}
+#profileHero{background:linear-gradient(135deg,#183b23,#0b130e);border-color:#397548}
+.profile-avatar{width:70px;height:70px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(145deg,#aaff83,#26d84d);color:#07140a;font-size:27px;font-weight:950}
+.feature-label{font-size:9px;letter-spacing:1.8px;font-weight:900;color:var(--green)}
+.mini-stat{background:#0a120c;border:1px solid #263a2c;border-radius:14px;padding:12px}
+.navinner{max-width:680px}
+.nav button{min-width:54px;font-size:9px;padding:5px 7px}
+.nav .ico{font-size:19px}
+@media(max-width:650px){.app{padding:9px 12px 108px}.hero{padding:22px 17px}.card{padding:15px}.nav button{padding:5px 6px;min-width:48px}.nav .ico{font-size:18px}}
+/* IRON RANK mobile screen redesign */
+:root{--green:#43f56b;--green2:#b4ff91}
+body{background:#050806;color:#f4faf5}
+.app{max-width:560px;padding:10px 14px 112px}
+.top{position:sticky;top:0;z-index:8;background:#050806ef;backdrop-filter:blur(18px);padding:9px 2px 12px}
+.brand{font-size:19px}.tag{font-size:8px}
+#tabs{display:none}
+.hero{margin:10px 0 14px;padding:22px 18px;border-radius:23px}
+#page-home .hero{min-height:130px;display:flex;flex-direction:column;justify-content:center}
+#page-home .hero h1{font-size:29px;margin:6px 0}
+#page-home .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#page-home .grid>.card{grid-column:span 6}
+#page-home .grid>.card:first-child{grid-column:span 6;min-height:148px;padding:19px;background:radial-gradient(circle at 90% 20%,#2a9b4a66,transparent 42%),linear-gradient(135deg,#153b22,#0b150e);border-color:#347b47}
+#page-home .grid>.card:nth-child(2),#page-home .grid>.card:nth-child(3){grid-column:span 3;background:#101a13}
+#page-home .grid>.card:nth-child(4),#page-home .grid>.card:nth-child(5),#page-home .grid>.card:nth-child(6){grid-column:span 6}
+#page-home .grid>.card:nth-child(6){background:linear-gradient(135deg,#142b1a,#0b130d);border-color:#2b5d36}
+#page-home .grid>.card:nth-child(2) .big{font-size:29px}
+#page-home .grid>.card:nth-child(3) .row{justify-content:flex-start;gap:23px}
+.card{padding:16px;border-radius:19px;background:linear-gradient(145deg,#121c15,#0b120d);border-color:#25382a;box-shadow:0 8px 24px #0005}
+.card h2{font-size:15px}
+.smallcaps,.eyebrow,.feature-label{color:#55f477}
+.metric{font-size:27px}
+.rankmark{width:68px;height:68px;border-radius:22px}
+.day{padding:12px 5px;background:#09120c}.day b{font-size:14px}
+#nextWorkout .row{align-items:center}#nextWorkout .btn{padding:12px 16px}
+#page-workouts .hero,#page-library .hero,#page-progress .hero,#page-rank .hero{padding:16px 0 18px;background:none;border:0;box-shadow:none;margin:7px 0}
+#page-workouts .hero:after,#page-library .hero:after,#page-progress .hero:after,#page-rank .hero:after{display:none}
+#page-workouts .hero h1,#page-library .hero h1,#page-progress .hero h1,#page-rank .hero h1{font-size:29px}
+#workoutList .item{padding:15px;border-radius:17px;align-items:flex-start}
+#workoutList .item>div:last-child{flex-wrap:wrap;justify-content:flex-end}
+#builder{background:linear-gradient(150deg,#14251a,#09120c);border-color:#3b7848}
+#builderExercises .item{display:block;background:#09120c}
+.exercise-row{grid-template-columns:minmax(0,1fr) 55px 65px 42px}
+.exercise-row select{min-width:0;width:100%;background:#0b140d;color:white;border:1px solid #2b3e30;padding:9px;border-radius:9px}
+#session{border-color:#347849;background:linear-gradient(145deg,#13261a,#080e0a);padding:17px}
+#session .timer{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;margin:14px 0;background:#09140d;border:1px solid #2d5937;border-radius:15px}
+#session .timer strong{font-size:25px;color:#67fa80;font-variant-numeric:tabular-nums}
+#session .exercise-block{padding:13px 0;border-top:1px solid #26382b}
+#session .exercise-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+#session .set-row{grid-template-columns:28px minmax(0,1fr) 64px 64px 48px;gap:6px;padding:8px 0}
+#session .set-row input{padding:9px 5px;text-align:center}
+#session .set-row small{font-size:10px}
+#page-progress .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#page-progress .grid>.card{grid-column:span 3}
+#page-progress .grid>.card:nth-child(-n+3){grid-column:span 1;padding:12px 10px;min-height:95px;background:#111c14}
+#page-progress .grid>.card:nth-child(-n+3) .big{font-size:27px}
+#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6),#page-progress .grid>.card:nth-child(7){grid-column:span 3}
+#page-rank .grid>.card:first-child{background:linear-gradient(145deg,#173b22,#0a120c);border-color:#367747}
+#page-rank .grid>.card:nth-child(2){background:#101a13}
+#page-rank .grid>.card:nth-child(n+3){grid-column:span 12}
+#profileHero{background:radial-gradient(circle at 90% 15%,#2b9c4b55,transparent 45%),linear-gradient(135deg,#173c22,#09120c);border-color:#367747}
+.profile-avatar{width:68px;height:68px;border-radius:22px}
+#page-profile .grid{grid-template-columns:1fr}#page-profile .grid>.card{grid-column:span 1}
+.nav{padding:9px 8px calc(8px + env(safe-area-inset-bottom));background:#050906f5;border-top:1px solid #25382a}
+.navinner{max-width:520px;gap:0}
+.nav button{flex:1;min-width:0;font-size:9px;padding:5px 2px;color:#8b9b8e}
+.nav .ico{font-size:19px}.nav button.active{color:#55f477}
+.avatar{cursor:pointer}
+.btn.primary{background:linear-gradient(100deg,#28e954,#8bff78);box-shadow:0 5px 18px #29ee5122}
+.item{background:#0c150f;border-color:#25382a}
+@media(min-width:700px){.app{max-width:720px}#tabs{display:flex}#page-home .grid{grid-template-columns:repeat(12,minmax(0,1fr))}#page-home .grid>.card:first-child{grid-column:span 8}#page-home .grid>.card:nth-child(2){grid-column:span 4}#page-home .grid>.card:nth-child(3){grid-column:span 12}#page-home .grid>.card:nth-child(4){grid-column:span 7}#page-home .grid>.card:nth-child(5){grid-column:span 5}}
+@media(max-width:390px){.app{padding-left:11px;padding-right:11px}#session .set-row{grid-template-columns:23px minmax(0,1fr) 53px 53px 43px;gap:4px}.nav .ico{font-size:18px}}
+/* Achievement and sub-screen layouts */
+#page-achievements .hero,#page-leaderboard .hero{padding:17px 0;background:none;border:0;box-shadow:none}
+#page-achievements .hero:after,#page-leaderboard .hero:after{display:none}
+#page-achievements .hero h1,#page-leaderboard .hero h1{font-size:30px}
+#achievementGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#achievementGrid>.card{grid-column:span 1;padding:14px}
+#page-leaderboard .card{border-color:#315c3a;background:radial-gradient(circle at 50% 0%,#1b4828,#0c140e 65%)}
+@media(max-width:370px){#achievementGrid{grid-template-columns:1fr}#achievementGrid>.card{grid-column:span 1}}
+/* Polished exercise library and progress dashboard */
+#page-library .field{margin:14px 0}
+#muscleFilters{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:3px 0 9px;scrollbar-width:none}
+#muscleFilters .chip{white-space:nowrap;flex:0 0 auto}
+#libraryList{gap:9px}
+.exercise-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #263b2c;background:linear-gradient(110deg,#142219,#0a120d);border-radius:17px;min-width:0}
+.exercise-thumb{width:92px;height:76px;flex:0 0 92px;object-fit:cover;border-radius:13px;border:1px solid #34513a;background:#102016}
+.exercise-card .exercise-thumb{width:82px;height:72px;flex-basis:82px}
+.workout-tile{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid #29412f;border-radius:17px;background:linear-gradient(110deg,#14251a,#0a120d);min-width:0}
+.workout-tile .exercise-thumb{width:112px;height:92px;flex-basis:112px}
+.workout-tile-copy{flex:1;min-width:0}.workout-tile-copy strong{display:block;font-size:15px}.workout-tile-copy small{display:block;color:#a4b5a8;margin-top:5px;line-height:1.4}
+@media(max-width:430px){.workout-tile{gap:10px}.workout-tile .exercise-thumb{width:88px;height:78px;flex-basis:88px}}
+
+.exercise-symbol{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#214d2c,#102016);color:#78fa8b;font-size:23px;border:1px solid #386a42}
+.exercise-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.exercise-info strong{font-size:13px}.exercise-info small{color:#a4b5a8;font-size:11px}
+.exercise-meta{color:#6f8776;font-size:10px}
+.add-exercise{width:39px;height:39px;min-width:39px;padding:0;font-size:18px;color:#65f780;border-color:#367747}
+.weekly-progress{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:124px;padding:14px 4px 0}
+.weekbar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.weekbar-track{height:78px;width:100%;max-width:30px;background:#17241a;border-radius:9px;display:flex;align-items:flex-end;overflow:hidden}
+.weekbar-track i{display:block;width:100%;background:linear-gradient(0deg,#22d94e,#a9ff7e);border-radius:8px;min-height:4px}
+.weekbar strong{font-size:10px;color:#eaf5ec}.weekbar small{font-size:10px;color:#829587}
+#page-progress .chart{height:165px;overflow:visible;margin-top:12px}
+#page-progress .grid>.card{min-width:0}
+#page-progress .grid>.card:nth-child(4){background:linear-gradient(145deg,#14251a,#0b130e)}
+#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6){min-height:170px}
+#page-progress .grid>.card:nth-child(8){background:linear-gradient(145deg,#14251a,#0b130e)}
+#builderExercises .item{border-radius:14px;padding:13px}
+#builderExercises .exercise-row{display:grid;grid-template-columns:minmax(0,1fr) 48px 58px 58px;gap:6px}#builderExercises .exercise-row input{padding:8px 5px;text-align:center}#builderExercises .exercise-row select{min-width:0;font-size:11px;padding:8px 5px}
+#builderExercises .exercise-row input{min-width:0;width:100%;background:#0b140d;color:white;border:1px solid #2b3e30;padding:9px;border-radius:9px}
+/* Final training-plan and guided-session polish */
+#workoutList{gap:11px}
+#workoutList .item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px;background:linear-gradient(115deg,#14251a,#0a120d);border:1px solid #2a4431;border-radius:18px}
+#workoutList .item>div:first-child{min-width:0;display:flex;flex-direction:column;gap:5px}
+#workoutList .item>div:first-child strong{font-size:15px}
+#workoutList .item>div:first-child small{line-height:1.5;color:#a3b5a7}
+#workoutList .item>div:last-child{align-items:center;gap:6px}
+#workoutList .item .btn{padding:9px 11px;font-size:11px}
+#workoutList .item .btn.primary{padding-left:14px;padding-right:14px}
+#builder{padding:17px}
+#builder>.row:first-child{margin-bottom:12px}
+#builderExercises{gap:9px}
+#builderExercises .item{background:#0b140e;border:1px solid #263a2c}
+#templates .item{padding:13px;border-radius:14px}
+#session{border-radius:22px;box-shadow:0 12px 35px #0007}
+#session .timer .row{gap:5px}
+#session .timer .btn{padding:9px 10px;font-size:10px}
+#session .set-row{border-bottom:1px solid #1c2c20}
+#session .set-row.done{opacity:.62}
+#session .set-row.done button{background:#1b4b29;color:#a9ffb4}
+#page-workouts .hero h1{letter-spacing:-1px}
+#page-workouts .hero .sub{max-width:320px}
+#page-home .grid>.card:first-child{position:relative;overflow:hidden}
+#page-home .grid>.card:first-child:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #72f58b22;border-radius:50%;right:-45px;top:-55px;box-shadow:0 0 0 18px #72f58b08,0 0 0 38px #72f58b06;pointer-events:none}
+#page-home .grid>.card:first-child .row{position:relative;z-index:1}
+
+/* Final visual polish — consistent premium IRON RANK interface */
+:root{--green:#5cff78;--green2:#b8ff9d;--line:#263a2c;--muted:#9aab9f;--radius:21px}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background-color:#050806;background-image:radial-gradient(ellipse 90% 36% at 50% -8%,rgba(35,110,53,.34),transparent 70%),linear-gradient(180deg,#070d09 0%,#050806 42%,#070c08 100%)}
+.app{padding-top:8px}
+.top{border-bottom:1px solid rgba(91,132,99,.16)}
+.brand{font-weight:1000;letter-spacing:2px;text-shadow:0 0 24px rgba(72,255,111,.13)}
+.brand:before{border-radius:12px;box-shadow:0 0 26px rgba(48,255,91,.24),inset 0 1px rgba(255,255,255,.28)}
+.tag{color:#829487;font-weight:850}
+.hero{isolation:isolate}
+.hero:after{z-index:-1;opacity:.8}
+.hero h1{letter-spacing:-1.5px}
+.card{position:relative;overflow:hidden;border-color:rgba(78,112,84,.34);box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);transition:border-color .18s,transform .18s,background .18s}
+.card h2,.card h3{letter-spacing:-.35px}
+.card .smallcaps{font-size:9px;letter-spacing:1.65px}
+.item{border-color:rgba(76,111,82,.28);box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.item strong{letter-spacing:-.15px}
+.btn{font-weight:850;letter-spacing:.05px}
+.btn.primary{color:#041008;background:linear-gradient(110deg,#39ed5d,#a0ff7c);box-shadow:0 5px 20px rgba(48,238,83,.17),inset 0 1px rgba(255,255,255,.35)}
+.btn.ghost{border-color:rgba(83,119,90,.4)}
+.btn.danger{color:#ff8a8a}
+.field label{letter-spacing:.25px}
+.field input:focus,.field select:focus,.field textarea:focus,.exercise-row input:focus,.set-row input:focus{border-color:#55f477;box-shadow:0 0 0 3px rgba(85,244,119,.10)}
+.badge{box-shadow:0 2px 12px rgba(49,238,83,.13);letter-spacing:.35px}
+.tabs{scroll-padding-inline:12px}
+.tab{font-weight:850}
+.tab.active{box-shadow:0 4px 18px rgba(49,238,83,.18)}
+.nav{box-shadow:0 -12px 30px rgba(0,0,0,.18)}
+.nav button{position:relative;min-height:43px;transition:color .15s}
+.nav button.active{color:#68ff83}
+.nav button.active:before{content:"";position:absolute;top:-9px;left:25%;right:25%;height:2px;border-radius:4px;background:#5cff78;box-shadow:0 0 12px #5cff78}
+.nav .ico{line-height:1.15}
+.empty{background:rgba(10,19,12,.7);color:#a3b3a7}
+.rankmark{box-shadow:0 0 30px rgba(76,255,107,.19),inset 0 1px rgba(255,255,255,.35)}
+#page-leaderboard .card{background:radial-gradient(ellipse at 50% 0%,rgba(34,94,47,.32),transparent 66%),#0b120d}
+#leaderboardList .item:first-child{border-color:rgba(105,255,133,.56);background:linear-gradient(100deg,rgba(30,92,44,.36),#0b150e)}
+#friendsList .item,#friendRequests .item,#athleteResults .item{min-height:58px}
+#page-profile .profile-avatar{box-shadow:0 0 26px rgba(67,245,107,.2),inset 0 1px rgba(255,255,255,.35)}
+#session .timer{box-shadow:inset 0 1px rgba(255,255,255,.04)}
+#session .set-row input{font-variant-numeric:tabular-nums}
+.toast{box-shadow:0 8px 28px rgba(0,0,0,.35)}
+@media(hover:hover){.card:hover{border-color:rgba(92,255,120,.42)}.item:hover{border-color:rgba(92,255,120,.35)}.btn:not(:disabled):hover{border-color:rgba(92,255,120,.65)}}
+@media(max-width:390px){.hero h1{letter-spacing:-1.1px}.nav button{font-size:8px}.card{border-radius:18px}}
+
+
+/* Screen composition pass: stronger hierarchy and app-like surfaces */
+:root{--green:#63ff80;--green2:#c1ffa4}
+.app{max-width:590px}
+.top{padding:10px 3px 14px;margin-bottom:4px}
+.brand{font-size:20px;letter-spacing:2.2px}
+.hero{margin:12px 0 16px}
+.hero .eyebrow{font-size:9px}
+.hero h1{font-size:32px;line-height:1.03;margin:9px 0 7px}
+.hero .sub{font-size:13px;color:#a7b8aa}
+#page-home .hero{min-height:158px;padding:25px 20px;background:radial-gradient(circle at 88% 18%,rgba(69,255,111,.22),transparent 34%),linear-gradient(130deg,#183d24 0%,#0d1a11 60%,#101b13 100%);border:1px solid #326c40;box-shadow:0 15px 35px #0007,inset 0 1px #ffffff12}
+#page-home .hero:after{width:190px;height:190px;right:-35px;top:-28px;border:1px solid #80ff9324;box-shadow:0 0 0 20px #80ff9308,0 0 0 42px #80ff9305}
+#page-home .grid{gap:11px}
+#page-home .grid>.card:first-child{min-height:160px;display:flex;flex-direction:column;justify-content:center}
+#page-home .grid>.card:first-child .metric{font-size:24px}
+#page-home .grid>.card:nth-child(2),#page-home .grid>.card:nth-child(3){min-height:112px}
+#page-home .grid>.card:nth-child(2) .big,#page-home .grid>.card:nth-child(3) .metric{font-size:29px}
+#page-home .grid>.card:nth-child(3) .row{gap:15px}
+#page-home .grid>.card:nth-child(4),#page-home .grid>.card:nth-child(5),#page-home .grid>.card:nth-child(6){padding:17px}
+#page-home #weekdays .day{min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+#page-home #nextWorkout .item{background:linear-gradient(115deg,#172d1d,#0b140e);border-color:#315a39}
+#page-home #nextWorkout .btn{white-space:nowrap}
+#page-workouts .hero,#page-library .hero,#page-progress .hero,#page-rank .hero,#page-profile .hero,#page-achievements .hero,#page-leaderboard .hero{margin:12px 0 14px;padding:13px 0 17px}
+#page-workouts .hero h1,#page-library .hero h1,#page-progress .hero h1,#page-rank .hero h1,#page-profile .hero h1{font-size:31px}
+#page-workouts>.row{gap:8px}
+#page-workouts>.row .btn{flex:1}
+#workoutList .item{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px}
+#workoutList .item>div:last-child{display:flex;justify-content:flex-start;flex-wrap:nowrap}
+#workoutList .item .btn{flex:1}
+#builder{margin-top:14px!important}
+#page-library .field input{height:49px;padding-left:15px;background:#0c150f}
+#muscleFilters{margin:0 -2px}
+#libraryList .exercise-card{min-height:76px;padding:13px}
+#libraryList .exercise-symbol{box-shadow:inset 0 1px #ffffff12}
+#page-progress .grid{gap:10px}
+#page-progress .grid>.card:nth-child(-n+3){min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+#page-progress .grid>.card:nth-child(4),#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6),#page-progress .grid>.card:nth-child(7),#page-progress .grid>.card:nth-child(8){padding:17px}
+#page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6){grid-column:span 3}
+#page-progress .grid>.card:nth-child(7){grid-column:span 3}
+#page-progress .grid>.card:nth-child(8){grid-column:span 3}
+#page-rank .grid{gap:11px}
+#page-rank .grid>.card:first-child{min-height:240px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#page-rank .grid>.card:first-child .big{font-size:32px}
+#page-rank .grid>.card:nth-child(2){padding:17px}
+#page-rank .grid>.card:nth-child(3) .item{min-height:58px}
+#page-leaderboard .card{padding:18px}
+#leaderboardList .item{padding:15px}
+#page-profile .grid{gap:11px}
+#profileHero{padding:20px!important}
+#session .timer{position:sticky;top:65px;z-index:3;backdrop-filter:blur(14px);background:rgba(8,20,12,.94);box-shadow:0 8px 22px #0005}
+#session .exercise-block{padding:15px 0}
+#session .exercise-title strong{font-size:15px}
+#session .set-row{grid-template-columns:25px minmax(0,1fr) 65px 65px 48px}
+#session .set-row button{padding:9px 7px}
+#session> .btn.primary{position:sticky;bottom:80px;box-shadow:0 6px 24px #0009}
+.nav{padding-top:8px}
+.nav button{min-height:48px;gap:4px}
+.nav .ico{font-size:20px}
+@media(min-width:700px){
+ .app{max-width:760px}
+ #page-home .grid>.card:first-child{grid-column:span 8}
+ #page-home .grid>.card:nth-child(2){grid-column:span 4}
+ #page-home .grid>.card:nth-child(3){grid-column:span 12}
+ #page-home .grid>.card:nth-child(4){grid-column:span 7}
+ #page-home .grid>.card:nth-child(5){grid-column:span 5}
+ #workoutList .item{grid-template-columns:minmax(0,1fr) auto}
+ #page-progress .grid>.card:nth-child(5),#page-progress .grid>.card:nth-child(6){grid-column:span 6}
+}
+@media(max-width:390px){
+ .hero h1{font-size:29px}
+ #page-home .grid>.card:nth-child(3) .row{gap:10px}
+ #page-home .grid>.card:nth-child(3) .metric{font-size:24px}
+ #workoutList .item>div:last-child{gap:5px}
+ #workoutList .item .btn{padding:9px 7px;font-size:10px}
+ #session .set-row{grid-template-columns:22px minmax(0,1fr) 53px 53px 43px;gap:4px}
 }
 
-* { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  background: radial-gradient(
-    ellipse at 50% -15%,
-    #24432a,
-    transparent 55%
-  ), var(--bg);
-  color: var(--text);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
+/* IRON RANK premium reference-inspired interface */
+:root{--green:#70ff32;--green-soft:#a4ff69;--panel:#0b120d;--panel2:#111b13;--stroke:#29412d}
+body{background:#030604;background-image:radial-gradient(ellipse at 50% -10%,#16341d 0,transparent 44%),radial-gradient(ellipse at 100% 55%,#0b1b10 0,transparent 40%)}
+.app{max-width:560px;padding-left:15px;padding-right:15px}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(4,9,5,.98),rgba(4,9,5,.86));backdrop-filter:blur(16px);padding:12px 4px;border-bottom:1px solid #263d2a}
+.brand{font-size:22px;letter-spacing:2.4px}
+.brand:before{background:linear-gradient(145deg,#7dff40,#1b9e36);box-shadow:0 0 24px #4cff4b55}
+.tag{font-size:9px;letter-spacing:1.6px}
+.hero{border-radius:22px}
+#page-home .hero{position:relative;overflow:hidden;min-height:185px;padding:23px 20px;background:radial-gradient(ellipse at 82% 25%,#4cff3b30,transparent 35%),linear-gradient(115deg,#142d1a 0%,#09120c 75%);border:1px solid #3a603d;box-shadow:0 16px 38px #0008}
+#page-home .hero:before{content:"";position:absolute;right:13px;top:12px;width:125px;height:155px;opacity:.2;background:radial-gradient(ellipse at 50% 20%,#d8ffdc 0 13%,transparent 14%),radial-gradient(ellipse at 50% 57%,#b5ffc1 0 27%,transparent 28%);filter:blur(1px);transform:scaleX(.78);pointer-events:none}
+#page-home .hero h1{position:relative;z-index:1;font-size:30px;max-width:260px}
+#page-home .hero .sub{position:relative;z-index:1;max-width:250px}
+.card{background:linear-gradient(145deg,rgba(17,29,19,.98),rgba(7,13,9,.98));border:1px solid #2b4330;border-radius:19px}
+#page-home .grid{gap:10px}
+#page-home .grid>.card:first-child{min-height:164px;background:radial-gradient(ellipse at 15% 5%,#4eff3a21,transparent 65%),linear-gradient(145deg,#15291a,#09110c);border-color:#47744b}
+#page-home .rankmark{width:82px;height:82px;font-size:34px;border:2px solid #72ff48;background:linear-gradient(145deg,#213d26,#081009);box-shadow:0 0 0 5px #72ff4810,0 0 28px #58ff3c38}
+#page-home .grid>.card:nth-child(2){background:linear-gradient(145deg,#172b19,#0b120c)}
+#page-home .grid>.card:nth-child(2) .big{font-size:32px}
+#page-home .grid>.card:nth-child(3){background:linear-gradient(145deg,#101b12,#080e0a)}
+#weekdays .day{border:1px solid #2b4330;border-radius:13px;background:#0a120c;flex:1}
+#weekdays .day.done{border-color:#5de83c;background:linear-gradient(180deg,#1c4922,#102316);color:#8dff69}
+#nextWorkout .row{align-items:center;padding:13px;border-radius:15px;background:linear-gradient(110deg,#1a321e,#0b150e);border:1px solid #34553a}
+#nextWorkout .row strong{font-size:15px}
+#page-home .grid>.card:last-child{background:linear-gradient(110deg,#142719,#0a130d)}
+#workoutList .item{grid-template-columns:minmax(0,1fr);padding:13px;border-radius:18px;background:linear-gradient(115deg,#15241a,#09110c);border:1px solid #2b4330}
+#workoutList .item>div:first-child{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center}
+#workoutList .item>div:first-child:before{content:"";grid-row:1/3;width:72px;height:76px;border-radius:13px;background:radial-gradient(circle at 50% 30%,#9cff7444,transparent 35%),linear-gradient(145deg,#294a2c,#0a130d);border:1px solid #456a47;box-shadow:inset 0 0 20px #78ff3010}
+#workoutList .item>div:first-child strong{align-self:end;font-size:15px}
+#workoutList .item>div:first-child small{align-self:start;line-height:1.5}
+#workoutList .item>div:last-child{display:flex;justify-content:flex-end;padding-left:84px}
+#workoutList .item .btn{min-width:0}
+#workoutList .item .btn.primary{background:linear-gradient(110deg,#4bfa26,#a4ff50);color:#071006}
+#builder{border-color:#466b49;background:linear-gradient(145deg,#132319,#080e0a)}
+#builderExercises .item{border-radius:15px;background:#09120c}
+#libraryList .exercise-card{background:linear-gradient(110deg,#14231a,#09110c);border:1px solid #293f2d;border-radius:16px}
+#libraryList .exercise-symbol{background:linear-gradient(145deg,#254b2a,#0c160e);border:1px solid #3e6941;color:#a4ff70;border-radius:13px}
+#page-progress .grid>.card{background:linear-gradient(145deg,#142219,#09110c)}
+#page-progress .grid>.card:nth-child(-n+3) .big{font-size:30px;color:#a2ff6b}
+#volumeChart{min-height:150px}
+#page-rank .grid>.card:first-child{align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 0%,#4cff3a2c,transparent 65%),linear-gradient(145deg,#172c1b,#080e0a);border-color:#416844}
+#page-rank .grid>.card:first-child .rankmark{width:112px;height:112px;border:2px solid #7aff4b;background:linear-gradient(145deg,#26472a,#071009);box-shadow:0 0 0 7px #76ff4610,0 0 38px #61ff3b44}
+#rankLadder .item,#questList .item,#achievementGrid .card{background:linear-gradient(110deg,#15251a,#09110c);border:1px solid #2b4430}
+#page-leaderboard .card{background:linear-gradient(145deg,#122017,#080e0a)}
+#leaderboardList .item:first-child{border-color:#75f64d;background:linear-gradient(100deg,#1c4220,#0b160d)}
+#friendsList .item{background:#0c160f}
+#page-profile .profile-avatar{border:2px solid #78ff4b}
+.nav{background:rgba(4,9,5,.97);border-top:1px solid #29432e;backdrop-filter:blur(18px)}
+.nav button.active{color:#8bff56}
+.nav button.active:before{background:#76ff3c;box-shadow:0 0 13px #76ff3c}
+.btn.primary{background:linear-gradient(110deg,#4cf52c,#a4ff5b);color:#071006}
+.badge{background:#17331b;border:1px solid #3b633d;color:#a7ff78}
+@media(min-width:700px){.app{max-width:760px}#workoutList .item{grid-template-columns:minmax(0,1fr) auto}#workoutList .item>div:last-child{padding-left:0}#page-home .hero{min-height:205px}}
+@media(max-width:390px){#workoutList .item>div:first-child{grid-template-columns:62px minmax(0,1fr)}#workoutList .item>div:first-child:before{width:62px;height:68px}#workoutList .item>div:last-child{padding-left:74px}}
 
-button, input, select { font: inherit; }
-button { cursor: pointer; }
+.timer .row{flex-wrap:wrap;justify-content:flex-end;gap:6px}.timer .btn{padding:8px 10px;font-size:11px}
+.top-actions{display:flex;align-items:center;gap:10px}#installInstructions[hidden]{display:none}#installInstructions ol{margin:12px 0}#installInstructions p{margin:9px 0}.install-btn{padding:9px 12px;font-size:11px;white-space:nowrap}.install-btn[hidden]{display:none}
+.nav{position:fixed!important;left:0;right:0;bottom:0;z-index:50!important;display:flex;justify-content:center;pointer-events:auto}.navinner{width:100%;display:flex;pointer-events:auto}.nav button{pointer-events:auto;touch-action:manipulation}#bottomnav[hidden]{display:none!important}
 
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 2px;
-}
+/* Workout library card refresh */
+#workoutList{gap:13px}
+.workout-tile{display:grid;grid-template-columns:116px minmax(0,1fr);gap:15px;align-items:stretch;padding:13px;border:1px solid #2d4c34;border-radius:20px;background:linear-gradient(120deg,#14251a,#09110c);box-shadow:0 10px 26px #0004;overflow:hidden}
+.workout-photo{position:relative;min-height:126px;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#72ff6a38,transparent 45%),linear-gradient(145deg,#2a4b30,#0b150e);border:1px solid #456a47}
+.workout-photo .exercise-thumb{width:100%;height:100%;min-height:126px;object-fit:cover;border:0;border-radius:0;display:block}
+.workout-photo span{position:absolute;left:7px;bottom:7px;padding:4px 6px;border-radius:5px;background:#061009c9;color:#c8ffb7;font-size:7px;font-weight:900;letter-spacing:1px}
+.workout-tile-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:7px}
+.workout-tile-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.workout-tile-heading strong{font-size:16px;letter-spacing:-.3px}
+.workout-count{flex:0 0 auto;font-size:8px;letter-spacing:1px;font-weight:900;color:#a4ff8c;background:#24412a;padding:5px 7px;border-radius:99px}
+.workout-tile-copy>small{font-size:11px;line-height:1.5;color:#a6b9a9}
+.workout-facts{display:flex;gap:11px;flex-wrap:wrap;color:#8ea393;font-size:10px;font-weight:750}
+.workout-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.workout-actions .btn{padding:8px 10px;font-size:10px}
+.workout-actions .btn.primary{flex:1;min-width:120px;display:flex;justify-content:center;gap:8px}
+.workout-actions .btn.primary span{font-size:14px}
+#page-workouts>.row{margin-bottom:16px!important}
+#page-workouts>.row .btn{min-height:43px}
+@media(max-width:430px){.workout-tile{grid-template-columns:88px minmax(0,1fr);gap:11px;padding:10px}.workout-photo,.workout-photo .exercise-thumb{min-height:118px}.workout-tile-heading{align-items:flex-start;flex-direction:column;gap:5px}.workout-actions{gap:5px}.workout-actions .btn{padding:8px 7px}.workout-actions .btn.primary{min-width:100%;order:-1}.workout-facts{gap:8px;font-size:9px}}
+@media(min-width:700px){#workoutList{display:grid;grid-template-columns:1fr 1fr}.workout-tile{grid-template-columns:96px minmax(0,1fr)}.workout-photo,.workout-photo .exercise-thumb{min-height:132px}}
 
-.app {
-  max-width: 900px;
-  margin: auto;
-  padding: 16px 16px 110px;
-}
+/* Liftoff-inspired product layout: clear training dashboard, programme cards and active states */
+#page-workouts>.hero{padding:10px 0 12px}
+#page-workouts>.hero .eyebrow{color:#91ff62}
+#page-workouts>.hero h1{font-size:34px}
+#page-workouts>.card:has(#coachGoal){padding:19px;border:1px solid #477b42;background:radial-gradient(ellipse at 95% 0%,rgba(111,255,69,.19),transparent 42%),linear-gradient(145deg,#14291a,#09110c);box-shadow:0 14px 34px rgba(0,0,0,.32)}
+#page-workouts>.card:has(#coachGoal)>.eyebrow{display:inline-flex;padding:6px 9px;border-radius:7px;background:#1c3b20;color:#a9ff79;font-size:9px}
+#page-workouts>.card:has(#coachGoal)>h2{font-size:22px;margin:12px 0 5px;letter-spacing:-.7px}
+#page-workouts>.card:has(#coachGoal)>p{font-size:12px;line-height:1.55;max-width:390px}
+#page-workouts .coach-equipment{accent-color:#7cff45;width:17px;height:17px;vertical-align:middle;margin:0 7px 0 0}
+#page-workouts .coach-equipment:checked{filter:drop-shadow(0 0 4px #7cff45)}
+#page-workouts .field:has(.coach-equipment) .item{justify-content:flex-start;min-height:46px;padding:11px 12px;background:#0a150d;border-color:#2c4b30;font-size:12px;font-weight:750}
+#page-workouts .field:has(.coach-equipment) .item:has(:checked){border-color:#67ed54;background:#142b18;color:#c4ff9c}
+#page-workouts>.row{margin-top:18px!important}
+#workoutList{display:grid;grid-template-columns:1fr;gap:12px}
+.workout-tile{grid-template-columns:92px minmax(0,1fr);gap:13px;padding:12px;border-radius:19px;background:linear-gradient(125deg,#14251a,#09110c);border-color:#304a34}
+.workout-photo{min-height:132px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,rgba(116,255,81,.2),transparent 48%),linear-gradient(145deg,#213d27,#08110a)}
+.workout-art{font-size:42px;color:#a3ff76;text-shadow:0 0 25px #73ff4c55}
+.workout-photo span{font-size:8px;letter-spacing:1px}
+.workout-tile-copy{gap:8px}
+.workout-tile-heading strong{font-size:15px}
+.workout-facts{gap:12px;color:#b1c2b4}
+.workout-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+.workout-actions .btn.primary{min-width:0;order:0}
+#page-home .hero{border-color:#416c42;background:radial-gradient(ellipse at 85% 20%,rgba(115,255,67,.23),transparent 35%),linear-gradient(125deg,#17351f,#08100a 75%)}
+#page-home .hero h1{max-width:280px}
+#page-home .grid>.card:first-child{background:radial-gradient(circle at 95% 0%,rgba(118,255,68,.17),transparent 45%),linear-gradient(145deg,#172d1b,#09110c)}
+#page-home .grid>.card:nth-child(2),#page-home .grid>.card:nth-child(3){border-color:#2b4930}
+#nextWorkout .row{gap:10px;flex-wrap:wrap}
+#nextWorkout .row>div:first-child{min-width:0}
+#nextWorkout .row>div:last-child{flex-wrap:wrap}
+#page-rank .grid>.card:first-child .rankmark{position:relative}
+#rankLadder .item{min-height:58px}
+#page-progress .grid>.card:nth-child(-n+3){background:linear-gradient(145deg,#17291a,#0b120d)}
+#session .exercise-block{background:linear-gradient(90deg,rgba(36,74,42,.12),transparent);padding:15px 10px;border-radius:13px}
+#session .exercise-title{gap:10px}
+#session .exercise-title strong{line-height:1.3}
+#session .set-row{grid-template-columns:25px minmax(0,1fr) 58px 58px 48px}
+#session .set-row input{min-width:0}
+.nav button.active{color:#a2ff69}
+.nav button.active:before{background:#8cff49;box-shadow:0 0 14px #8cff49}
+@media(max-width:430px){.workout-tile{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px}.workout-photo{min-height:138px}.workout-art{font-size:34px}.workout-actions{grid-template-columns:minmax(0,1fr) auto auto;gap:4px}.workout-actions .btn{font-size:10px;padding:8px 6px}.workout-actions .btn.primary{min-width:0}.workout-tile-copy{gap:7px}.workout-tile-heading strong{font-size:13px}}
+@media(min-width:700px){#workoutList{grid-template-columns:1fr 1fr}.workout-tile{grid-template-columns:80px minmax(0,1fr)}}
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 0 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 950;
-  letter-spacing: 2px;
-}
-
-.logo span { color: var(--green); }
-
-.eyebrow {
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.7px;
-  color: var(--green);
-}
-
-.muted { color: var(--muted); }
-
-.page { display: none; }
-.page.active { display: block; }
-
-.hero { padding: 26px 0 18px; }
-
-.hero h1 {
-  font-size: clamp(28px, 6vw, 40px);
-  line-height: 1.1;
-  margin: 8px 0;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.card {
-  grid-column: span 12;
-  background: linear-gradient(145deg, #17271b, #0c130e);
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  padding: 18px;
-  min-width: 0;
-  margin-bottom: 12px;
-}
-
-.card.feature {
-  background: radial-gradient(
-    circle at 95% 10%,
-    #347a3d77,
-    transparent 50%
-  ), linear-gradient(130deg, #193a22, #09120b);
-  border-color: #4a7d48;
-}
-
-.card h2 { font-size: 17px; margin: 0 0 12px; }
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.big { font-size: 30px; font-weight: 900; }
-
-.btn {
-  background: #203025;
-  border: 1px solid #39543e;
-  border-radius: 12px;
-  padding: 11px 14px;
-  color: var(--text);
-  font-weight: 750;
-}
-
-.btn.primary {
-  background: linear-gradient(110deg, #7df34e, #c6ff98);
-  border: 0;
-  color: #071308;
-}
-
-.btn.danger { color: var(--red); }
-.btn:disabled { opacity: .5; }
-
-.bar {
-  height: 9px;
-  background: #283d2b;
-  border-radius: 30px;
-  overflow: hidden;
-}
-
-.bar > div {
-  height: 100%;
-  background: linear-gradient(90deg, #38dc53, #b7ff83);
-  width: 0;
-}
-
-.rank-badge {
-  width: 76px;
-  height: 76px;
-  border-radius: 23px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #baff8d, #288e3a);
-  color: #0a160b;
-  font-size: 30px;
-  font-weight: 1000;
-  box-shadow: 0 0 26px #6fff4a33;
-}
-
-.list { display: grid; gap: 9px; }
-
-.item {
-  padding: 13px;
-  background: #0d170f;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-}
-
-.item strong { display: block; }
-.item small { color: var(--muted); }
-
-.badge {
-  display: inline-block;
-  padding: 5px 9px;
-  border: 1px solid #3e7040;
-  border-radius: 99px;
-  color: #b7ff9a;
-  background: #1b3920;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.field {
-  display: grid;
-  gap: 5px;
-  margin: 12px 0;
-}
-
-.field label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 750;
-}
-
-input, select {
-  min-width: 0;
-  width: 100%;
-  padding: 11px;
-  border-radius: 10px;
-  background: #08110a;
-  border: 1px solid #35503a;
-  color: white;
-}
-
-.set-grid {
-  display: grid;
-  grid-template-columns: 1fr 75px 75px 55px;
-  gap: 7px;
-  align-items: end;
-}
-
-.set-grid label {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.set-grid button { padding: 11px 4px; }
-
-.nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  background: #060d08f5;
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(16px);
-  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
-}
-
-.nav-inner {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  justify-content: space-around;
-}
-
-.nav button {
-  border: 0;
-  background: none;
-  color: #9aac9c;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  font-size: 10px;
-  padding: 7px 4px;
-}
-
-.nav button b { font-size: 19px; }
-.nav button.active { color: var(--green); }
-
-.hidden { display: none !important; }
-
-.empty {
-  text-align: center;
-  color: var(--muted);
-  padding: 22px;
-  border: 1px dashed #36523a;
-  border-radius: 13px;
-}
-
-.notice { font-size: 12px; color: var(--muted); }
-
-#authGate {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #050806fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-#authGate .card {
-  width: min(100%, 430px);
-}
-
-@media (min-width: 700px) {
-  .half { grid-column: span 6; }
-  .third { grid-column: span 4; }
-}
-
-@media (max-width: 400px) {
-  .app { padding: 11px 11px 105px; }
-  .card { padding: 14px; }
-  .set-grid { grid-template-columns: 1fr 63px 63px 47px; gap: 5px; }
-  .btn { padding: 10px; }
-}
-</style>
-
+/* IRON RANK visual system refinement */
+:root{--green:#9aff65;--green2:#d0ffac;--panel:#111b14;--panel2:#19271c;--line:#2a4230}
+body{background:radial-gradient(ellipse at 50% -24%,#28452d 0%,#0a100c 52%);letter-spacing:-.12px}
+.app{padding-top:12px}
+.top{border-bottom-color:#263d2b;padding-bottom:13px}
+.brand{letter-spacing:2.5px}
+.tag{letter-spacing:1.7px}
+.tabs{gap:8px;padding:13px 0 7px}
+.tab{border-radius:999px;padding:9px 14px;background:#111b14;border-color:#293e2e;font-size:12px;font-weight:800}
+.tab.active{background:#c0ff98;color:#101a12;border-color:#c0ff98}
+.hero{padding-top:22px}
+.hero h1{letter-spacing:-1.25px;font-weight:950}
+.card{background:linear-gradient(145deg,rgba(25,39,28,.98),rgba(13,21,15,.98));border-color:#2a4030;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.card h2{letter-spacing:-.35px;font-weight:850}
+.badge{border:1px solid #38583b;background:#1c3020;color:#c2f5a3;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:850}
+.btn{transition:transform .15s ease,filter .15s ease;border-radius:12px}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#caff9e,#87ed54);box-shadow:0 5px 16px rgba(133,239,85,.12)}
+#page-home .grid{gap:11px}
+#page-home .grid>.card:first-child{min-height:172px;border-color:#426b43;position:relative;overflow:hidden}
+#page-home .grid>.card:first-child:after{content:"";position:absolute;width:155px;height:155px;border:1px solid #9aff6520;border-radius:50%;right:-60px;bottom:-90px;box-shadow:0 0 0 20px #9aff6508,0 0 0 42px #9aff6505}
+.rankmark{background:radial-gradient(circle at 35% 25%,#caff9b,#3d813e 55%,#142b18);border:1px solid #a6f17d;color:#102013;box-shadow:0 0 26px #8df45b25}
+#weekdays .day{flex:1;min-width:0;border:1px solid #2c4430;background:#0c150e;border-radius:12px;padding:10px 2px;text-align:center}
+#weekdays .day.done{background:#24452a;border-color:#83e95b;color:#d6ffb9}
+#nextWorkout{padding-top:5px}
+#nextWorkout .row{background:#0c150e;border:1px solid #2a4130;border-radius:14px;padding:12px}
+#nextWorkout .row>div:first-child strong{font-size:14px}
+#nextWorkout .row>div:last-child{justify-content:flex-end}
+#page-progress .grid{gap:11px}
+#page-progress .grid>.card:nth-child(-n+4){background:linear-gradient(145deg,#1a3020,#101a13);min-height:100px}
+#page-progress .big{font-size:29px;color:#c8ffa8}
+.chart{display:block;width:100%;min-height:145px;margin-top:10px;border:1px solid #263c2a;border-radius:14px;background:linear-gradient(180deg,#0d180f,#0a120c);padding:7px}
+.weekly-progress{padding:12px;border:1px solid #2a4230;border-radius:14px;background:#0d160f}
+#page-rank .grid{gap:11px}
+#page-rank .grid>.card:first-child{background:radial-gradient(circle at 85% 10%,#315b35,transparent 46%),linear-gradient(145deg,#1a3020,#0c150e);border-color:#4b7946}
+#rankLadder .item,#questList .item{background:#0d160f;border-color:#293e2d;border-radius:13px;margin-bottom:7px}
+#rankLadder .item:first-child{border-color:#8ce65d}
+#achievementGrid .card{background:linear-gradient(145deg,#17271b,#0c150e)}
+.exercise-card{border:1px solid #2b4430;background:linear-gradient(110deg,#18281c,#0e1710);border-radius:15px;padding:12px;gap:12px}
+.exercise-symbol{background:radial-gradient(circle,#315c35,#142719);border:1px solid #4b7649;color:#c5ff9d;border-radius:13px;width:48px;height:48px;display:grid;place-items:center;font-size:22px}
+.exercise-info strong{font-size:13px}
+.exercise-info small{color:#a9bcae}
+.exercise-meta{font-size:10px;color:#91a995}
+#muscleFilters{gap:7px}
+#muscleFilters .chip{border-radius:999px;padding:8px 12px;font-size:11px}
+#muscleFilters .chip.selected{background:#baff8e;color:#142015;border-color:#baff8e}
+#page-library .field input{border-radius:13px;background:#0d170f;border-color:#304a35}
+#page-workouts .workout-tile{display:grid;align-items:stretch;overflow:hidden}
+.workout-photo{border-radius:13px;position:relative;overflow:hidden}
+.workout-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#071009b8)}
+.workout-photo span{z-index:1;position:absolute;bottom:8px;left:8px;color:#c8ffae}
+.workout-tile-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.workout-tile-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:5px}
+.workout-count{font-size:8px;white-space:nowrap;color:#b9f99a;background:#203c24;border-radius:5px;padding:4px 5px}
+.workout-facts{display:flex;flex-wrap:wrap;font-size:10px}
+.workout-actions{margin-top:4px}
+.workout-actions .btn{white-space:nowrap}
+#session{border-color:#4b7946;background:linear-gradient(145deg,#17291b,#0a130c)}
+#session .btn.primary{min-height:42px}
+#session input{background:#0a130c;border-color:#38513b;border-radius:9px}
+#session .item{border-color:#2d4531;background:#101a12}
+#page-profile .card{border-color:#2b4530}
+.nav{background:rgba(7,13,9,.94);backdrop-filter:blur(18px);border-top:1px solid #29412e}
+.navinner{max-width:760px}
+.nav button{font-size:9px;letter-spacing:.15px}
+.nav button .ico{font-size:19px}
+.nav button.active{color:#baff8e}
+.nav button.active:before{height:3px;border-radius:9px}
+@media(max-width:520px){.app{padding-left:13px;padding-right:13px}.hero{padding-top:18px}.card{padding:14px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}#page-home .grid>.card:first-child{min-height:150px}#page-home .grid>.card:nth-child(2){grid-column:span 5}#page-home .grid>.card:nth-child(3){grid-column:span 7}#page-progress .grid>.card:nth-child(-n+3){grid-column:span 4;padding:11px 9px;min-height:86px}#page-progress .grid>.card:nth-child(-n+3) .big{font-size:23px}#page-progress .grid>.card:nth-child(4){grid-column:span 12}.navinner{gap:0}.nav button{min-width:0;padding:8px 3px}.workout-tile{grid-template-columns:74px minmax(0,1fr)}.workout-actions{grid-template-columns:minmax(0,1fr) auto auto}.workout-actions .btn{padding:8px 6px}}
+</style></head><body><main class="app">
+<header class="top"><div><div class="brand">IRON <span>RANK</span></div><div class="tag">YOUR TRAINING. YOUR RANK.</div></div><div class="top-actions"><button class="btn primary install-btn" id="installAppBtn" onclick="installApp()">↓ Download app</button><div class="avatar" id="avatar" onclick="go(&quot;profile&quot;)" aria-label="Open profile">IR</div></div></header>
+<section id="installInstructions" class="card span-12" style="margin:14px 0" hidden aria-live="polite"></section>
+<section id="onboarding" class="onboard" hidden>
+<div class="eyebrow">WELCOME TO IRON RANK</div><h1 style="font-size:34px;margin:8px 0">Build your training journey.</h1><p class="sub">A fresh start. Your goals, your schedule, your programme.</p><div class="stepdots" id="stepdots"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="step active" data-step="0"><h2>What should we call you?</h2><div class="field"><label>Your display name</label><input id="name" placeholder="Enter a name" maxlength="24"></div><h3>What's your main goal?</h3><div class="chips" id="goals"><button class="chip selected" data-value="Build muscle">Build muscle</button><button class="chip" data-value="Get stronger">Get stronger</button><button class="chip" data-value="Lose fat">Lose fat</button><button class="chip" data-value="Improve fitness">Improve fitness</button><button class="chip" data-value="General health">General health</button></div></div>
+<div class="step" data-step="1"><h2>Choose your experience</h2><div class="chips" id="levels"><button class="choice selected" data-value="Beginner"><strong>Beginner</strong><small>New or returning to training</small></button><button class="choice" data-value="Intermediate"><strong>Intermediate</strong><small>Know your way around the gym</small></button><button class="choice" data-value="Advanced"><strong>Advanced</strong><small>Consistent, experienced training</small></button></div><h3 style="margin-top:22px">Where do you train?</h3><div class="chips" id="equipment"><button class="choice selected" data-value="Full gym"><strong>Full gym</strong><small>Machines and free weights</small></button><button class="choice" data-value="Home gym"><strong>Home gym</strong><small>My own equipment</small></button><button class="choice" data-value="Bodyweight"><strong>Bodyweight</strong><small>Minimal equipment</small></button></div></div>
+<div class="step" data-step="2"><h2>Set your schedule</h2><p class="sub">How many days can you train each week?</p><div class="chips" id="days"><button class="choice" data-value="2"><strong>2 days</strong></button><button class="choice" data-value="3"><strong>3 days</strong></button><button class="choice selected" data-value="4"><strong>4 days</strong></button><button class="choice" data-value="5"><strong>5 days</strong></button><button class="choice" data-value="6"><strong>6 days</strong></button></div><div class="field"><label>Typical workout length</label><select id="duration"><option>30 minutes</option><option selected>45 minutes</option><option>60 minutes</option><option>75 minutes</option><option>90 minutes</option></select></div></div>
+<div class="step" data-step="3"><h2>Ready to get started?</h2><p class="sub">We'll create a starting dashboard. You can build, change or delete every workout at any time.</p><div class="card" style="margin-top:15px"><div class="row"><div><div class="smallcaps">YOUR STARTING PROFILE</div><h2 id="summaryName">Athlete</h2><p class="muted" id="summaryLine"></p></div><div class="rankmark">I</div></div></div><p class="notice">Your profile and training data are stored on this device. No subscription or paywall.</p></div>
+<div class="row" style="margin-top:20px"><button class="btn ghost" id="back" onclick="step(-1)" style="visibility:hidden">Back</button><button class="btn primary" id="next" onclick="step(1)">Continue →</button></div>
+</section>
+<div id="mainapp" hidden>
+<nav class="tabs" id="tabs"><button class="tab active" data-page="home">Overview</button><button class="tab" data-page="workouts">My workouts</button><button class="tab" data-page="library">Exercise library</button><button class="tab" data-page="progress">Progress</button><button class="tab" data-page="rank">Challenges & rank</button><button class="tab" data-page="profile">Profile</button></nav>
+<section class="page active" id="page-home"><div class="hero"><div class="eyebrow" id="greeting">YOUR TRAINING HUB</div><h1 id="welcome">Ready to level up?</h1><p class="sub">Every session moves you forward.</p></div><div class="grid">
+<div class="card span-8"><div class="row"><div><div class="smallcaps">YOUR CURRENT RANK</div><div class="metric" id="rankName">Rookie</div><div class="muted" id="xpText">0 XP · Start your first workout</div></div><div class="rankmark" id="rankIcon">I</div></div><div class="bar" style="margin-top:15px"><i id="xpBar" style="width:0%"></i></div><div class="row muted" style="font-size:11px;margin-top:7px"><span id="xpCurrent">0 XP</span><span id="xpNext">100 XP to next rank</span></div></div>
+<div class="card span-4"><div class="smallcaps">WORKOUT STREAK</div><div class="big" id="streak">0 <span style="font-size:15px;color:var(--muted)">days</span></div><div class="muted" style="font-size:11px">Keep showing up</div></div>
+<div class="card span-12"><div class="row"><div><div class="smallcaps">YOUR WEEK</div><h2 style="margin:4px 0">Training activity</h2></div><span class="badge" id="weekCount">0 sessions</span></div><div class="row" id="weekdays" style="gap:6px;margin-top:13px"></div></div>
+<div class="card span-7"><div class="row"><h2>Next workout</h2><button class="btn ghost" onclick="go('workouts')">View all</button></div><div id="nextWorkout"></div></div>
+<div class="card span-5"><div class="smallcaps">YOUR TOTALS</div><div class="row" style="margin-top:10px"><div><div class="metric" id="totalSessions">0</div><small>Workouts</small></div><div><div class="metric" id="totalVolume">0</div><small>Sets logged</small></div><div><div class="metric" id="totalPR">0</div><small>PRs</small></div></div></div>
+<div class="card span-12"><div class="row"><h2>Weekly quest</h2><span class="badge">+50 XP</span></div><div id="questText" class="muted">Complete 3 workouts this week.</div><div class="bar" style="margin:12px 0 6px"><i id="questBar" style="width:0%"></i></div><div class="row muted" style="font-size:11px"><span id="questProgress">0 / 3 workouts</span><span>Resets Monday</span></div></div>
+</div></section>
+<section class="page" id="page-workouts"><div class="hero"><div class="eyebrow">PLAN YOUR TRAINING</div><h1>My workouts</h1><p class="sub">Create your own sessions or start with a suggested template.</p></div><div class="card" style="margin:14px 0"><div class="eyebrow">IRON RANK SMART COACH</div><h2>Build my programme</h2><p class="muted">Create a balanced training plan from your goals and available equipment. Free to use — no subscription or AI API required.</p><div class="grid"><div class="field span-6"><label for="coachGoal">Main goal</label><select id="coachGoal"><option value="muscle">Build muscle</option><option value="strength">Build strength</option><option value="fatloss">Fat loss & fitness</option><option value="general">General fitness</option></select></div><div class="field span-6"><label for="coachLevel">Experience</label><select id="coachLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div><div class="field span-6"><label for="coachDays">Days per week</label><select id="coachDays"><option value="2">2 days</option><option value="3">3 days</option><option value="4" selected>4 days</option><option value="5">5 days</option><option value="6">6 days</option></select></div><div class="field span-12"><label>What equipment do you want to use? Select all that apply.</label><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px"><label class="item"><input type="checkbox" class="coach-equipment" value="Machine" checked> Machines</label><label class="item"><input type="checkbox" class="coach-equipment" value="Dumbbell" checked> Dumbbells</label><label class="item"><input type="checkbox" class="coach-equipment" value="Barbell" checked> Barbells</label><label class="item"><input type="checkbox" class="coach-equipment" value="Cable" checked> Cables</label><label class="item"><input type="checkbox" class="coach-equipment" value="Bodyweight" checked> Bodyweight</label><label class="item"><input type="checkbox" class="coach-equipment" value="Cardio"> Cardio equipment</label></div></div></div><button class="btn primary" onclick="generateCoachProgram()">Generate my programme</button><p class="muted" style="font-size:11px;margin-top:9px">Smart Coach uses built-in training rules and your selections. It does not send personal data to an AI service.</p></div><div class="row" style="margin-bottom:14px;flex-wrap:wrap"><button class="btn primary" onclick="newWorkout()">＋ Create workout</button><button class="btn" onclick="showTemplates()">Explore templates</button></div><div id="workoutList" class="list"></div><div id="builder" class="card" hidden style="margin-top:16px"><div class="row"><h2 id="builderTitle">New workout</h2><button class="btn ghost" onclick="closeBuilder()">✕</button></div><div class="field"><label>Workout name</label><input id="workoutName" placeholder="e.g. Full Body A"></div><div class="row"><h3>Exercises</h3><button class="btn" onclick="addExercise()">＋ Add exercise</button></div><div id="builderExercises" class="stack"></div><div class="row" style="margin-top:16px"><button class="btn ghost" onclick="closeBuilder()">Cancel</button><button class="btn primary" onclick="saveWorkout()">Save workout</button></div></div><div id="templates" class="card" hidden style="margin-top:16px"><div class="row"><h2>Workout templates</h2><button class="btn ghost" onclick="document.getElementById('templates').hidden=true">✕</button></div><p class="muted">Add a starting template, then customise it.</p><div id="templateList" class="list"></div></div><div id="session" class="card" hidden style="margin-top:16px"></div></section>
+<section class="page" id="page-library"><div class="hero"><div class="eyebrow">MOVE BETTER</div><h1>Exercise library</h1><p class="sub">Browse movements and build your sessions.</p></div><div class="field"><input id="searchExercise" placeholder="Search exercises…" oninput="renderLibrary()"></div><div class="chips" id="muscleFilters"><button class="chip selected" data-filter="All">All</button><button class="chip" data-filter="Chest">Chest</button><button class="chip" data-filter="Back">Back</button><button class="chip" data-filter="Shoulders">Shoulders</button><button class="chip" data-filter="Arms">Arms</button><button class="chip" data-filter="Legs">Legs</button><button class="chip" data-filter="Core">Core</button><button class="chip" data-filter="Cardio">Cardio</button></div><div id="libraryList" class="list" style="margin-top:13px"></div></section>
+<section class="page" id="page-progress"><div class="hero"><div class="eyebrow">YOUR DATA, YOUR PROGRESS</div><h1>Progress</h1><p class="sub">See the work adding up over time.</p></div><div class="grid"><div class="card span-4"><div class="smallcaps">SESSIONS</div><div class="big" id="pSessions">0</div></div><div class="card span-4"><div class="smallcaps">TOTAL SETS</div><div class="big" id="pSets">0</div></div><div class="card span-4"><div class="smallcaps">PERSONAL RECORDS</div><div class="big" id="pPRs">0</div></div><div class="card span-4"><div class="smallcaps">TOTAL VOLUME</div><div class="big" id="pVolume">0</div><small class="muted">kg lifted</small></div><div class="card span-12"><div class="row"><div><div class="feature-label">THIS WEEK</div><h2 style="margin:5px 0">Training consistency</h2></div><span class="badge">Weekly activity</span></div><div id="weeklyProgress" class="weekly-progress"></div></div><div class="card span-12"><h2>Training volume</h2><p class="muted">Total weight lifted per session (kg).</p><svg class="chart" id="volumeChart" viewBox="0 0 600 145" preserveAspectRatio="none"></svg></div><div class="card span-12"><div class="row"><div><h2>Exercise progress</h2><p class="muted">Track your heaviest logged set for each movement.</p></div></div><div class="field"><label for="exerciseProgressSelect">Choose exercise</label><select id="exerciseProgressSelect" onchange="renderExerciseProgress()"><option value="">Choose an exercise</option></select></div><div id="exerciseProgressSummary" class="muted notice">Log a workout to see your progress for individual exercises.</div><svg class="chart" id="exerciseProgressChart" viewBox="0 0 600 145" preserveAspectRatio="none"></svg><div id="exerciseProgressHistory" class="list"></div></div><div class="card span-6"><h2>Personal records</h2><div id="prList" class="list"></div></div><div class="card span-6"><h2>Recent sessions</h2><div id="historyList" class="list"></div></div><div class="card span-12"><h2>Bodyweight tracker</h2><div class="row"><div class="field" style="flex:1"><label>Weight (kg)</label><input id="bodyWeight" type="number" step=".1" placeholder="e.g. 82.5"></div><button class="btn primary" onclick="addWeight()">Save weight</button></div><div id="weightList" class="list"></div></div></div></section>
+<section class="page" id="page-rank"><div class="hero"><div class="eyebrow">EARN YOUR STATUS</div><h1>Challenges & rank</h1><p class="sub">Build consistency. Earn XP. Move up the ranks.</p></div><div class="grid"><div class="card span-5"><div class="rankmark" style="margin-bottom:15px" id="bigRankIcon">I</div><div class="smallcaps">CURRENT RANK</div><div class="big" id="bigRank">Rookie</div><p class="muted" id="rankDescription">Your journey starts here.</p><div class="metric" id="bigXP">0 XP</div></div><div class="card span-7"><h2>Rank ladder</h2><div id="rankLadder" class="list"></div></div><div class="card span-12"><div class="row"><div><h2>Weekly challenges</h2><p class="muted notice">Complete goals to keep your momentum going.</p></div><span class="badge">Earn XP</span></div><div id="questList" class="list"></div></div><div class="card span-6"><div class="feature-label">MILESTONES</div><h2 style="margin-top:5px">Achievements</h2><p class="muted notice">Track the milestones you've unlocked.</p><div class="row"><strong id="achievementCount">0 unlocked</strong><button class="btn" onclick="go('achievements')">View all →</button></div></div><div class="card span-6"><div class="feature-label">GLOBAL COMPETITION</div><h2 style="margin-top:5px">Leaderboard</h2><p class="muted notice">Your place among the IRON RANK community.</p><button class="btn" onclick="go('leaderboard')">View leaderboard →</button><small class="muted" style="display:block;margin-top:8px">See community rankings and connect with other athletes.</small></div></div></section><section class="page" id="page-achievements"><div class="hero"><div class="eyebrow">EVERY REP COUNTS</div><h1>Achievements</h1><p class="sub">Small milestones. Long-term progress.</p></div><div class="card" style="margin-bottom:12px"><div class="row"><div><div class="smallcaps">UNLOCKED</div><div class="big" id="achievementTotal">0 / 8</div></div><div class="rankmark">★</div></div><div class="bar" style="margin-top:13px"><i id="achievementBar" style="width:0%"></i></div></div><div class="grid" id="achievementGrid"></div></section><section class="page" id="page-leaderboard"><div class="hero"><div class="eyebrow">THE IRON RANK COMMUNITY</div><h1>Leaderboard</h1><p class="sub">Real athletes. Real progress.</p></div><div class="card"><div class="row"><h2>Global rankings</h2><button class="btn" id="communityRefresh" type="button" onclick="refreshCommunity(this)">Refresh</button></div><div id="leaderboardList" class="list"><div class="empty">Loading…</div></div></div><div class="card" style="margin-top:12px"><h2>Find athletes</h2><div class="field"><label>Public display name</label><input id="athleteSearch" maxlength="24" placeholder="Search athletes…" oninput="searchAthletes()"></div><div id="athleteResults" class="list"></div></div><div class="card" style="margin-top:12px"><h2>My friends</h2><div id="friendsList" class="list"><div class="empty">Your accepted friends will appear here.</div></div></div><div class="card" style="margin-top:12px"><h2>Friend requests</h2><div id="friendRequests" class="list"><div class="empty">No requests loaded.</div></div></div></section><section class="page" id="page-profile"><div class="hero" id="profileHero"><div class="eyebrow">ATHLETE PROFILE</div><div class="row" style="justify-content:flex-start;margin-top:14px"><div class="profile-avatar" id="profileAvatar">IR</div><div><h1 id="profileName" style="margin:0;font-size:28px">Athlete</h1><p class="sub" id="profileGoal">Your training journey</p></div></div></div><div class="grid"><div class="card span-12"><div class="feature-label">YOUR TRAINING SETTINGS</div><div class="row" style="margin-top:12px"><div><div class="muted">Experience</div><strong id="profileLevel">Beginner</strong></div><div><div class="muted">Equipment</div><strong id="profileEquipment">Full gym</strong></div><div><div class="muted">Weekly target</div><strong id="profileDays">4 days</strong></div></div></div><div class="card span-12"><h2>Account & data</h2><p class="muted notice">Your account uses secure sign-in and your training backup syncs to your IRON RANK cloud account when you are online.</p><div class="row" style="flex-wrap:wrap"><button class="btn primary" onclick="exportData()">↓ Export my training data</button><button class="btn" onclick="if(confirm('This will erase your local IRON RANK profile and training history. Continue?')){localStorage.removeItem('ironrank-v3');location.reload()}">Reset app</button><button class="btn" onclick="accountSignOut()">Sign out</button></div></div><div class="card span-12"><h2>IRON RANK community</h2><p class="muted notice">Find athletes, send friend requests and climb the global XP leaderboard from the Social tab.</p><button class="btn primary" onclick="go('leaderboard')">Explore community →</button></div></div></section></div></main><nav class="nav" id="bottomnav" hidden><div class="navinner"><button class="active" data-page="home" onclick="go(&quot;home&quot;)"><span class="ico">⌂</span>Home</button><button data-page="workouts" onclick="go(&quot;workouts&quot;)"><span class="ico">▤</span>Train</button><button data-page="library" onclick="go(&quot;library&quot;)"><span class="ico">✣</span>Library</button><button data-page="progress" onclick="go(&quot;progress&quot;)"><span class="ico">↗</span>Progress</button><button data-page="rank" onclick="go(&quot;rank&quot;)"><span class="ico">♜</span>Rank</button><button data-page="leaderboard" onclick="go(&quot;leaderboard&quot;)"><span class="ico">♟</span>Social</button></div></nav><div class="toast" id="toast"></div><div id="accountGate" style="position:fixed;inset:0;z-index:1000;background:rgba(5,10,7,.97);display:flex;align-items:center;justify-content:center;padding:20px"><div class="card" style="width:min(100%,430px);padding:24px"><div class="brand">IRON <span>RANK</span></div><div class="eyebrow">YOUR TRAINING. YOUR PROGRESS.</div><h2 style="font-size:24px;margin:18px 0 6px">Welcome to IRON RANK</h2><p class="muted">Sign in to continue, or create a free account.</p><div class="field"><label>Email</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Your password"></div><div class="stack"><button class="btn primary" id="accountSignInBtn" type="button" onclick="accountSignIn()">Sign in</button><button class="btn" id="accountSignUpBtn" type="button" onclick="accountSignUp()">Create an account</button></div><p id="accountMessage" class="muted notice" style="margin-top:14px">Your training data stays private to your account.</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-
-<body>
-
-<div id="authGate">
-  <div class="card">
-    <div class="logo">IRON <span>RANK</span></div>
-    <h2 style="margin-top:20px">Welcome back</h2>
-    <p class="muted">Sign in to your IRON RANK account.</p>
-
-    <form id="authForm">
-      <div class="field">
-        <label for="authEmail">Email</label>
-        <input id="authEmail" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="authPassword">Password</label>
-        <input id="authPassword" type="password"
-               autocomplete="current-password" minlength="8" required>
-      </div>
-      <button class="btn primary" id="signInBtn" type="submit"
-              style="width:100%">Sign in</button>
-    </form>
-
-    <button class="btn" id="signUpBtn" type="button"
-            style="width:100%;margin-top:9px">Create account</button>
-    <p class="notice" id="authMessage" role="status">
-      Sign in or create a free account.
-    </p>
-  </div>
-</div>
-
-<main class="app">
-<header>
-  <div>
-    <div class="logo">IRON <span>RANK</span></div>
-    <div class="eyebrow">YOUR TRAINING. YOUR RANK.</div>
-  </div>
-  <button class="btn" onclick="showPage('profile')">Profile</button>
-</header>
-
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="eyebrow">YOUR TRAINING HUB</div>
-    <h1>Train with intent.</h1>
-    <p class="muted">Every session moves you forward.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card feature">
-      <div class="row">
-        <div>
-          <div class="eyebrow">CURRENT RANK</div>
-          <div class="big" id="homeRank">Rookie</div>
-          <div class="muted" id="homeXP">0 XP</div>
-        </div>
-        <div class="rank-badge" id="rankLetter">R</div>
-      </div>
-      <div class="bar" style="margin-top:15px">
-        <div id="xpBar"></div>
-      </div>
-      <small class="muted" id="nextXP"></small>
-    </div>
-
-    <div class="card half">
-      <div class="eyebrow">WORKOUTS COMPLETED</div>
-      <div class="big" id="homeCount">0</div>
-    </div>
-
-    <div class="card half">
-      <div class="eyebrow">PERSONAL RECORDS</div>
-      <div class="big" id="homePR">0</div>
-    </div>
-
-    <div class="card">
-      <h2>Ready to train?</h2>
-      <p class="muted">Choose a saved routine or create a new one.</p>
-      <button class="btn primary" onclick="showPage('train')">
-        ▶ Start workout
-      </button>
-    </div>
-
-    <div class="card">
-      <h2>Recent activity</h2>
-      <div id="recent" class="list"></div>
-    </div>
-  </div>
-</section>
-
-<section id="train" class="page">
-  <div class="hero">
-    <div class="eyebrow">TRAIN SMARTER</div>
-    <h1>My workouts</h1>
-    <p class="muted">Create routines, log sets and track your progress.</p>
-  </div>
-
-  <div class="row" style="margin-bottom:15px">
-    <button class="btn primary" onclick="toggleBuilder()">
-      ＋ Create workout
-    </button>
-    <button class="btn" onclick="addTemplate()">
-      Add full-body template
-    </button>
-  </div>
-
-  <div class="card hidden" id="builder">
-    <h2>Workout builder</h2>
-
-    <div class="field">
-      <label for="routineName">Workout name</label>
-      <input id="routineName" maxlength="50"
-             placeholder="e.g. Push day">
-    </div>
-
-    <div id="builderRows" class="list"></div>
-
-    <div class="row" style="margin-top:12px">
-      <button class="btn" onclick="addBuilderRow()">
-        ＋ Add exercise
-      </button>
-      <button class="btn primary" onclick="saveRoutine()">
-        Save workout
-      </button>
-    </div>
-  </div>
-
-  <div id="routineList" class="list"></div>
-  <div id="session" class="card hidden" style="margin-top:15px"></div>
-</section>
-
-<section id="library" class="page">
-  <div class="hero">
-    <div class="eyebrow">EXERCISE LIBRARY</div>
-    <h1>Find your movement.</h1>
-  </div>
-
-  <div class="field">
-    <label for="search">Search exercises</label>
-    <input id="search" placeholder="Bench, squat, row..."
-           oninput="renderLibrary()">
-  </div>
-
-  <div class="field">
-    <label for="muscle">Muscle group</label>
-    <select id="muscle" onchange="renderLibrary()">
-      <option>All</option>
-      <option>Chest</option>
-      <option>Back</option>
-      <option>Legs</option>
-      <option>Shoulders</option>
-      <option>Arms</option>
-      <option>Core</option>
-      <option>Cardio</option>
-    </select>
-  </div>
-
-  <div id="exerciseList" class="list"></div>
-</section>
-
-<section id="progress" class="page">
-  <div class="hero">
-    <div class="eyebrow">YOUR PROGRESS</div>
-    <h1>Numbers don't lie.</h1>
-  </div>
-
-  <div class="grid">
-    <div class="card third">
-      <div class="eyebrow">SESSIONS</div>
-      <div class="big" id="statSessions">0</div>
-    </div>
-
-    <div class="card third">
-      <div class="eyebrow">SETS</div>
-      <div class="big" id="statSets">0</div>
-    </div>
-
-    <div class="card third">
-      <div class="eyebrow">TOTAL VOLUME</div>
-      <div class="big" id="statVolume">0</div>
-      <small class="muted">kg</small>
-    </div>
-
-    <div class="card">
-      <h2>Personal records</h2>
-      <div id="prList" class="list"></div>
-    </div>
-
-    <div class="card">
-      <h2>Workout history</h2>
-      <div id="historyList" class="list"></div>
-    </div>
-  </div>
-</section>
-
-<section id="rank" class="page">
-  <div class="hero">
-    <div class="eyebrow">EARN YOUR STATUS</div>
-    <h1>Rise through the ranks.</h1>
-  </div>
-
-  <div class="card feature">
-    <div class="row">
-      <div>
-        <div class="eyebrow">CURRENT RANK</div>
-        <div class="big" id="rankTitle">Rookie</div>
-        <div class="muted" id="rankXP">0 XP</div>
-      </div>
-      <div class="rank-badge" id="rankBadge">R</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Rank ladder</h2>
-    <div id="ladder" class="list"></div>
-  </div>
-
-  <div class="card">
-    <h2>Weekly challenge</h2>
-    <p class="muted">Complete three workouts this week.</p>
-    <div class="bar"><div id="challengeBar"></div></div>
-    <p id="challengeText" class="notice"></p>
-  </div>
-</section>
-
-<section id="profile" class="page">
-  <div class="hero">
-    <div class="eyebrow">YOUR PROFILE</div>
-    <h1>IRON RANK athlete</h1>
-  </div>
-
-  <div class="card">
-    <h2>Display name</h2>
-    <div class="field">
-      <label for="displayName">Name</label>
-      <input id="displayName" maxlength="24"
-             placeholder="Athlete">
-    </div>
-    <button class="btn primary" onclick="saveName()">
-      Save profile
-    </button>
-  </div>
-
-  <div class="card">
-    <h2>Account and data</h2>
-    <p class="notice">
-      Your workouts are saved to your Supabase account when cloud
-      synchronisation succeeds. Keep a backup of your training data.
-    </p>
-    <div class="row">
-      <button class="btn" onclick="exportData()">↓ Export backup</button>
-      <button class="btn" onclick="signOutIron()">Sign out</button>
-    </div>
-    <p class="notice" id="syncStatus">Cloud sync: checking...</p>
-  </div>
-</section>
-</main>
-
-<nav class="nav" aria-label="Main navigation">
-  <div class="nav-inner">
-    <button data-tab="home" class="active" onclick="showPage('home')">
-      <b>⌂</b>Home
-    </button>
-    <button data-tab="train" onclick="showPage('train')">
-      <b>▤</b>Train
-    </button>
-    <button data-tab="library" onclick="showPage('library')">
-      <b>✣</b>Library
-    </button>
-    <button data-tab="progress" onclick="showPage('progress')">
-      <b>↗</b>Progress
-    </button>
-    <button data-tab="rank" onclick="showPage('rank')">
-      <b>♜</b>Rank
-    </button>
-  </div>
-</nav>
-
 <script>
-const $ = id => document.getElementById(id);
 
-const SUPABASE_URL = "https://kqlqwbhtwietuyrzxogy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_pmI_BaRKIhl3F5YWu_3iIw_6GHUx-u8";
-
-const cloud = window.supabase?.createClient?.(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true,
-      storageKey: "iron-rank-supabase-auth"
+const IRON_SUPABASE_URL="https://kqlqwbhtwietuyrzxogy.supabase.co";
+const IRON_SUPABASE_KEY="sb_publishable_pmI_BaRKIhl3F5YWu_3iIw_6GHUx-u8";
+// Use IndexedDB for auth persistence in the installed iPhone web app.
+const ironAuthDiagnostics={lastStorageError:"",fallbackUsed:false};
+const ironAuthStorage=(()=>{
+ let dbPromise;
+ const open=()=>dbPromise||(dbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}
+  const req=indexedDB.open("iron-rank-auth-store",1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("auth"))req.result.createObjectStore("auth")};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ }));
+ const run=async(mode,key,value)=>{
+  const db=await open();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction("auth",mode),store=tx.objectStore("auth");
+   const req=mode==="readonly"?store.get(key):mode==="readwrite"?(value===null?store.delete(key):store.put(value,key)):null;
+   if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}
+   tx.oncomplete=()=>{if(mode==="readwrite")resolve()};
+   tx.onerror=()=>reject(tx.error);
+  });
+ };
+ return {
+  async getItem(key){
+   try{
+    let value=await run("readonly",key);
+    if(value===undefined||value===null){
+     const legacy=window.localStorage.getItem(key);
+     if(legacy!==null){await run("readwrite",key,legacy);return legacy}
     }
-  }
-);
+    return value??null;
+   }catch(e){ironAuthDiagnostics.lastStorageError=String(e?.message||e);ironAuthDiagnostics.fallbackUsed=true;return window.localStorage.getItem(key)}
+  },
+  async setItem(key,value){try{await run("readwrite",key,value)}catch(e){ironAuthDiagnostics.lastStorageError=String(e?.message||e);ironAuthDiagnostics.fallbackUsed=true;window.localStorage.setItem(key,value)}},
+  async removeItem(key){try{await run("readwrite",key,null)}catch(e){ironAuthDiagnostics.lastStorageError=String(e?.message||e);ironAuthDiagnostics.fallbackUsed=true;window.localStorage.removeItem(key)}}
+ };
+})();
+const ironSupabase=window.supabase?.createClient?window.supabase.createClient(IRON_SUPABASE_URL,IRON_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storage:ironAuthStorage,storageKey:"iron-rank-supabase-auth"}}):null;
+let ironUser=null,cloudReady=false,cloudSaveTimer=null;
+async function diagnoseIronSignIn(){
+ const out=$("authDiagnostic");out.textContent="Checking saved sign-in…";
+ let raw=null,session=null,sessionError="";
+ try{raw=await ironAuthStorage.getItem("iron-rank-supabase-auth")}catch(e){ironAuthDiagnostics.lastStorageError=String(e?.message||e)}
+ try{const result=await ironSupabase.auth.getSession();session=result.data?.session||null;sessionError=result.error?.message||""}catch(e){sessionError=String(e?.message||e)}
+ let stored="no",expiry="unknown";
+ if(raw){stored="yes";try{const parsed=JSON.parse(raw);expiry=parsed.expires_at?new Date(parsed.expires_at*1000).toLocaleString():"not set"}catch(e){expiry="saved data unreadable"}}
+ out.textContent="IndexedDB: "+(window.indexedDB?"available":"unavailable")+" · Saved auth record: "+stored+" · Supabase session: "+(session?"yes":"no")+" · Expiry: "+(session?.expires_at?new Date(session.expires_at*1000).toLocaleString():expiry)+(ironAuthDiagnostics.fallbackUsed?" · Local storage fallback used":"")+(ironAuthDiagnostics.lastStorageError?" · Storage issue: "+ironAuthDiagnostics.lastStorageError:"")+(sessionError?" · Session error: "+sessionError:"");
+}
+async function accountSignUp(){if(!ironSupabase){$("accountMessage").textContent="Cloud sign-in is unavailable right now. Choose Continue without account and try again when connected.";return}const email=$("accountEmail").value.trim(),password=$("accountPassword").value,name=$("accountDisplayName")?.value.trim()||"Athlete";if(!email||password.length<8){$("accountMessage").textContent="Enter a valid email and a password of at least 8 characters.";return}$("accountMessage").textContent="Creating account…";const {data:res,error}=await ironSupabase.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){$("accountMessage").textContent=error.message;return}if(res.session){await enterCloud(res.user)}else{$("accountMessage").textContent="Check your email for a confirmation link, then return and sign in."}}
+async function accountSignIn(){const message=$("accountMessage"),button=$("accountSignInBtn");try{message.textContent="Sign-in button received your tap…";if(button){button.disabled=true;button.textContent="Signing in…"}if(!ironSupabase)throw new Error("Cloud sign-in is unavailable. Check your connection and reload.");const email=$("accountEmail").value.trim(),password=$("accountPassword").value;if(!email||!password)throw new Error("Enter your email and password.");const {data:res,error}=await ironSupabase.auth.signInWithPassword({email,password});if(error)throw error;if(!res?.user)throw new Error("Sign-in returned no user. Please try again.");await enterCloud(res.user)}catch(e){message.textContent="Sign-in error: "+(e?.message||String(e))}finally{if(button){button.disabled=false;button.textContent="Sign in"}}}
+async function enterCloud(user){ironUser=user;if($("athleteSearch"))$("athleteSearch").value="";if($("athleteResults"))$("athleteResults").innerHTML='<div class="muted">Search for athletes by display name.</div>';$("accountMessage").textContent="Loading your cloud data…";try{const {data:row,error}=await ironSupabase.from("user_app_data").select("payload").eq("user_id",user.id).maybeSingle();if(error)throw error;if(row&&row.payload){data={...data,...row.payload};localStorage.setItem("ironrank-v3",JSON.stringify(data))}else{data={profile:null,workouts:[],history:[],weights:[],prs:{},xp:0,achievements:[],lastWorkout:null};localStorage.setItem("ironrank-v3",JSON.stringify(data));cloudReady=true;await pushCloud()}cloudReady=true;$("accountGate").style.display="none";if(data.profile){$("onboarding").hidden=true;$("mainapp").hidden=false;$("bottomnav").hidden=false;renderAll()}else{setup()}toast("Signed in · cloud sync on")}catch(e){$("accountMessage").textContent="Cloud setup is not ready: "+e.message+". Run the database SQL in Supabase first."}}
+function continueOffline(){$("accountGate").style.display="none";setup()}
+async function pushCloud(){if(!ironUser)return null;const payload=JSON.parse(JSON.stringify(data));const {error}=await ironSupabase.from("user_app_data").upsert({user_id:ironUser.id,payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error){console.error("Cloud save failed:",error);return error}return null}
+function scheduleCloudSave(){if(!ironUser)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(pushCloud,700)}
+async function accountSignOut(){await ironSupabase.auth.signOut();ironUser=null;cloudReady=false;if($("athleteSearch"))$("athleteSearch").value="";if($("athleteResults"))$("athleteResults").innerHTML='<div class="muted">Search for athletes by display name.</div>';if($("friendRequests"))$("friendRequests").innerHTML='<div class="empty">Sign in to view friend requests.</div>';$("accountGate").style.display="flex";$("accountMessage").textContent="Signed out."}
+// Authentication startup is performed at the end of the script, after all declarations.
 
-const EXERCISES = [
-  ["Barbell Bench Press", "Chest"],
-  ["Incline Dumbbell Press", "Chest"],
-  ["Push-up", "Chest"],
-  ["Cable Fly", "Chest"],
-  ["Lat Pulldown", "Back"],
-  ["Seated Cable Row", "Back"],
-  ["Pull-up", "Back"],
-  ["Dumbbell Row", "Back"],
-  ["Squat", "Legs"],
-  ["Leg Press", "Legs"],
-  ["Romanian Deadlift", "Legs"],
-  ["Leg Curl", "Legs"],
-  ["Dumbbell Shoulder Press", "Shoulders"],
-  ["Lateral Raise", "Shoulders"],
-  ["Face Pull", "Shoulders"],
-  ["Dumbbell Curl", "Arms"],
-  ["Hammer Curl", "Arms"],
-  ["Triceps Pushdown", "Arms"],
-  ["Plank", "Core"],
-  ["Cable Crunch", "Core"],
-  ["Treadmill", "Cardio"],
-  ["Exercise Bike", "Cardio"]
+
+const EX=[
+["Barbell Bench Press","Chest","Barbell"],["Incline Dumbbell Press","Chest","Dumbbell"],["Machine Chest Press","Chest","Machine"],["Push-up","Chest","Bodyweight"],["Cable Fly","Chest","Cable"],["Dumbbell Fly","Chest","Dumbbell"],["Lat Pulldown","Back","Machine"],["Pull-up","Back","Bodyweight"],["Seated Cable Row","Back","Cable"],["Chest-Supported Row","Back","Machine"],["Single-Arm Dumbbell Row","Back","Dumbbell"],["Straight-Arm Pulldown","Back","Cable"],["Overhead Press","Shoulders","Barbell"],["Dumbbell Shoulder Press","Shoulders","Dumbbell"],["Lateral Raise","Shoulders","Dumbbell"],["Cable Lateral Raise","Shoulders","Cable"],["Reverse Pec Deck","Shoulders","Machine"],["Face Pull","Shoulders","Cable"],["Barbell Curl","Arms","Barbell"],["Dumbbell Curl","Arms","Dumbbell"],["Hammer Curl","Arms","Dumbbell"],["Cable Triceps Pushdown","Arms","Cable"],["Overhead Triceps Extension","Arms","Cable"],["Triceps Dip","Arms","Bodyweight"],["Squat","Legs","Barbell"],["Leg Press","Legs","Machine"],["Romanian Deadlift","Legs","Barbell"],["Leg Curl","Legs","Machine"],["Leg Extension","Legs","Machine"],["Calf Raise","Legs","Machine"],["Hip Thrust","Legs","Barbell"],["Walking Lunge","Legs","Dumbbell"],["Plank","Core","Bodyweight"],["Cable Crunch","Core","Cable"],["Hanging Knee Raise","Core","Bodyweight"],["Dead Bug","Core","Bodyweight"],["Treadmill","Cardio","Cardio"],["Exercise Bike","Cardio","Cardio"],["Rowing Machine","Cardio","Cardio"],["Elliptical","Cardio","Cardio"]
+].map((x,i)=>({id:i+1,name:x[0],muscle:x[1],equipment:x[2]}));
+const RANKS=[["Rookie",0],["Iron",100],["Bronze",300],["Silver",650],["Gold",1100],["Platinum",1800],["Diamond",2800],["Elite",4200]];
+const TEMPLATES=[
+{name:"Full Body A",desc:"Balanced full-body session",ex:["Squat","Barbell Bench Press","Lat Pulldown","Dumbbell Shoulder Press","Leg Curl","Plank"]},
+{name:"Full Body B",desc:"A second full-body option",ex:["Leg Press","Incline Dumbbell Press","Seated Cable Row","Romanian Deadlift","Lateral Raise","Cable Crunch"]},
+{name:"Upper Body",desc:"Chest, back, shoulders and arms",ex:["Barbell Bench Press","Lat Pulldown","Seated Cable Row","Overhead Press","Dumbbell Curl","Cable Triceps Pushdown"]},
+{name:"Lower Body",desc:"Build lower-body strength",ex:["Squat","Romanian Deadlift","Leg Press","Leg Curl","Calf Raise","Plank"]},
+{name:"Push",desc:"Chest, shoulders and triceps",ex:["Barbell Bench Press","Incline Dumbbell Press","Overhead Press","Lateral Raise","Cable Triceps Pushdown"]},
+{name:"Pull",desc:"Back and biceps",ex:["Lat Pulldown","Seated Cable Row","Face Pull","Barbell Curl","Hammer Curl"]},
+{name:"Conditioning",desc:"Cardio and core",ex:["Treadmill","Exercise Bike","Plank","Dead Bug","Rowing Machine"]}
 ];
+let data={profile:null,workouts:[],history:[],weights:[],prs:{},xp:0,achievements:[],lastWorkout:null};
+let stepIndex=0,editing=null,builderItems=[],activeSession=null,filter="All";
+const $=id=>document.getElementById(id);
+function load(){try{let d=JSON.parse(localStorage.getItem("ironrank-v3"));if(d)data={...data,...d}}catch(e){}}
+function save(){localStorage.setItem("ironrank-v3",JSON.stringify(data));scheduleCloudSave();}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2100)}
+function setup(){load();if(data.profile){$("onboarding").hidden=true;$("mainapp").hidden=false;$("bottomnav").hidden=false;renderAll()}else{$("onboarding").hidden=false;$("mainapp").hidden=true;$("bottomnav").hidden=true}}function chooseGroup(id){$(id).addEventListener("click",e=>{let b=e.target.closest("[data-value]");if(!b)return;$(id).querySelectorAll("[data-value]").forEach(x=>x.classList.toggle("selected",x===b))})}
+["goals","levels","equipment","days"].forEach(chooseGroup);
+function picked(id){return $(id).querySelector(".selected")?.dataset.value}
+function step(dir){if(dir===1&&stepIndex===0&&!$("name").value.trim()){toast("Add a display name first");return}stepIndex=Math.max(0,Math.min(3,stepIndex+dir));document.querySelectorAll(".step").forEach((x,i)=>x.classList.toggle("active",i===stepIndex));$("stepdots").querySelectorAll("i").forEach((x,i)=>x.classList.toggle("on",i<=stepIndex));$("back").style.visibility=stepIndex===0?"hidden":"visible";$("next").textContent=stepIndex===3?"Create my profile ✓":"Continue →";$("summaryName").textContent=$("name").value.trim()||"Athlete";$("summaryLine").textContent=[picked("goals"),picked("levels"),picked("equipment"),picked("days")+" days per week"].join(" · ");if(stepIndex===3)$("next").onclick=finishSetup;else $("next").onclick=()=>step(1)}
+async function finishSetup(){data.profile={name:$("name").value.trim(),goal:picked("goals"),level:picked("levels"),equipment:picked("equipment"),days:+picked("days"),duration:$("duration").value};save();if(ironUser){const {error}=await ironSupabase.from("profiles").upsert({id:ironUser.id,display_name:data.profile.name,goal:data.profile.goal,experience:data.profile.level,equipment:data.profile.equipment,days_per_week:data.profile.days},{onConflict:"id"});if(error)toast("Community profile update: "+error.message)}setup();toast("Welcome to IRON RANK")}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));if(page==="library")renderLibrary();if(page==="workouts")renderWorkouts();if(page==="progress")renderProgress();if(page==="rank")renderRank();if(page==="achievements")renderAchievements();if(page==="profile")renderProfile();if(page==="leaderboard")loadCommunity();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(x=>x.addEventListener("click",()=>go(x.dataset.page)));
+function rank(){let i=RANKS.findIndex((r,j)=>data.xp<(RANKS[j+1]?.[1]??Infinity));if(i<0)i=RANKS.length-1;return {i,name:RANKS[i][0],low:RANKS[i][1],high:RANKS[i+1]?.[1]??RANKS[i][1]+1000}}
+function weekSessions(){let now=new Date(),m=new Date(now);m.setDate(now.getDate()-((now.getDay()+6)%7));m.setHours(0,0,0,0);return data.history.filter(h=>new Date(h.date)>=m)}
+function renderAll(){let p=data.profile;$("avatar").textContent=(p.name||"IR").slice(0,2).toUpperCase();$("greeting").textContent="WELCOME BACK, "+p.name.toUpperCase();$("welcome").textContent="Ready to level up?";let r=rank();$("rankName").textContent=r.name;$("rankIcon").textContent=r.name[0];$("xpText").textContent=data.xp+" XP · "+(r.high-data.xp)+" XP to next rank";$("xpCurrent").textContent=data.xp+" XP";$("xpNext").textContent=(r.high-data.xp)+" XP to next rank";$("xpBar").style.width=Math.min(100,(data.xp-r.low)/(r.high-r.low)*100)+"%";let w=weekSessions();$("weekCount").textContent=w.length+" sessions";let days=["M","T","W","T","F","S","S"];let mon=new Date();mon.setDate(mon.getDate()-((mon.getDay()+6)%7));$("weekdays").innerHTML=days.map((d,i)=>{let dt=new Date(mon);dt.setDate(mon.getDate()+i);let done=w.some(x=>new Date(x.date).toDateString()===dt.toDateString());return '<div class="day '+(done?"done":"")+'"><span>'+d+'</span><b>'+(done?"✓":"·")+'</b></div>'}).join("");$("streak").innerHTML=streak()+" <span style='font-size:15px;color:var(--muted)'>days</span>";$("totalSessions").textContent=data.history.length;$("totalVolume").textContent=data.history.reduce((s,h)=>s+h.sets.length,0);$("totalPR").textContent=Object.keys(data.prs).length;let nw=Object.prototype.hasOwnProperty.call(data,"nextWorkoutId")?(data.workouts||[]).find(x=>x.id===data.nextWorkoutId):data.workouts[0];$("nextWorkout").innerHTML=nw?'<div class="row"><div><strong>'+esc(nw.name)+'</strong><div class="muted">'+nw.exercises.length+' exercises</div></div><div class="row" style="gap:6px"><button class="btn primary" onclick="startSession(\''+nw.id+'\')">Start →</button><button class="btn ghost danger" aria-label="Remove next workout" onclick="deleteWorkout(\''+nw.id+'\')">Remove</button></div></div>':'<div class="empty">No next workout selected. Your saved workouts are still available.<br><button class="btn primary" style="margin-top:12px" onclick="go(\'workouts\')">Choose a workout</button></div>';let q=Math.min(3,w.length);$("questBar").style.width=(q/3*100)+"%";$("questProgress").textContent=q+" / 3 workouts";$("questText").textContent=q>=3?"Quest complete — great consistency!":"Complete "+(3-q)+" more workout"+(3-q===1?"":"s")+" this week to earn 50 XP.";renderWorkouts()}
+function clearNextWorkout(){data.nextWorkoutId=null;save();renderAll();toast("Next workout cleared — your saved workouts are untouched")}
+function streak(){let dates=[...new Set(data.history.map(h=>new Date(h.date).toDateString()))];let n=0,d=new Date();if(!dates.includes(d.toDateString()))d.setDate(d.getDate()-1);while(dates.includes(d.toDateString())){n++;d.setDate(d.getDate()-1)}return n}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+// Free-to-use Pexels exercise photos. Movement-specific photos take priority over muscle-group fallbacks.
 
-const RANKS = [
-  ["Rookie", 0],
-  ["Iron", 100],
-  ["Bronze", 300],
-  ["Silver", 650],
-  ["Gold", 1100],
-  ["Platinum", 1800],
-  ["Diamond", 2800],
-  ["Elite", 4200]
-];
-
-let state = {
-  profile: null,
-  workouts: [],
-  history: [],
-  weights: [],
-  prs: {},
-  xp: 0,
-  achievements: []
-};
-
-let cloudUser = null;
-let cloudLoading = false;
-let cloudTimer = null;
-let cloudRevision = 0;
-let builder = [];
-let session = null;
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
+function renderWorkouts(){const list=$("workoutList");if(!list)return;const workouts=Array.isArray(data.workouts)?data.workouts:[];list.innerHTML=workouts.map((w,i)=>{const ex=w.exercises||[],sets=ex.reduce((n,e)=>n+(Number(e.sets)||3),0),muscles=[...new Set(ex.map(e=>e.muscle).filter(Boolean))].slice(0,3).join(" · ")||"Custom training";return '<article class="workout-tile"><div class="workout-photo" aria-hidden="true"><div class="workout-art">'+(i%3===0?"✦":i%3===1?"⬡":"◈")+'</div><span>SESSION '+String(i+1).padStart(2,"0")+'</span></div><div class="workout-tile-copy"><div class="workout-tile-heading"><strong>'+esc(w.name)+'</strong><span class="workout-count">'+ex.length+' MOVES</span></div><small>'+esc(muscles)+'</small><div class="workout-facts"><span>▤ '+sets+' sets</span><span>◷ '+Math.max(15,Math.round(sets*1.8))+'–'+Math.max(25,Math.round(sets*2.5))+' min</span></div><div class="workout-actions"><button class="btn primary" onclick="startSession(\''+w.id+'\')"><span>▶</span> Start workout</button><button class="btn" onclick="editWorkout(\''+w.id+'\')">Edit</button><button class="btn ghost danger" onclick="deleteWorkout(\''+w.id+'\')">Delete</button></div></div></article>'}).join("")||'<div class="empty">No workouts yet. Build a programme with Smart Coach or create your first workout.</div>'}
+function generateCoachProgram(){
+ const goal=$("coachGoal").value,level=$("coachLevel").value,days=Number($("coachDays").value),equipment=$("coachEquipment").value;
+ const selectedEquipment=[...document.querySelectorAll(".coach-equipment:checked")].map(x=>x.value);if(!selectedEquipment.length){toast("Choose at least one equipment type");return}const pool=EX.filter(e=>selectedEquipment.includes(e.equipment));
+ const byMuscle=m=>pool.filter(e=>e.muscle===m);
+ const pick=(names)=>names.map(n=>pool.find(e=>e.name===n)).filter(Boolean);
+ const patterns=days<=2?[["Chest","Back","Shoulders","Arms","Legs","Core"],["Legs","Back","Chest","Shoulders","Arms","Core"]]:days===3?[["Legs","Chest","Back","Shoulders","Arms","Core"],["Chest","Back","Shoulders","Arms","Legs","Core"],["Legs","Back","Chest","Arms","Core"]]:days===4?[["Chest","Shoulders","Arms"],["Back","Arms"],["Legs","Core"],["Chest","Back","Shoulders"]]:days===5?[["Chest","Shoulders","Arms"],["Back","Arms"],["Legs","Core"],["Chest","Back"],["Legs","Shoulders","Core"]]:[["Chest","Shoulders","Arms"],["Back","Arms"],["Legs","Core"],["Chest","Back"],["Legs","Shoulders"],["Back","Arms","Core"]];
+ const choices={
+ Chest:["Machine Chest Press","Barbell Bench Press","Incline Dumbbell Press","Push-up","Cable Fly"],
+ Back:["Lat Pulldown","Seated Cable Row","Pull-up","Chest-Supported Row","Single-Arm Dumbbell Row"],
+ Shoulders:["Dumbbell Shoulder Press","Overhead Press","Lateral Raise","Reverse Pec Deck"],
+ Arms:["Dumbbell Curl","Hammer Curl","Cable Triceps Pushdown","Overhead Triceps Extension"],
+ Legs:["Leg Press","Squat","Romanian Deadlift","Leg Curl","Leg Extension","Calf Raise"],
+ Core:["Plank","Cable Crunch","Dead Bug","Hanging Knee Raise"]
+ };
+ const count=level==="beginner"?2:level==="intermediate"?3:4;
+ const sets=goal==="strength"?(level==="beginner"?3:4):level==="fatloss"?3:level==="general"?3:(level==="advanced"?4:3);
+ const reps=goal==="strength"?"4-6":goal==="fatloss"?"10-15":goal==="general"?"8-12":level==="beginner"?"8-12":"8-12";
+ const rest=goal==="strength"?180:goal==="fatloss"?60:90;
+ const names=["A","B","C","D","E","F"];
+ const created=patterns.map((muscles,i)=>{
+  let selected=[];
+  muscles.forEach(m=>(choices[m]||[]).forEach(n=>{const e=pool.find(x=>x.name===n);if(e&&!selected.some(y=>y.id===e.id)&&selected.filter(y=>y.muscle===m).length<count)selected.push(e)}));
+  if(selected.length<4){pool.filter(e=>["Chest","Back","Legs","Core"].includes(e.muscle)&&!selected.some(y=>y.id===e.id)).slice(0,4-selected.length).forEach(e=>selected.push(e))}
+  return {id:"coach"+Date.now()+i,name:"Smart Coach · Day "+(i+1)+" ("+names[i]+")",exercises:selected.map(e=>({...e,sets,reps,rest}))};
+ }).filter(w=>w.exercises.length);
+ if(!created.length){toast("No matching exercises for that equipment. Try another option.");return}
+ data.workouts.push(...created);save();renderWorkouts();renderAll();pushCloud().then(err=>toast(err?"Programme saved on this device; cloud sync failed: "+err.message:"Programme added to My Workouts"));
+ go("workouts");
 }
-
-function normaliseState(value) {
-  const result = { ...state, ...(value || {}) };
-  result.workouts = Array.isArray(result.workouts) ? result.workouts : [];
-  result.history = Array.isArray(result.history) ? result.history : [];
-  result.prs = result.prs && typeof result.prs === "object"
-    ? result.prs : {};
-  result.xp = Number(result.xp) || 0;
-  return result;
+function newWorkout(){editing=null;builderItems=[];$("builderTitle").textContent="Create workout";$("workoutName").value="";$("builder").hidden=false;$("templates").hidden=true;renderBuilder();$("builder").scrollIntoView({behavior:"smooth"})}
+function editWorkout(id){let w=data.workouts.find(x=>x.id===id);if(!w)return;editing=id;builderItems=w.exercises.map(x=>({...x}));$("builderTitle").textContent="Edit workout";$("workoutName").value=w.name;$("builder").hidden=false;renderBuilder();$("builder").scrollIntoView({behavior:"smooth"})}
+function closeBuilder(){$("builder").hidden=true}
+function addExercise(){let e=EX.find(x=>!builderItems.some(y=>y.id===x.id))||EX[0];builderItems.push({...e,sets:3,reps:"8-12",rest:90});renderBuilder()}
+function removeBuild(i){builderItems.splice(i,1);renderBuilder()}
+function renderBuilder(){$("builderExercises").innerHTML=builderItems.map((e,i)=>'<div class="item" style="display:block"><div class="row"><strong>'+esc(e.name)+'</strong><button class="btn ghost danger" onclick="removeBuild('+i+')">Remove</button></div><div class="exercise-row" style="margin-top:9px"><select aria-label="Exercise" onchange="changeBuild('+i+',this.value)">'+EX.map(x=>'<option '+(x.id===e.id?"selected":"")+' value="'+x.id+'">'+esc(x.name)+'</option>').join("")+'</select><input aria-label="Sets" title="Sets" type="number" min="1" max="10" value="'+e.sets+'" onchange="builderItems['+i+'].sets=+this.value"><input aria-label="Reps" title="Target reps" value="'+esc(e.reps)+'" onchange="builderItems['+i+'].reps=this.value"><input aria-label="Rest seconds" title="Rest seconds" type="number" min="15" max="600" step="15" value="'+(e.rest||90)+'" onchange="builderItems['+i+'].rest=+this.value"></div><small class="muted">Exercise · Sets · Target reps · Rest (sec)</small></div>').join("")||'<p class="muted">Add exercises to your workout.</p>'}
+function changeBuild(i,id){let e=EX.find(x=>x.id===+id);builderItems[i]={...e,sets:builderItems[i].sets,reps:builderItems[i].reps,rest:builderItems[i].rest||90};renderBuilder()}
+async function saveWorkout(){let name=$("workoutName").value.trim();if(!name||!builderItems.length){toast("Add a name and at least one exercise");return}if(name.length>40){toast("Keep workout names under 40 characters");return}let exercises=builderItems.map(x=>({...x,sets:Math.min(10,Math.max(1,Number.parseInt(x.sets,10)||3)),reps:String(x.reps||"8-12").trim().slice(0,12),rest:Math.min(600,Math.max(15,Number.parseInt(x.rest,10)||90))}));let w={id:editing||("w"+Date.now()),name,exercises};if(editing)data.workouts=data.workouts.map(x=>x.id===editing?w:x);else data.workouts.push(w);save();closeBuilder();renderWorkouts();renderAll();const cloudError=await pushCloud();if(cloudError)toast("Saved on this device, but cloud sync failed: "+cloudError.message);else toast("Workout saved")}
+function duplicateWorkout(id){const source=data.workouts.find(w=>w.id===id);if(!source)return;const copy=JSON.parse(JSON.stringify(source));copy.id="w"+Date.now();copy.name=source.name+" copy";data.workouts.push(copy);save();renderAll();toast("Workout copied — edit your new version");}
+function deleteWorkout(id){if(!confirm("Delete this workout?"))return;data.workouts=data.workouts.filter(x=>x.id!==id);save();renderAll()}
+function showTemplates(){$("templates").hidden=false;$("templateList").innerHTML=TEMPLATES.map((t,i)=>'<div class="item"><div><strong>'+t.name+'</strong><small>'+t.desc+' · '+t.ex.length+' exercises</small></div><button class="btn primary" onclick="useTemplate('+i+')">Add</button></div>').join("");$("templates").scrollIntoView({behavior:"smooth"})}
+function useTemplate(i){let t=TEMPLATES[i];data.workouts.push({id:"w"+Date.now(),name:t.name,exercises:t.ex.map(n=>({...EX.find(e=>e.name===n),sets:3,reps:"8-12",rest:90}))});save();renderAll();$("templates").hidden=true;toast("Template added")}
+function lastWeight(name){for(const h of data.history){const found=[...h.sets].reverse().find(s=>s.exercise===name&&Number(s.weight)>0);if(found)return Number(found.weight)}return 0}
+function startSession(id){let w=data.workouts.find(x=>x.id===id);if(!w)return;go("workouts");activeSession={id:"s"+Date.now(),workout:w.name,start:new Date().toISOString(),sets:w.exercises.flatMap(e=>Array.from({length:e.sets||3},(_,i)=>({exercise:e.name,muscle:e.muscle,set:i+1,reps:parseInt(e.reps)||10,weight:0,previousWeight:lastWeight(e.name),rest:e.rest||90,done:false})))};renderSession();$("session").hidden=false;requestAnimationFrame(()=>$("session").scrollIntoView({behavior:"smooth",block:"start"}))}
+let restSeconds=90,restTicker=null;
+function renderSession(){
+ const groups={};activeSession.sets.forEach((set,i)=>(groups[set.exercise]??=[]).push({...set,_i:i}));
+ const done=activeSession.sets.filter(x=>x.done).length,total=activeSession.sets.length;
+ $("session").innerHTML='<div class="row"><div><div class="smallcaps">SESSION IN PROGRESS</div><h2 style="font-size:22px;margin:4px 0">'+esc(activeSession.workout)+'</h2><div class="muted" style="font-size:11px">'+total+' planned sets · log in kg</div></div><button class="btn ghost" onclick="cancelSession()">✕</button></div><div class="bar"><i style="width:'+(done/Math.max(1,total)*100)+'%"></i></div><div class="row muted" style="font-size:11px;margin-top:7px"><span>'+done+' of '+total+' sets complete</span><span>'+Math.round(done/Math.max(1,total)*100)+'%</span></div><div class="timer"><div><div class="smallcaps">REST TIMER</div><strong id="restClock">'+String(Math.floor(restSeconds/60)).padStart(2,"0")+':'+String(restSeconds%60).padStart(2,"0")+'</strong></div><div class="row"><button class="btn" onclick="adjustRest(-15)">−15s</button><button class="btn" onclick="adjustRest(15)">+15s</button><button class="btn" onclick="setRest(60)">60s</button><button class="btn" onclick="setRest(90)">90s</button><button class="btn primary" onclick="startRest()">Start</button><button class="btn ghost" onclick="skipRest()">Skip</button></div></div>'+Object.entries(groups).map(([name,sets])=>'<div class="exercise-block"><div class="exercise-title"><strong>'+esc(name)+'</strong><span class="muted" style="font-size:10px">'+sets.filter(x=>x.done).length+'/'+sets.length+' done</span></div>'+sets.map(s=>'<div class="set-row '+(s.done?"done":"")+'"><span class="muted">S'+s.set+'</span><div><small class="muted">Weight kg</small><input type="number" min="0" value="'+s.weight+'" placeholder="'+(s.previousWeight?'Last '+s.previousWeight:'—')+'" onchange="activeSession.sets['+s._i+'].weight=+this.value">'+(s.previousWeight?'<button class="btn ghost" style="padding:4px 7px;margin-top:4px;font-size:10px" onclick="useLastWeight('+s._i+')">Use last '+s.previousWeight+' kg</button>':'')+'</div><div><small class="muted">Reps</small><input type="number" min="1" value="'+s.reps+'" onchange="activeSession.sets['+s._i+'].reps=+this.value"></div><button class="btn '+(s.done?"primary":"")+'" onclick="toggleSet('+s._i+')">'+(s.done?"✓":"Done")+'</button></div>').join("")+'</div>').join("")+'<button class="btn primary" style="width:100%;margin-top:15px;padding:14px" onclick="finishSession()">Finish workout</button>';
 }
+function useLastWeight(i){const set=activeSession?.sets?.[i];if(!set||!set.previousWeight)return;set.weight=set.previousWeight;renderSession();toast("Last weight added");}
+function setRest(n){restSeconds=n;let el=$("restClock");if(el)el.textContent=String(Math.floor(n/60)).padStart(2,"0")+':'+String(n%60).padStart(2,"0")}
+function adjustRest(delta){setRest(Math.max(0,Math.min(600,restSeconds+delta)))}
+function skipRest(){if(restTicker)clearInterval(restTicker);restTicker=null;setRest(0);toast("Rest skipped — ready for the next set")}
 
-function syncMessage(message) {
-  $("syncStatus").textContent = "Cloud sync: " + message;
+function startRest(){if(restTicker)clearInterval(restTicker);restTicker=setInterval(()=>{if(restSeconds>0){restSeconds--;let el=$("restClock");if(el)el.textContent=String(Math.floor(restSeconds/60)).padStart(2,"0")+':'+String(restSeconds%60).padStart(2,"0")}else{clearInterval(restTicker);restTicker=null;toast("Rest finished — next set!")}},1000)}
+function toggleSet(i){let set=activeSession.sets[i];set.done=!set.done;if(set.done){setRest(set.rest||90);startRest()}else if(restTicker){clearInterval(restTicker);restTicker=null}renderSession()}
+function cancelSession(){if(!confirm("Discard this workout session?"))return;if(restTicker)clearInterval(restTicker);restTicker=null;activeSession=null;$("session").hidden=true}
+async function finishSession(){let done=activeSession.sets.filter(s=>s.done);if(!done.length){toast("Complete at least one set");return}if(restTicker)clearInterval(restTicker);restTicker=null;let completedAt=new Date().toISOString();let session={...activeSession,date:completedAt,completedAt,durationSeconds:Math.max(0,Math.round((new Date(completedAt)-new Date(activeSession.start))/1000)),sets:done};data.history.unshift(session);if(ironUser&&cloudReady){const award=await ironSupabase.rpc('complete_workout',{p_workout_name:activeSession.workout,p_sets:done});if(award.error){data.history.shift();toast('Cloud XP failed: '+award.error.message);return}data.xp=award.data.total_xp}else{data.xp+=done.length*5+25;}done.forEach(s=>{if(s.weight>0){let old=data.prs[s.exercise];if(!old||s.weight>old.weight||(s.weight===old.weight&&s.reps>old.reps))data.prs[s.exercise]={weight:s.weight,reps:s.reps,date:session.date}}});if(data.history.length===1)unlock("First workout");if(data.history.length>=5)unlock("Five sessions");if(data.xp>=100)unlock("First rank up");let wk=weekSessions();if(wk.length>=3&&!data.achievements.includes("Weekly warrior")){if(!ironUser)data.xp+=50;unlock("Weekly warrior")}save();activeSession=null;$("session").hidden=true;renderAll();toast("Workout complete · XP earned!")}
+function unlock(n){if(!data.achievements.includes(n))data.achievements.push(n)}
+function renderLibrary(){
+ let q=$("searchExercise").value.toLowerCase();
+ let arr=EX.filter(e=>(filter==="All"||e.muscle===filter)&&(e.name.toLowerCase().includes(q)||e.equipment.toLowerCase().includes(q)));
+  $("libraryList").innerHTML=arr.map(e=>'<div class="exercise-card"><div class="exercise-symbol">'+({Chest:"◈",Back:"▤",Shoulders:"⬡",Arms:"✦",Legs:"⬢",Core:"◎",Cardio:"↗"}[e.muscle]||"✦")+'</div><div class="exercise-info"><strong>'+esc(e.name)+'</strong><small>'+e.muscle+' · '+e.equipment+'</small><span class="exercise-meta">Strength movement · Add to a workout</span>'+(data.workouts.length?'<select aria-label="Choose workout for '+esc(e.name)+'" id="exerciseWorkout'+e.id+'" style="margin-top:8px;width:100%">'+data.workouts.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.name)+'</option>').join("")+'</select>':'<small class="muted">Create a workout first to add this movement.</small>')+'</div>'+(data.workouts.length?'<button class="btn add-exercise" onclick="addLibraryExercise('+e.id+',document.getElementById(&quot;exerciseWorkout'+e.id+'&quot;).value)">＋</button>':'')+'</div>').join("")||'<div class="empty">No exercises found. Try another search.</div>';
 }
-
-function save() {
-  localStorage.setItem("ironrank-v3", JSON.stringify(state));
-  queueCloudSave();
+document.getElementById("muscleFilters")?.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll("#muscleFilters [data-filter]").forEach(x=>x.classList.toggle("selected",x===b));renderLibrary()});
+function addLibraryExercise(id,workoutId){let e=EX.find(x=>x.id===id);if(!e)return;let w=data.workouts.find(x=>x.id===workoutId);if(!w){toast("Choose a workout first");return}if(w.exercises.some(x=>x.id===e.id)){toast(e.name+" is already in "+w.name);return}w.exercises.push({...e,sets:3,reps:"8-12",rest:90});save();renderLibrary();toast("Added "+e.name+" to "+w.name)}
+function renderProgress(){
+ $("pSessions").textContent=data.history.length;
+ renderExerciseProgress();
+ $("pSets").textContent=data.history.reduce((a,h)=>a+h.sets.length,0);
+ $("pPRs").textContent=Object.keys(data.prs).length;
+ $("pVolume").textContent=Math.round(data.history.reduce((a,h)=>a+h.sets.reduce((v,x)=>v+(Number(x.weight)||0)*(Number(x.reps)||0),0),0)).toLocaleString();
+ $("prList").innerHTML=Object.keys(data.prs).length?Object.entries(data.prs).map(([n,p])=>'<div class="item"><div><strong>'+esc(n)+'</strong><small>'+p.reps+' reps · '+new Date(p.date).toLocaleDateString()+'</small></div><b>'+p.weight+' kg</b></div>').join(""):'<div class="empty">Your personal records will appear here as you train.</div>';
+ $("historyList").innerHTML=data.history.slice(0,8).map(h=>{let volume=h.sets.reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0);let mins=h.durationSeconds?Math.round(h.durationSeconds/60):0;return '<div class="item"><div><strong>'+esc(h.workout)+'</strong><small>'+new Date(h.date).toLocaleDateString()+' · '+h.sets.length+' sets · '+Math.round(volume).toLocaleString()+' kg volume'+(mins?' · '+mins+' min':'')+'</small></div><span class="badge">+'+(h.sets.length*5+25)+' XP</span></div>'}).join("")||'<div class="empty">Your completed workouts will appear here.</div>';
+ let vols=data.history.slice(0,8).reverse().map(h=>h.sets.reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0));
+ let max=Math.max(1,...vols);
+ $("volumeChart").innerHTML=vols.length?'<defs><linearGradient id="volumeGlow" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#55f477" stop-opacity=".3"/><stop offset="100%" stop-color="#55f477" stop-opacity="0"/></linearGradient></defs><polygon points="20,130 '+vols.map((v,i)=>(20+i*(560/Math.max(1,vols.length-1)))+','+(125-v/max*100)).join(" ")+' 580,130" fill="url(#volumeGlow)"/><polyline fill="none" stroke="#55f477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+vols.map((v,i)=>(20+i*(560/Math.max(1,vols.length-1)))+','+(125-v/max*100)).join(" ")+'"/>'+vols.map((v,i)=>'<circle cx="'+(20+i*(560/Math.max(1,vols.length-1)))+'" cy="'+(125-v/max*100)+'" r="5" fill="#b4ff91" stroke="#0b140d" stroke-width="2"/>').join(""):'<text x="300" y="75" text-anchor="middle" fill="#9aab9e" font-size="13">Complete a workout to build your chart</text>';
+ let weekly=[0,0,0,0,0,0,0],now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));monday.setHours(0,0,0,0);
+ data.history.forEach(h=>{let d=new Date(h.date);let ix=Math.floor((d-monday)/86400000);if(ix>=0&&ix<7)weekly[ix]++});
+ const days=["M","T","W","T","F","S","S"];
+ $("weeklyProgress").innerHTML=weekly.map((n,i)=>'<div class="weekbar"><div class="weekbar-track"><i style="height:'+Math.max(5,n?Math.min(100,n*42):5)+'%;opacity:'+(n?1:.22)+'"></i></div><strong>'+n+'</strong><small>'+days[i]+'</small></div>').join("");
+ $("weightList").innerHTML=data.weights.slice(-6).reverse().map(x=>'<div class="item"><strong>'+x.kg+' kg</strong><small>'+new Date(x.date).toLocaleDateString()+'</small></div>').join("")||'<p class="muted">Add your first weigh-in to start tracking.</p>';
 }
-
-function queueCloudSave() {
-  if (!cloudUser || cloudLoading) return;
-  cloudRevision++;
-  clearTimeout(cloudTimer);
-  cloudTimer = setTimeout(pushCloud, 900);
+function renderExerciseProgress(){
+ const select=$("exerciseProgressSelect"),summary=$("exerciseProgressSummary"),chart=$("exerciseProgressChart"),history=$("exerciseProgressHistory");
+ if(!select||!summary||!chart||!history)return;
+ const sessions=Array.isArray(data.history)?data.history:[];
+ const names=[...new Set(sessions.flatMap(h=>(Array.isArray(h.sets)?h.sets:[]).map(x=>x.exercise).filter(Boolean)))].sort((a,b)=>String(a).localeCompare(String(b)));
+ const previous=select.value;
+ select.innerHTML='<option value="">Choose an exercise</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");
+ if(names.includes(previous))select.value=previous;else if(names.length)select.value=names[0];
+ const name=select.value;
+ const emptyChart=message=>'<text x="300" y="75" text-anchor="middle" fill="#9aab9e" font-size="13">'+message+'</text>';
+ if(!name){summary.textContent="Complete a workout and log weights to see exercise progress.";chart.innerHTML=emptyChart("No exercise data yet");history.innerHTML="";return}
+ const points=sessions.slice().reverse().map(h=>({date:h.date,sets:(Array.isArray(h.sets)?h.sets:[]).filter(x=>x.exercise===name&&Number.isFinite(Number(x.weight))&&Number(x.weight)>0)})).filter(x=>x.sets.length).map(x=>{const top=x.sets.reduce((best,y)=>Number(y.weight)>Number(best.weight)?y:best,x.sets[0]);return {date:x.date,weight:Number(top.weight),reps:Number(top.reps)||0}});
+ if(!points.length){summary.textContent="No weighted sets logged for "+name+" yet. Add a weight when recording this exercise.";chart.innerHTML=emptyChart("No weighted sets recorded yet");history.innerHTML="";return}
+ const best=Math.max(...points.map(x=>x.weight)),latest=points[points.length-1];
+ summary.textContent=points.length+" logged sessions · Best "+best+" kg · Latest "+latest.weight+" kg";
+ const max=Math.max(1,...points.map(x=>x.weight)),coords=points.map((p,i)=>(20+i*(560/Math.max(1,points.length-1))+","+(125-p.weight/max*100)));
+ chart.innerHTML=points.length>1?'<polyline fill="none" stroke="#55f477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="'+coords.join(" ")+'"/>'+points.map((p,i)=>'<circle cx="'+(20+i*(560/Math.max(1,points.length-1)))+'" cy="'+(125-p.weight/max*100)+'" r="5" fill="#b4ff91" stroke="#0b140d" stroke-width="2"/>').join(""):emptyChart("One session logged — add another to see a trend");
+ history.innerHTML=points.slice().reverse().slice(0,6).map(p=>'<div class="item"><div><strong>'+p.weight+' kg × '+p.reps+' reps</strong><small>'+new Date(p.date).toLocaleDateString()+'</small></div></div>').join("");
 }
-
-async function pushCloud() {
-  if (!cloudUser || cloudLoading) return;
-
-  const revision = cloudRevision;
-  const payload = JSON.parse(JSON.stringify(state));
-
-  syncMessage("saving...");
-
-  const { error } = await cloud
-    .from("user_app_data")
-    .upsert({
-      user_id: cloudUser.id,
-      payload,
-      updated_at: new Date().toISOString()
-    }, {
-      onConflict: "user_id"
-    });
-
-  if (error) {
-    syncMessage("save failed: " + error.message);
-    return;
+function addWeight(){let kg=+$("bodyWeight").value;if(!(kg>0&&kg<500)){toast("Enter a valid weight");return}data.weights.push({kg,date:new Date().toISOString()});save();$("bodyWeight").value="";renderProgress();toast("Weight saved")}
+function renderProfile(){let p=data.profile||{};$("profileAvatar").textContent=(p.name||"IR").slice(0,2).toUpperCase();$("profileName").textContent=p.name||"Athlete";$("profileGoal").textContent=p.goal||"Your training journey";$("profileLevel").textContent=p.level||"—";$("profileEquipment").textContent=p.equipment||"—";$("profileDays").textContent=(p.days||"—")+" days"}
+function renderRank(){renderAchievements();let r=rank();$("bigRank").textContent=r.name;$("bigRankIcon").textContent=r.name[0];$("bigXP").textContent=data.xp+" XP";$("rankDescription").textContent="Keep training to reach "+(RANKS[r.i+1]?.[0]||"the top rank")+"."; $("rankLadder").innerHTML=RANKS.map((x,i)=>'<div class="item"><div><strong>'+x[0]+'</strong><small>'+x[1]+' XP required</small></div>'+(i<=r.i?'<span class="badge">Unlocked</span>':'<span class="muted">Locked</span>')+'</div>').join("");let w=weekSessions().length;$("questList").innerHTML=[["First steps","Complete your first workout",data.history.length>=1,25],["Build a habit","Complete 3 workouts this week",w>=3,50],["Consistency","Log 5 workouts",data.history.length>=5,75],["Strength tracker","Set a personal record",Object.keys(data.prs).length>=1,40]].map(q=>'<div class="item"><div><strong>'+q[0]+'</strong><small>'+q[1]+'</small></div><span class="badge">'+(q[2]?"Complete":"+"+q[3]+" XP")+'</span></div>').join("");$("achievements").innerHTML=data.achievements.length?data.achievements.map(a=>'<span class="chip selected">🏅 '+esc(a)+'</span>').join(""):'<span class="muted">Achievements unlock as you train.</span>'}
+const ACHIEVEMENTS=[["First session","Complete your first workout","First workout","⚡"],["Getting started","Log five workouts","Five sessions","🏋️"],["Rank up","Reach 100 XP","First rank up","⬆️"],["Weekly warrior","Complete three workouts in one week","Weekly warrior","🔥"],["Record breaker","Set your first personal record",null,"🏆"],["Consistent","Complete ten workouts",null,"📅"],["Iron dedication","Complete twenty-five workouts",null,"💪"],["Century club","Earn 1,000 XP",null,"💎"]];
+function achievementUnlocked(a){if(a[2])return data.achievements.includes(a[2]);if(a[0]==="Record breaker")return Object.keys(data.prs).length>0;if(a[0]==="Consistent")return data.history.length>=10;if(a[0]==="Iron dedication")return data.history.length>=25;if(a[0]==="Century club")return data.xp>=1000;return false}
+function renderAchievements(){let count=ACHIEVEMENTS.filter(achievementUnlocked).length;$("achievementTotal").textContent=count+" / "+ACHIEVEMENTS.length;$("achievementBar").style.width=(count/ACHIEVEMENTS.length*100)+"%";$("achievementCount").textContent=count+" unlocked";$("achievementGrid").innerHTML=ACHIEVEMENTS.map(a=>{let ok=achievementUnlocked(a);return '<div class="card span-6" style="min-height:145px;opacity:'+(ok?1:.66)+'"><div class="row"><div class="rankmark" style="width:48px;height:48px;border-radius:16px;font-size:21px;'+(ok?'':'filter:grayscale(1)')+'">'+a[3]+'</div><span class="badge" style="'+(ok?'':'background:#26332a;color:#a4b2a7')+'">'+(ok?'Unlocked':'Locked')+'</span></div><strong style="display:block;margin-top:12px">'+a[0]+'</strong><p class="muted notice" style="margin:4px 0">'+a[1]+'</p></div>'}).join("")}
+async function refreshCommunity(button){if(button){button.disabled=true;button.textContent="Refreshing…"}const list=$("leaderboardList");if(list)list.innerHTML='<div class="empty">Updating rankings…</div>';try{const result=await loadCommunity();if(result&&result.error){toast("Refresh failed: "+result.error.message)}else{toast("Leaderboard refreshed")}}catch(e){if(list)list.textContent="Could not refresh: "+(e.message||"Please try again");toast("Leaderboard refresh failed: "+(e.message||"Try again"))}finally{if(button){button.disabled=false;button.textContent="Refresh"}}}
+async function loadCommunity(){if(!ironUser||!cloudReady){$("leaderboardList").innerHTML="<div class=empty>Sign in with your IRON RANK account to view community rankings.</div>";$("friendRequests").innerHTML="<div class=empty>Sign in to view friend requests.</div>";return {error:{message:"Please sign in"}}}const {data:rows,error}=await ironSupabase.from("leaderboard").select("id,display_name,xp").order("xp",{ascending:false}).limit(50);if(error){$("leaderboardList").textContent="Could not load leaderboard: "+error.message;return {error}}$("leaderboardList").innerHTML=rows.length?rows.map((r,i)=>'<div class="item"><strong>#'+(i+1)+' · '+esc(r.display_name)+(r.id===ironUser.id?" · You":"")+'</strong><b>'+r.xp+' XP</b></div>').join(""):'<div class="empty">No public athletes yet. Earn XP to appear here.</div>';await loadFriendRequests();return {count:rows.length}}
+async function searchAthletes(){if(!ironUser||!cloudReady){$("athleteResults").innerHTML="<div class=empty>Sign in to find athletes.</div>";return}const q=$("athleteSearch").value.trim();if(q.length<2){$("athleteResults").innerHTML="<div class=muted>Type at least 2 characters.</div>";return}const {data:rows,error}=await ironSupabase.from("profiles").select("id,display_name,xp").ilike("display_name","%"+q+"%").limit(15);if(error){$("athleteResults").textContent=error.message;return}const found=rows.filter(x=>x.id!==ironUser.id);$("athleteResults").innerHTML=found.length?found.map(x=>'<div class="item"><strong>'+esc(x.display_name)+' · '+(x.xp||0)+' XP</strong><button class="btn primary" onclick="sendFriendRequest(\''+x.id+'\')">Add</button></div>').join(""):"<div class=empty>No matches found.</div>"}
+async function sendFriendRequest(id){if(!ironUser||!cloudReady){toast("Sign in to add friends");return}if(!id||id===ironUser.id){toast("You cannot add your own account");return}const {error}=await ironSupabase.from("friend_requests").insert({from_user:ironUser.id,to_user:id});if(error){if(error.code==="23505")toast("You have already sent a request to this athlete");else if(error.code==="42501")toast("Permission denied. Please check your community account access.");else toast("Could not send request: "+error.message);return}toast("Friend request sent");await loadFriendRequests()}
+async function loadFriendRequests(){if(!ironUser||!cloudReady)return;const {data:rows,error}=await ironSupabase.from("friend_requests").select("id,from_user,to_user,status").or("from_user.eq."+ironUser.id+",to_user.eq."+ironUser.id).limit(100);if(error){$("friendRequests").textContent=error.message;$("friendsList").textContent=error.message;return}const accepted=(rows||[]).filter(x=>x.status==="accepted");const pending=(rows||[]).filter(x=>x.status==="pending");const ids=[...new Set((rows||[]).map(x=>x.from_user===ironUser.id?x.to_user:x.from_user))];let names={};if(ids.length){const {data:people}=await ironSupabase.from("profiles").select("id,display_name,xp").in("id",ids);names=Object.fromEntries((people||[]).map(x=>[x.id,x]))}const otherId=x=>x.from_user===ironUser.id?x.to_user:x.from_user;$("friendsList").innerHTML=accepted.length?accepted.map(x=>{const p=names[otherId(x)]||{};return '<div class="item"><strong>'+esc(p.display_name||"Athlete")+'</strong><b>'+(p.xp||0)+' XP</b></div>'}).join(""):"<div class=empty>No friends yet. Accept a request or add an athlete.</div>";$("friendRequests").innerHTML=pending.length?pending.map(x=>'<div class="item"><strong>'+esc((names[otherId(x)]||{}).display_name||"Athlete")+' · '+(x.to_user===ironUser.id?"Incoming request":"Sent request")+'</strong>'+(x.to_user===ironUser.id?'<button class="btn primary" onclick="respondFriend(\''+x.id+'\')">Accept</button>':"")).join(""):"<div class=empty>No pending requests.</div>"}
+async function respondFriend(id){if(!ironUser||!cloudReady){toast("Sign in to manage friend requests");return}const {error}=await ironSupabase.from("friend_requests").update({status:"accepted"}).eq("id",id);toast(error?error.message:"Friend added");if(!error)loadFriendRequests()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="iron-rank-backup.json";a.click();URL.revokeObjectURL(a.href)}
+let deferredInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;const b=$("installAppBtn");if(b){b.textContent="App installed ✓";b.disabled=true;}});
+async function installApp(){
+ const panel=$("installInstructions"),button=$("installAppBtn");
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ if(isStandalone){if(panel){panel.hidden=false;panel.innerHTML='<strong>IRON RANK is already installed.</strong><p>You are using the app from your Home Screen.</p>';}if(button)button.textContent="App installed ✓";return;}
+ if(deferredInstallPrompt){try{deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice&&choice.outcome==="accepted"){if(button)button.textContent="Installing…";}else{showInstallFallback(isIOS);}}catch(error){showInstallFallback(isIOS);}return;}
+ showInstallFallback(isIOS);
+}
+function showInstallFallback(isIOS){
+ const panel=$("installInstructions");if(!panel)return;panel.hidden=false;
+ panel.innerHTML=isIOS
+ ?'<div class="row"><strong>Install IRON RANK on iPhone</strong><button class="btn ghost" type="button" onclick="closeInstallInstructions()">✕</button></div><ol style="padding-left:22px;line-height:1.8"><li>If this page is inside another app, open it in <b>Safari</b> first.</li><li>Tap Safari’s <b>Share</b> button (square with arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol><p class="muted notice">IRON RANK will then appear on your iPhone Home Screen.</p>'
+ :'<div class="row"><strong>Install IRON RANK</strong><button class="btn ghost" type="button" onclick="closeInstallInstructions()">✕</button></div><p>Open your browser menu and choose <b>Install app</b> or <b>Add to Home Screen</b>.</p>';
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function closeInstallInstructions(){const panel=$("installInstructions");if(panel)panel.hidden=true;}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+let restoringCloudSession=false,authRestoreStarted=false;
+function bootIronRank(){
+ load();
+ if(data.profile){$("accountGate").style.display="none";setup()}
+ if(!ironSupabase){
+  $("accountMessage").textContent="Secure sign-in could not load. Check your internet connection and reload.";
+  return;
+ }
+ // Restore the persisted session when the installed iPhone app starts.
+ ironSupabase.auth.onAuthStateChange((event,session)=>{
+  if(session && (event==="INITIAL_SESSION"||event==="SIGNED_IN"||event==="TOKEN_REFRESHED")){
+   if(!authRestoreStarted || event==="SIGNED_IN"){
+    authRestoreStarted=true;
+    Promise.resolve().then(()=>enterCloud(session.user));
+   }
   }
-
-  syncMessage("saved");
-
-  if (revision !== cloudRevision) queueCloudSave();
-}
-
-async function enterCloud(user) {
-  if (!user) return;
-
-  cloudLoading = true;
-  cloudUser = user;
-  syncMessage("loading account...");
-
-  const { data: row, error } = await cloud
-    .from("user_app_data")
-    .select("payload")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    cloudUser = null;
-    cloudLoading = false;
-    $("authMessage").textContent =
-      "Could not load account data: " + error.message;
-    syncMessage("unavailable");
-    return;
+ });
+ restoringCloudSession=true;
+ ironSupabase.auth.getSession().then(async({data:res,error})=>{
+  if(res?.session){
+   authRestoreStarted=true;
+   await enterCloud(res.session.user);
+  }else if(error){
+   $("accountMessage").textContent="Sign-in could not be restored ("+error.message+"). Please sign in again; your training remains saved on this device.";
+   $("accountGate").style.display="flex";
+  }else if(!data.profile){
+   $("accountGate").style.display="flex";
+  }else{
+   $("accountGate").style.display="none";setup();
+   toast("Using saved training on this device");
   }
-
-  if (row?.payload && typeof row.payload === "object") {
-    state = normaliseState(row.payload);
-    localStorage.setItem("ironrank-v3", JSON.stringify(state));
-    syncMessage("loaded from account");
-  } else {
-    state = {
-      profile: null,
-      workouts: [],
-      history: [],
-      weights: [],
-      prs: {},
-      xp: 0,
-      achievements: []
-    };
-    syncMessage("new account, no cloud training yet");
-  }
-
-  cloudLoading = false;
-  $("authGate").style.display = "none";
-  render();
-  renderLibrary();
+ }).catch(e=>{
+  $("accountMessage").textContent="Sign-in could not be restored. Check your connection and sign in again; your training remains saved on this device.";
+  if(data.profile){$("accountGate").style.display="none";setup()}
+  else $("accountGate").style.display="flex";
+ }).finally(()=>{restoringCloudSession=false});
 }
-
-async function signOutIron() {
-  clearTimeout(cloudTimer);
-  if (cloudUser && cloudRevision) await pushCloud();
-  await cloud?.auth.signOut();
-  cloudUser = null;
-  $("authGate").style.display = "flex";
-  $("authMessage").textContent = "Signed out";
-  syncMessage("signed out");
-}
-
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (!cloud) {
-    $("authMessage").textContent =
-      "Supabase could not load. Check your connection.";
-    return;
-  }
-
-  const button = $("signInBtn");
-  button.disabled = true;
-  $("authMessage").textContent = "Signing in...";
-
-  try {
-    const { data, error } = await cloud.auth.signInWithPassword({
-      email: $("authEmail").value.trim(),
-      password: $("authPassword").value
-    });
-
-    if (error) throw error;
-    await enterCloud(data.user);
-  } catch (error) {
-    $("authMessage").textContent =
-      error.message || "Sign-in failed";
-  } finally {
-    button.disabled = false;
-  }
-});
-
-$("signUpBtn").addEventListener("click", async () => {
-  if (!cloud) {
-    $("authMessage").textContent = "Supabase is unavailable.";
-    return;
-  }
-
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-
-  if (!email || password.length < 8) {
-    $("authMessage").textContent =
-      "Enter an email and a password of at least 8 characters.";
-    return;
-  }
-
-  const button = $("signUpBtn");
-  button.disabled = true;
-
-  try {
-    const { data, error } = await cloud.auth.signUp({
-      email,
-      password
-    });
-
-    if (error) throw error;
-
-    if (data.session) {
-      await enterCloud(data.user);
-    } else {
-      $("authMessage").textContent =
-        "Check your email to confirm your account, then sign in.";
-    }
-  } catch (error) {
-    $("authMessage").textContent =
-      error.message || "Account creation failed";
-  } finally {
-    button.disabled = false;
-  }
-});
-
-async function bootCloud() {
-  if (!cloud) {
-    $("authMessage").textContent =
-      "Supabase did not load. Check your internet connection.";
-    return;
-  }
-
-  try {
-    const { data, error } = await cloud.auth.getSession();
-    if (error) throw error;
-
-    if (data.session?.user) {
-      await enterCloud(data.session.user);
-    } else {
-      $("authMessage").textContent =
-        "Sign in or create an account.";
-    }
-  } catch (error) {
-    $("authMessage").textContent =
-      "Session restore failed: " + error.message;
-  }
-}
-
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(element => {
-    element.classList.toggle("active", element.id === page);
-  });
-
-  document.querySelectorAll("[data-tab]").forEach(element => {
-    element.classList.toggle(
-      "active",
-      element.dataset.tab === page
-    );
-  });
-
-  if (page === "library") renderLibrary();
-  render();
-  window.scrollTo(0, 0);
-}
-
-function currentRank() {
-  let index = 0;
-
-  for (let i = 0; i < RANKS.length; i++) {
-    if (state.xp >= RANKS[i][1]) index = i;
-  }
-
-  return {
-    name: RANKS[index][0],
-    low: RANKS[index][1],
-    next: RANKS[index + 1]?.[1] ?? RANKS[index][1],
-    letter: RANKS[index][0][0]
-  };
-}
-
-function render() {
-  const rank = currentRank();
-
-  $("homeRank").textContent = rank.name;
-  $("rankTitle").textContent = rank.name;
-  $("homeXP").textContent = state.xp + " XP";
-  $("rankXP").textContent = state.xp + " XP";
-  $("rankLetter").textContent = rank.letter;
-  $("rankBadge").textContent = rank.letter;
-
-  const percentage = rank.next === rank.low
-    ? 100
-    : Math.max(
-        0,
-        Math.min(
-          100,
-          (state.xp - rank.low) / (rank.next - rank.low) * 100
-        )
-      );
-
-  $("xpBar").style.width = percentage + "%";
-
-  $("nextXP").textContent = rank.next === rank.low
-    ? "Highest rank achieved"
-    : Math.max(0, rank.next - state.xp) + " XP until next rank";
-
-  $("homeCount").textContent = state.history.length;
-  $("statSessions").textContent = state.history.length;
-  $("homePR").textContent = Object.keys(state.prs).length;
-
-  $("statSets").textContent = state.history.reduce(
-    (total, workout) => total + (workout.sets || []).length, 0
-  );
-
-  const volume = state.history.reduce((total, workout) => {
-    return total + (workout.sets || []).reduce((sum, set) => {
-      return sum +
-        (Number(set.weight) || 0) *
-        (Number(set.reps) || 0);
-    }, 0);
-  }, 0);
-
-  $("statVolume").textContent =
-    Math.round(volume).toLocaleString("en-GB");
-
-  $("recent").innerHTML = state.history.slice(0, 3).map(workout => `
-    <div class="item">
-      <strong>${escapeHTML(workout.workout)}</strong>
-      <small>
-        ${new Date(workout.date).toLocaleDateString("en-GB")}
-        · ${(workout.sets || []).length} sets
-      </small>
-    </div>
-  `).join("") || '<div class="empty">Your training journey starts here.</div>';
-
-  $("routineList").innerHTML = state.workouts.map(workout => `
-    <div class="item">
-      <div class="row">
-        <div>
-          <strong>${escapeHTML(workout.name)}</strong>
-          <small>${(workout.exercises || []).length} exercises</small>
-        </div>
-        <div class="row">
-          <button class="btn primary"
-                  data-action="start"
-                  data-id="${escapeHTML(workout.id)}">▶ Start</button>
-          <button class="btn danger"
-                  data-action="delete"
-                  data-id="${escapeHTML(workout.id)}">Delete</button>
-        </div>
-      </div>
-    </div>
-  `).join("") || '<div class="empty">Create your first workout.</div>';
-
-  $("prList").innerHTML = Object.entries(state.prs).map(([name, record]) => `
-    <div class="item row">
-      <strong>${escapeHTML(name)}</strong>
-      <span class="badge">
-        ${Number(record.weight) || 0} kg ×
-        ${Number(record.reps) || 0}
-      </span>
-    </div>
-  `).join("") || '<div class="empty">Your personal records appear here.</div>';
-
-  $("historyList").innerHTML = state.history.slice(0, 20).map(workout => `
-    <div class="item">
-      <strong>${escapeHTML(workout.workout)}</strong>
-      <small>
-        ${new Date(workout.date).toLocaleDateString("en-GB")}
-        · ${(workout.sets || []).length} sets
-      </small>
-    </div>
-  `).join("") || '<div class="empty">No completed sessions yet.</div>';
-
-  $("ladder").innerHTML = RANKS.map(([name, xp]) => `
-    <div class="item row">
-      <strong>${name}</strong>
-      <span class="badge">
-        ${state.xp >= xp ? "Unlocked" : xp + " XP"}
-      </span>
-    </div>
-  `).join("");
-
-  const monday = new Date();
-  monday.setDate(
-    monday.getDate() - ((monday.getDay() + 6) % 7)
-  );
-  monday.setHours(0, 0, 0, 0);
-
-  const weeklyCount = state.history.filter(
-    workout => new Date(workout.date) >= monday
-  ).length;
-
-  $("challengeBar").style.width =
-    Math.min(100, weeklyCount / 3 * 100) + "%";
-
-  $("challengeText").textContent =
-    Math.min(3, weeklyCount) + " / 3 workouts this week";
-
-  $("displayName").value = state.profile?.name || "";
-}
-
-$("routineList").addEventListener("click", event => {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
-
-  if (button.dataset.action === "start") {
-    startSession(button.dataset.id);
-  }
-
-  if (button.dataset.action === "delete") {
-    deleteRoutine(button.dataset.id);
-  }
-});
-
-function renderLibrary() {
-  const query = $("search").value.toLowerCase();
-  const muscle = $("muscle").value;
-
-  $("exerciseList").innerHTML = EXERCISES
-    .filter(exercise =>
-      (muscle === "All" || exercise[1] === muscle) &&
-      exercise[0].toLowerCase().includes(query)
-    )
-    .map(exercise => `
-      <div class="item row">
-        <div>
-          <strong>${exercise[0]}</strong>
-          <small>${exercise[1]}</small>
-        </div>
-        <span class="badge">Exercise</span>
-      </div>
-    `).join("") || '<div class="empty">No matching exercises.</div>';
-}
-
-function toggleBuilder() {
-  $("builder").classList.toggle("hidden");
-
-  if (!$("builder").classList.contains("hidden") && !builder.length) {
-    addBuilderRow();
-  }
-}
-
-function addBuilderRow() {
-  builder.push({
-    name: EXERCISES[0][0],
-    sets: 3,
-    reps: "8-12",
-    rest: 90
-  });
-  renderBuilder();
-}
-
-function renderBuilder() {
-  $("builderRows").innerHTML = builder.map((exercise, index) => `
-    <div class="item">
-      <div class="field">
-        <label>Exercise</label>
-        <select data-builder="${index}" data-field="name">
-          ${EXERCISES.map(item => `
-            <option ${item[0] === exercise.name ? "selected" : ""}>
-              ${item[0]}
-            </option>
-          `).join("")}
-        </select>
-      </div>
-
-      <div class="set-grid">
-        <div>
-          <label>Sets</label>
-          <input type="number" min="1" max="12"
-                 value="${exercise.sets}"
-                 data-builder="${index}" data-field="sets">
-        </div>
-        <div>
-          <label>Reps</label>
-          <input value="${escapeHTML(exercise.reps)}"
-                 data-builder="${index}" data-field="reps">
-        </div>
-        <div>
-          <label>Rest (s)</label>
-          <input type="number" min="0" max="600"
-                 value="${exercise.rest}"
-                 data-builder="${index}" data-field="rest">
-        </div>
-        <button class="btn danger" data-remove="${index}"
-                aria-label="Remove exercise">✕</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-$("builderRows").addEventListener("change", event => {
-  const element = event.target;
-  const index = Number(element.dataset.builder);
-  if (!Number.isInteger(index) || !builder[index]) return;
-  const field = element.dataset.field;
-  if (!["name", "sets", "reps", "rest"].includes(field)) return;
-  builder[index][field] = ["sets", "rest"].includes(field)
-    ? Number(element.value)
-    : element.value;
-});
-
-$("builderRows").addEventListener("click", event => {
-  const button = event.target.closest("[data-remove]");
-  if (!button) return;
-  builder.splice(Number(button.dataset.remove), 1);
-  renderBuilder();
-});
-
-function saveRoutine() {
-  const name = $("routineName").value.trim();
-
-  if (!name || !builder.length) {
-    alert("Enter a workout name and add an exercise.");
-    return;
-  }
-
-  state.workouts.push({
-    id: "w" + Date.now(),
-    name,
-    exercises: builder.map(exercise => ({
-      ...exercise,
-      muscle: EXERCISES.find(
-        item => item[0] === exercise.name
-      )?.[1] || "Other",
-      sets: Math.max(1, Math.min(12, Math.floor(exercise.sets) || 3)),
-      rest: Math.max(0, Math.min(600, Math.floor(exercise.rest) || 0))
-    }))
-  });
-
-  builder = [];
-  $("routineName").value = "";
-  $("builder").classList.add("hidden");
-  save();
-  render();
-}
-
-function addTemplate() {
-  state.workouts.push({
-    id: "w" + Date.now(),
-    name: "Full Body",
-    exercises: [
-      "Squat",
-      "Barbell Bench Press",
-      "Lat Pulldown",
-      "Dumbbell Shoulder Press",
-      "Plank"
-    ].map(name => ({
-      name,
-      muscle: EXERCISES.find(item => item[0] === name)?.[1],
-      sets: 3,
-      reps: "8-12",
-      rest: 90
-    }))
-  });
-
-  save();
-  render();
-}
-
-function deleteRoutine(id) {
-  if (!confirm("Delete this saved routine?")) return;
-  state.workouts = state.workouts.filter(workout => workout.id !== id);
-  save();
-  render();
-}
-
-function startSession(id) {
-  const workout = state.workouts.find(item => item.id === id);
-  if (!workout) return;
-
-  session = {
-    workout: workout.name,
-    start: new Date().toISOString(),
-    sets: (workout.exercises || []).flatMap(exercise =>
-      Array.from({
-        length: Math.max(1, Math.min(12, Number(exercise.sets) || 3))
-      }, (_, index) => ({
-        exercise: exercise.name,
-        muscle: exercise.muscle,
-        set: index + 1,
-        weight: 0,
-        reps: parseInt(exercise.reps, 10) || 10,
-        done: false
-      }))
-    )
-  };
-
-  showPage("train");
-  $("session").classList.remove("hidden");
-  renderSession();
-  $("session").scrollIntoView({ behavior: "smooth" });
-}
-
-function renderSession() {
-  if (!session) return;
-
-  const groups = {};
-
-  session.sets.forEach((set, index) => {
-    (groups[set.exercise] ??= []).push({ ...set, index });
-  });
-
-  $("session").innerHTML = `
-    <div class="row">
-      <h2>${escapeHTML(session.workout)}</h2>
-      <button class="btn danger" id="cancelSession">Cancel</button>
-    </div>
-    <p class="muted">Enter weight in kg and mark completed sets.</p>
-
-    ${Object.entries(groups).map(([name, sets]) => `
-      <div style="margin:17px 0">
-        <h3>${escapeHTML(name)}</h3>
-
-        ${sets.map(set => `
-          <div class="set-grid" style="margin-bottom:8px">
-            <div>
-              <label>Set ${set.set} · Weight kg</label>
-              <input type="number" min="0" step="0.5"
-                     value="${set.weight}"
-                     data-set="${set.index}" data-field="weight">
-            </div>
-            <div>
-              <label>Reps</label>
-              <input type="number" min="1"
-                     value="${set.reps}"
-                     data-set="${set.index}" data-field="reps">
-            </div>
-            <div>
-              <label>Status</label>
-              <span class="badge">${set.done ? "Done" : "Open"}</span>
-            </div>
-            <button class="btn ${set.done ? "primary" : ""}"
-                    data-toggle="${set.index}">✓</button>
-          </div>
-        `).join("")}
-      </div>
-    `).join("")}
-
-    <button class="btn primary" id="finishSession"
-            style="width:100%">Finish workout</button>
-  `;
-}
-
-$("session").addEventListener("change", event => {
-  if (!session) return;
-  const element = event.target;
-  const index = Number(element.dataset.set);
-  if (!Number.isInteger(index) || !session.sets[index]) return;
-  const field = element.dataset.field;
-  if (!["weight", "reps"].includes(field)) return;
-  session.sets[index][field] = Math.max(
-    field === "reps" ? 1 : 0,
-    Number(element.value) || 0
-  );
-});
-
-$("session").addEventListener("click", event => {
-  if (event.target.id === "cancelSession") {
-    if (confirm("Discard this session?")) {
-      session = null;
-      $("session").classList.add("hidden");
-    }
-    return;
-  }
-
-  if (event.target.id === "finishSession") {
-    finishSession();
-    return;
-  }
-
-  const button = event.target.closest("[data-toggle]");
-  if (!button || !session) return;
-  const index = Number(button.dataset.toggle);
-  session.sets[index].done = !session.sets[index].done;
-  renderSession();
-});
-
-function finishSession() {
-  if (!session) return;
-
-  const completed = session.sets.filter(set => set.done);
-
-  if (!completed.length) {
-    alert("Complete at least one set first.");
-    return;
-  }
-
-  const record = {
-    ...session,
-    date: new Date().toISOString(),
-    sets: completed
-  };
-
-  state.history.unshift(record);
-  state.xp += 25 + completed.length * 5;
-
-  completed.forEach(set => {
-    const previous = state.prs[set.exercise];
-
-    if (
-      set.weight > 0 &&
-      (!previous ||
-        set.weight > previous.weight ||
-        (set.weight === previous.weight && set.reps > previous.reps))
-    ) {
-      state.prs[set.exercise] = {
-        weight: set.weight,
-        reps: set.reps,
-        date: record.date
-      };
-    }
-  });
-
-  session = null;
-  $("session").classList.add("hidden");
-
-  save();
-  render();
-  alert("Workout saved! XP earned.");
-  showPage("home");
-}
-
-function saveName() {
-  state.profile = {
-    ...(state.profile || {}),
-    name: $("displayName").value.trim() || "Athlete"
-  };
-  save();
-  render();
-  alert("Profile saved.");
-}
-
-function exportData() {
-  const blob = new Blob(
-    [JSON.stringify(state, null, 2)],
-    { type: "application/json" }
-  );
-
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "iron-rank-backup.json";
-  link.click();
-
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
-
-render();
-renderLibrary();
-bootCloud();
-</script>
-</body>
-</html>
+document.getElementById("accountSignInBtn")?.addEventListener("click",()=>accountSignIn());
+document.getElementById("accountSignUpBtn")?.addEventListener("click",()=>accountSignUp());
+document.getElementById("continueOfflineBtn")?.addEventListener("click",()=>continueOffline());
+document.getElementById("authDiagnosticBtn")?.addEventListener("click",()=>diagnoseIronSignIn());
+bootIronRank();
+</script><script>
+(function(){
+ const msg=document.getElementById("accountMessage");
+ window.addEventListener("error",function(e){if(msg)msg.textContent="App script error: "+(e.message||"unknown error")+" (line "+(e.lineno||"?")+")";});
+ window.addEventListener("unhandledrejection",function(e){if(msg)msg.textContent="App error: "+(e.reason&&e.reason.message||String(e.reason||"unknown rejection"));});
+ function bind(id,fn){const el=document.getElementById(id);if(el){el.addEventListener("click",function(e){e.preventDefault();try{fn()}catch(err){if(msg)msg.textContent="Button error: "+(err.message||String(err));}});}}
+ bind("accountSignInBtn",function(){if(typeof window.accountSignIn==="function")window.accountSignIn();else if(msg)msg.textContent="Sign-in code did not finish loading. Reload this page in Safari.";});
+ bind("accountSignUpBtn",function(){if(typeof window.accountSignUp==="function")window.accountSignUp();else if(msg)msg.textContent="Account code did not finish loading. Reload this page in Safari.";});
+ bind("continueOfflineBtn",function(){if(typeof window.continueOffline==="function")window.continueOffline();else if(msg)msg.textContent="App code did not finish loading. Reload this page in Safari.";});
+ bind("authDiagnosticBtn",function(){if(typeof window.diagnoseIronSignIn==="function")window.diagnoseIronSignIn();else if(msg)msg.textContent="Diagnostic code did not finish loading.";});
+ if(msg)msg.textContent="App controls loaded. Try Sign in again.";
+})();
+</script></body></html>
